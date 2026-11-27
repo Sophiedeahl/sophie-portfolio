@@ -1,780 +1,609 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <title>Research, Design &amp; Visualisation — Sophie Deahl</title>
+<title>Sophie Deahl | Portfolio</title>
 
-  <link rel="stylesheet" href="style.css">
+<style>
 
-  <style>
-    /* PROJECT GRID */
+/* ─────────────────────────────
+   GENERAL STYLE
+───────────────────────────── */
 
-    #project-grid {
-      overflow: visible;
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f3f3eb;
+    color: #161616;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+a {
+    color: inherit;
+    text-underline-offset: 4px;
+}
+
+/* ─────────────────────────────
+   ANIMATED COLOUR BLOB
+───────────────────────────── */
+
+.blob {
+    position: fixed;
+    left: -22vw;
+    top: 25vh;
+    width: 65vw;
+    height: 65vw;
+    min-width: 440px;
+    min-height: 440px;
+    pointer-events: none;
+
+    background: radial-gradient(
+        ellipse,
+        #efdb38 0%,
+        #f0dd5477 30%,
+        #f0dd5418 54%,
+        transparent 70%
+    );
+
+    animation: breathe 9s ease-in-out infinite alternate;
+    transition: filter 1.4s;
+    z-index: -1;
+}
+
+@keyframes breathe {
+    to {
+        transform: translate(5vw, -5vh) scale(1.25);
+    }
+}
+
+/* ─────────────────────────────
+   PAGE LAYOUT
+───────────────────────────── */
+
+main {
+    max-width: 1440px;
+    margin: auto;
+    padding: 8vh 7vw 5vh;
+}
+
+header {
+    display: flex;
+    align-items: baseline;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: 10vh;
+}
+
+h1 {
+    font-size: clamp(42px, 7vw, 108px);
+    font-weight: 600;
+    letter-spacing: -0.075em;
+    margin: 0;
+    line-height: 1;
+}
+
+header span {
+    font-size: clamp(24px, 4vw, 58px);
+    letter-spacing: -0.055em;
+    font-weight: 300;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 1fr 2.5fr;
+    gap: 7vw;
+    animation: appear 1.2s 0.7s both;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
     }
 
-    @media (min-width: 1101px) {
-      #project-grid {
-        display: grid;
-        grid-template-columns: repeat(5, minmax(0, 1fr));
-        gap: 10px;
-      }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* ─────────────────────────────
+   SECTION HEADINGS
+───────────────────────────── */
+
+.label {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #999;
+    padding-bottom: 10px;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+}
+
+aside p {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.group {
+    font-size: 11px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #666;
+    margin: 30px 0 5px;
+}
+
+/* ─────────────────────────────
+   INTERACTIVE PROJECT MENU
+───────────────────────────── */
+
+details {
+    border-bottom: 1px solid #aaa;
+}
+
+summary {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 42px 1fr 24px;
+    align-items: baseline;
+    gap: 10px;
+    padding: 18px 0;
+    cursor: pointer;
+    font-size: clamp(17px, 2.4vw, 32px);
+    letter-spacing: -0.035em;
+}
+
+summary::-webkit-details-marker {
+    display: none;
+}
+
+summary:hover,
+details[open] summary {
+    font-weight: bold;
+}
+
+summary:focus-visible {
+    outline: 2px solid #555;
+    outline-offset: 4px;
+}
+
+.num,
+.plus {
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0;
+}
+
+.plus {
+    text-align: right;
+    font-size: 22px;
+}
+
+details[open] .plus {
+    transform: rotate(45deg);
+}
+
+/* ─────────────────────────────
+   EXPANDED PROJECT CONTENT
+───────────────────────────── */
+
+.story {
+    padding: 8px 0 30px 52px;
+    animation: appear 0.5s both;
+}
+
+.meta {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: #555;
+}
+
+.story p {
+    font-size: 17px;
+    line-height: 1.65;
+    max-width: 650px;
+}
+
+.visual {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 12px;
+    margin: 24px 0;
+}
+
+.placeholder {
+    aspect-ratio: 4 / 3;
+    border: 1px solid #aaa;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: 15px;
+    color: #666;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    background: #f3f3eb66;
+}
+
+.story img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.story a {
+    font-size: 13px;
+}
+
+/* ─────────────────────────────
+   FOOTER
+───────────────────────────── */
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid #aaa;
+    margin-top: 10vh;
+    padding-top: 12px;
+    font-size: 11px;
+}
+
+/* ─────────────────────────────
+   MOBILE LAYOUT
+───────────────────────────── */
+
+@media (max-width: 700px) {
+
+    main {
+        padding: 6vh 6vw;
     }
 
-    #project-grid .project {
-      position: relative;
-      isolation: isolate;
-      min-width: 0;
-    }
-
-    #project-grid .project.is-open {
-      z-index: 30;
-    }
-
-    #project-grid .project .thumb {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      aspect-ratio: 5 / 7;
-      overflow: hidden;
-      cursor: pointer;
-    }
-
-    #project-grid .project .thumb img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      filter: grayscale(100%);
-      transform: scale(1);
-      transition: filter 0.4s ease, transform 0.45s ease;
-    }
-
-    #project-grid .project:hover .thumb img,
-    #project-grid .project:focus-within .thumb img {
-      filter: grayscale(0%);
-      transform: scale(1.08);
-    }
-
-    #project-grid .project .overlay {
-      display: none !important;
-    }
-
-    /* PROJECT FOLD-OUTS */
-
-    #project-grid .project-info {
-      position: absolute;
-      top: 0;
-      left: 100%;
-      width: 100%;
-      height: 100%;
-      box-sizing: border-box;
-      padding: clamp(10px, 1.2vw, 18px);
-      background: rgba(255, 255, 255, 0.94);
-      color: #111;
-      backdrop-filter: blur(7px);
-      -webkit-backdrop-filter: blur(7px);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: clamp(8px, 0.9vw, 13px);
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transform: perspective(700px) rotateY(-75deg);
-      transform-origin: left center;
-      transition:
-        opacity 0.24s ease,
-        transform 0.36s ease,
-        visibility 0.36s;
-      overflow: auto;
-      z-index: 1;
-    }
-
-    #project-grid .project.fold-left .project-info {
-      left: auto;
-      right: 100%;
-      transform-origin: right center;
-      transform: perspective(700px) rotateY(75deg);
-    }
-
-    #project-grid .project.is-open .project-info {
-      opacity: 1;
-      visibility: visible;
-      transform: rotateY(0deg);
-    }
-
-    #project-grid .project:not(.is-open) .project-info {
-      opacity: 0 !important;
-      visibility: hidden !important;
-      pointer-events: none !important;
-    }
-
-    #project-grid .project-info-title {
-      margin: 0;
-      font-family: 'Arimo', Arial, sans-serif;
-      font-style: italic;
-      font-weight: 800;
-      font-size: clamp(15px, 1.35vw, 21px);
-      line-height: 1.12;
-      letter-spacing: -0.025em;
-      color: #111;
-      overflow-wrap: break-word;
-    }
-
-    #project-grid .project-info-year {
-      margin: 0;
-      font-family: 'Arimo', Arial, sans-serif;
-      font-size: clamp(11px, 0.78vw, 13px);
-      line-height: 1.2;
-      color: #555;
-    }
-
-    #project-grid .project-info-rule {
-      border: 0;
-      border-top: 1px solid #bbb;
-      margin: 0;
-      flex-shrink: 0;
-    }
-
-    #project-grid .project-info-description {
-      margin: 0;
-      font-family: 'Arimo', Arial, sans-serif;
-      font-size: clamp(11px, 0.78vw, 13px);
-      line-height: 1.38;
-      color: #222;
-    }
-
-    /* SIMPLE ABOUT PAGE — SKILLS ONLY */
-
-    #about .simple-about {
-      max-width: 1400px;
-      margin: 0 auto;
-      padding: 70px 5% 110px;
-      font-family: 'Arimo', Arial, sans-serif;
-      color: #111;
-    }
-
-    #about .about-content {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 40px;
-    }
-
-    #about .about-group {
-      border-top: 1px solid #111;
-      padding-top: 18px;
-    }
-
-    #about .about-group h2 {
-      margin: 0 0 25px;
-      font-size: 17px;
-      font-weight: 700;
-    }
-
-    #about .about-group p {
-      margin: 0;
-      font-size: 15px;
-      line-height: 1.9;
-      font-weight: 400;
-    }
-
-    /* RESPONSIVE LAYOUT */
-
-    @media (max-width: 1100px) {
-      #project-grid .project-info-title {
-        font-size: clamp(14px, 1.8vw, 20px);
-      }
-
-      #project-grid .project-info-description {
-        font-size: clamp(11px, 1.2vw, 13px);
-      }
-    }
-
-    @media (max-width: 800px) {
-      #about .about-content {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 700px) {
-      #project-grid .project-info {
-        left: 0 !important;
-        right: auto !important;
-        top: 100%;
-        width: 100%;
-        height: auto;
-        min-height: 100%;
-        max-height: 75vh;
-        transform-origin: top center !important;
-        transform: translateY(-8px) !important;
-      }
-
-      #project-grid .project.is-open .project-info {
-        transform: translateY(0) !important;
-      }
-
-      #project-grid .project-info-title {
-        font-size: clamp(15px, 3vw, 21px);
-      }
-
-      #project-grid .project-info-description {
-        font-size: clamp(11px, 2.3vw, 14px);
-      }
-    }
-
-    @media (max-width: 480px) {
-      #about .about-content {
+    .layout {
         grid-template-columns: 1fr;
-      }
+        gap: 30px;
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      #project-grid .project-info,
-      #project-grid .project .thumb img {
-        transition: none;
-      }
+    header {
+        margin-bottom: 5vh;
     }
-  </style>
+
+    aside p {
+        margin: 8px 0;
+    }
+
+    .story {
+        padding-left: 0;
+    }
+
+    .blob {
+        left: -300px;
+    }
+
+    summary {
+        grid-template-columns: 30px 1fr 20px;
+    }
+
+    .visual {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* Accessibility: reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+</style>
 </head>
 
 <body>
 
-  <!-- HEADER -->
+<div class="blob" aria-hidden="true"></div>
 
-  <header class="landing open" id="landing">
-    <div class="landing-inner">
+<main>
 
-      <div class="landing-line"></div>
+    <!-- OPENING TITLE -->
 
-      <div class="landing-row">
+    <header>
+        <h1>Sophie Deahl</h1>
+        <span>| Portfolio</span>
+    </header>
 
-        <a class="identity" href="#projects" id="home-link">
-          <strong>SOPHIE DEAHL</strong>
-          <em>2026 PORTFOLIO</em>
-          <span>RESEARCH, DESIGN</span>
-          <span>&amp; VISUALISATION</span>
-        </a>
+    <div class="layout">
 
-        <nav class="landing-nav" aria-label="Main navigation">
+        <!-- CONTACT COLUMN -->
 
-          <a href="#about" id="about-link">
-            ABOUT
-          </a>
+        <aside>
 
-          <a
-            href="#projects"
-            id="projects-link"
-            class="active"
-            aria-current="page"
-          >
-            PROJECTS
-          </a>
+            <div class="label">
+                CONTACT
+                <span>00</span>
+            </div>
 
-        </nav>
+            <p>
+                Designer &amp; Researcher<br>
+                London, UK
+            </p>
 
-      </div>
+            <p>
+                <a href="mailto:deahl@hotmail.com">
+                    DEAHL@HOTMAIL.COM
+                </a>
+            </p>
 
-      <div class="landing-line"></div>
+        </aside>
+
+        <!-- PROJECT INDEX -->
+
+        <section>
+
+            <div class="label">
+                SELECTED PROJECTS
+                <span>01—10</span>
+            </div>
+
+            <div id="projects"></div>
+
+        </section>
 
     </div>
-  </header>
 
-  <main>
+    <footer>
+        <span>SOPHIE DEAHL</span>
+        <span>PORTFOLIO / 2026</span>
+    </footer>
 
-    <!-- ABOUT -->
+</main>
 
-    <section
-      class="content-section"
-      id="about"
-      aria-label="About"
-    >
+<script>
 
-      <div class="simple-about">
+/* ─────────────────────────────
+   PROJECT CONTENT
 
-        <div class="about-content">
+   Each project contains:
+   Category
+   Title
+   Subtitle
+   Description
+   Original HTML filename
+   Colour variation
+───────────────────────────── */
 
-          <div class="about-group">
-            <h2>Research</h2>
-            <p>
-              Qualitative research<br>
-              Spatial analysis<br>
-              Data analysis<br>
-              Stakeholder interviews<br>
-              Policy research
-            </p>
-          </div>
+const projects = [
 
-          <div class="about-group">
-            <h2>Design</h2>
-            <p>
-              Graphic design<br>
-              Product design<br>
-              Participatory design<br>
-              Game design<br>
-              Visual storytelling<br>
-              Prototyping
-            </p>
-          </div>
+    [
+        'Commissioned work',
+        'Immersive Urban Futures',
+        'MAD Movement / RVO',
+        'Research and early visual concepts for an immersive policy game exploring complex urban challenges.',
+        'commissioned-3',
+        0
+    ],
 
-          <div class="about-group">
-            <h2>Other skills</h2>
-            <p>
-              Creative facilitation<br>
-              Presenting<br>
-              Video editing<br>
-              Stop-motion animation<br>
-              Website design
-            </p>
-          </div>
+    [
+        '',
+        'Neighbourhood Mobility Hubs',
+        'Advier / Utrecht',
+        'Spatial research and mapping to identify opportunities for neighbourhood mobility hubs.',
+        'commissioned-1',
+        25
+    ],
 
-          <div class="about-group">
-            <h2>Software</h2>
-            <p>
-              Illustrator<br>
-              Photoshop<br>
-              InDesign<br>
-              Canva<br>
-              Houdini<br>
-              Unreal Engine<br>
-              SolidWorks<br>
-              Excel<br>
-              GitHub<br>
-              HTML<br>
-              iMovie
-            </p>
-          </div>
+    [
+        '',
+        'Energy Grid Analysis',
+        'VORM',
+        'Questionnaire design and analysis of 49 housing developments to identify potential grid congestion risks.',
+        'commissioned-2',
+        55
+    ],
 
-        </div>
+    [
+        'Academic design & research',
+        'Root Hunt',
+        'Game development',
+        'From original illustrations to a playable game, exploring Houdini, Unreal Engine and visual programming.',
+        'other-1',
+        -25
+    ],
 
-      </div>
+    [
+        '',
+        'Just Energy Transition',
+        'Living Lab / Amsterdam Zuidoost',
+        'Five-month Living Lab combining community interviews, co-creation, stakeholder mapping and visual communication to explore a just energy transition.',
+        'msc-3',
+        75
+    ],
 
-    </section>
+    [
+        '',
+        'Urban Densification',
+        'MSc thesis / Rotterdam',
+        'Investigated how collaboration unfolds between different stakeholders involved in vertical building extensions, using 11 interviews, meeting observations and visual mapping.',
+        'msc-2',
+        110
+    ],
 
-    <!-- PROJECTS -->
+    [
+        '',
+        'Mapping Gentrification',
+        'Participatory design',
+        'Developed and tested a mapping tool to explore residents’ experiences of neighbourhood change.',
+        'msc-1',
+        35
+    ],
 
-    <section
-      class="content-section visible"
-      id="projects"
-      aria-label="Projects"
-    >
-      <div class="projects" id="project-grid"></div>
-    </section>
+    [
+        '',
+        'Zaanstraat',
+        'Architectural collage',
+        'Visualising possible neighbourhood futures, green spaces, shared facilities and community life.',
+        'msc-4',
+        -40
+    ],
 
-  </main>
+    [
+        '',
+        'Female Interaction Design',
+        'TomTom / Product design',
+        'User research involving 50 participants informed a personal safety product concept and 3D-printed prototype.',
+        'other-2',
+        140
+    ],
 
-  <!-- EXISTING PROJECT DATA -->
+    [
+        'Social impact',
+        'Turning Waste into Opportunity',
+        'CHAKO / Zanzibar',
+        'Contributed to establishing an upcycling workshop supporting local women.',
+        'other-3',
+        -15
+    ]
 
-  <script src="projects.js"></script>
+];
 
-  <!-- NAVIGATION AND PROJECT GRID -->
+/* ─────────────────────────────
+   GENERATE PROJECT MENU
+───────────────────────────── */
 
-  <script>
-    (function () {
-      'use strict';
+const root = document.querySelector('#projects');
+const blob = document.querySelector('.blob');
 
-      const aboutSection =
-        document.getElementById('about');
+const base =
+    'https://sophiedeahl.github.io/sophie-portfolio/';
 
-      const projectsSection =
-        document.getElementById('projects');
+projects.forEach(
+    ([group, title, meta, story, path, hue], i) => {
 
-      const aboutLink =
-        document.getElementById('about-link');
+        // Create category heading
 
-      const projectsLink =
-        document.getElementById('projects-link');
+        if (group) {
 
-      const homeLink =
-        document.getElementById('home-link');
+            const g = document.createElement('div');
 
-      const grid =
-        document.getElementById('project-grid');
+            g.className = 'group';
+            g.textContent = group;
 
-      /* SECTION NAVIGATION */
-
-      function showSection(section, scrollToTop) {
-        const isAbout = section === 'about';
-
-        aboutSection.classList.toggle(
-          'visible',
-          isAbout
-        );
-
-        projectsSection.classList.toggle(
-          'visible',
-          !isAbout
-        );
-
-        aboutLink.classList.toggle(
-          'active',
-          isAbout
-        );
-
-        projectsLink.classList.toggle(
-          'active',
-          !isAbout
-        );
-
-        if (isAbout) {
-          aboutLink.setAttribute(
-            'aria-current',
-            'page'
-          );
-
-          projectsLink.removeAttribute('aria-current');
-        } else {
-          projectsLink.setAttribute(
-            'aria-current',
-            'page'
-          );
-
-          aboutLink.removeAttribute('aria-current');
+            root.append(g);
         }
 
-        if (scrollToTop) {
-          window.scrollTo({
-            top: 0,
-            behavior: 'smooth'
-          });
-        }
-      }
+        // Create expandable project
 
-      function navigateTo(section, event) {
-        if (event) {
-          event.preventDefault();
-        }
+        const d = document.createElement('details');
 
-        history.pushState(null, '', '#' + section);
-        showSection(section, true);
-      }
+        d.dataset.hue = hue;
 
-      aboutLink.addEventListener(
-        'click',
-        function (event) {
-          navigateTo('about', event);
-        }
-      );
+        d.innerHTML = `
 
-      projectsLink.addEventListener(
-        'click',
-        function (event) {
-          navigateTo('projects', event);
-        }
-      );
+            <summary>
 
-      homeLink.addEventListener(
-        'click',
-        function (event) {
-          navigateTo('projects', event);
-        }
-      );
+                <span class="num">
+                    ${String(i + 1).padStart(2, '0')}
+                </span>
 
-      function updateFromURL() {
-        showSection(
-          location.hash === '#about'
-            ? 'about'
-            : 'projects',
-          false
-        );
+                <span>${title}</span>
 
-        closeAllProjects();
-      }
+                <span class="plus" aria-hidden="true">
+                    +
+                </span>
 
-      window.addEventListener(
-        'popstate',
-        updateFromURL
-      );
+            </summary>
 
-      window.addEventListener(
-        'hashchange',
-        updateFromURL
-      );
+            <div class="story">
 
-      /* PROJECT DATA */
+                <div class="meta">
+                    ${meta}
+                </div>
 
-      const projectData =
-        typeof projects !== 'undefined' &&
-        Array.isArray(projects)
-          ? projects
-          : [];
+                <p>${story}</p>
 
-      const projectYears = {
-        'commissioned-1': '2021',
-        'msc-2': '2026',
-        'msc-1': '2024',
-        'commissioned-3': '2025',
-        'msc-3': '2025',
-        'commissioned-2': '2026',
-        'other-2': '2015',
-        'other-3': '2014',
-        'other-1': '2025',
-        'msc-4': '2025'
-      };
+                <div class="visual">
 
-      const foldoutData = {
-        'msc-1':
-          'Designed a participatory mapping tool to explore how residents experience neighbourhood change in Amsterdam-Noord. Combined individual perspectives into a collective map to visualise different experiences of gentrification.',
+                    <div class="placeholder">
+                        PROJECT IMAGE / 01
+                    </div>
 
-        'msc-2':
-          'Investigated collaboration between stakeholders involved in rooftop densification in Rotterdam. Used interviews and observations to explore how participation, power dynamics and differing interests influence collaboration in urban development.',
+                    <div class="placeholder">
+                        PROJECT IMAGE / 02
+                    </div>
 
-        'msc-3':
-          'The energy transition in Amsterdam Zuidoost raises questions about trust and collaboration between residents and institutions. Through interviews, co-creation sessions and stakeholder mapping, we brought together different perspectives and identified opportunities for collaboration.',
+                </div>
 
-        'msc-4':
-          "For the Municipality of Amsterdam, a series of visual collages illustrated four key themes for a new neighbourhood planned within the existing Zaanstraat area. The collages translated urban development ideas into images, helping communicate the vision for the neighbourhood's future.",
+                <a href="${base + path}.html"
+                   target="_blank"
+                   rel="noopener">
 
-        'commissioned-1':
-          'The development of mobility hubs in Utrecht required a better understanding of how different transport networks connect. Spatial analysis of public transport, shared mobility, cycling accessibility and key destinations helped identify promising locations for the pilot hubs.',
+                    Read original project ↗
 
-        'commissioned-2':
-          'Electricity grid congestion is becoming an increasing challenge for residential development in the Netherlands. An analysis of 49 housing projects combined spatial data and technical criteria to assess potential risks and identify developments requiring further investigation.',
+                </a>
 
-        'commissioned-3':
-          'An immersive game concept aimed to help policymakers experience possible futures for Dutch cities and better understand the impact of urban planning decisions. Research, concept development and visual sketches helped make these future scenarios more tangible.',
+            </div>
 
-        'other-1':
-          'A magical forest became the setting for a short immersive game, bringing hand-drawn creatures to life in a 3D environment. Houdini and Unreal Engine were used to combine character design, 3D modelling and visual programming into a playable experience.',
+        `;
 
-        'other-2':
-          'Personal safety while driving was the starting point for TomTom Charm, a compact safety device designed for women. User research into driving experiences and safety concerns informed a product concept combining an emergency button, alarms and location sharing.',
+        root.append(d);
 
-        'other-3':
-          'In Zanzibar, a workshop was established to create new opportunities for local women through circular design. Discarded materials were transformed into products, combining skills training, hands-on production and opportunities to sell locally.'
-      };
+        /* Change blob colour on hover */
 
-      /* PROJECT OPEN / CLOSE */
+        d.addEventListener('pointerenter', () => {
 
-      let activeProject = null;
+            blob.style.filter =
+                `hue-rotate(${hue}deg)`;
 
-      function closeAllProjects() {
-        grid.querySelectorAll('.project.is-open')
-          .forEach(function (tile) {
-            tile.classList.remove('is-open');
-          });
-
-        activeProject = null;
-      }
-
-      function openProject(tile) {
-        if (!tile) {
-          closeAllProjects();
-          return;
-        }
-
-        if (
-          activeProject === tile &&
-          tile.classList.contains('is-open')
-        ) {
-          return;
-        }
-
-        closeAllProjects();
-
-        const rect = tile.getBoundingClientRect();
-
-        const spaceRight =
-          window.innerWidth - rect.right;
-
-        const spaceLeft =
-          rect.left;
-
-        tile.classList.toggle(
-          'fold-left',
-          spaceRight < rect.width &&
-          spaceLeft > spaceRight
-        );
-
-        tile.classList.add('is-open');
-        activeProject = tile;
-      }
-
-      /* BUILD PROJECT GRID */
-
-      projectData.forEach(function (p) {
-        const tile = document.createElement('div');
-
-        tile.className = 'project';
-        tile.tabIndex = 0;
-
-        tile.setAttribute(
-          'aria-label',
-          p.title || 'Project'
-        );
-
-        const thumb = document.createElement('div');
-        thumb.className = 'thumb';
-
-        if (p.image) {
-          const img = document.createElement('img');
-
-          img.src = p.image;
-          img.alt = p.title || '';
-          img.loading = 'lazy';
-
-          thumb.appendChild(img);
-        }
-
-        tile.appendChild(thumb);
-
-        const projectHref = p.href || (
-          'project.html?id=' +
-          encodeURIComponent(p.id)
-        );
-
-        thumb.addEventListener('click', function () {
-          window.location.href = projectHref;
         });
 
-        const path = (p.href || '')
-          .split('?')[0]
-          .split('#')[0];
+        /* Return to active project colour */
 
-        const key = (
-          path.split('/').pop() || ''
-        ).replace(/\.html$/i, '') || p.id;
+        d.addEventListener('pointerleave', () => {
 
-        const descriptionText =
-          foldoutData[key] ||
-          foldoutData[p.id] ||
-          'Explore this project in more detail.';
+            const active =
+                root.querySelector('details[open]');
 
-        const yearText =
-          projectYears[key] ||
-          projectYears[p.id] ||
-          '';
+            blob.style.filter =
+                `hue-rotate(${active?.dataset.hue || 0}deg)`;
 
-        const info = document.createElement('div');
-        info.className = 'project-info';
+        });
 
-        const title = document.createElement('h3');
-        title.className = 'project-info-title';
-        title.textContent = p.title || '';
+        /* Only one project open at a time */
 
-        const year = document.createElement('p');
-        year.className = 'project-info-year';
-        year.textContent = yearText;
+        d.addEventListener('toggle', () => {
 
-        const rule = document.createElement('hr');
-        rule.className = 'project-info-rule';
+            if (d.open) {
 
-        const description = document.createElement('p');
-        description.className = 'project-info-description';
-        description.textContent = descriptionText;
+                root.querySelectorAll('details[open]')
+                    .forEach(x => {
 
-        info.append(
-          title,
-          year,
-          rule,
-          description
-        );
+                        if (x !== d) {
+                            x.open = false;
+                        }
 
-        tile.appendChild(info);
+                    });
 
-        /* KEYBOARD INTERACTION */
+                blob.style.filter =
+                    `hue-rotate(${hue}deg)`;
 
-        tile.addEventListener('keydown', function (event) {
-          if (event.target !== tile) {
-            return;
-          }
-
-          if (
-            event.key === 'Enter' ||
-            event.key === ' '
-          ) {
-            event.preventDefault();
-
-            if (activeProject === tile) {
-              closeAllProjects();
-            } else {
-              openProject(tile);
             }
-          }
 
-          if (event.key === 'Escape') {
-            closeAllProjects();
-          }
         });
 
-        tile.addEventListener('focusin', function () {
-          openProject(tile);
-        });
+    }
+);
 
-        grid.appendChild(tile);
-      });
-
-      /* HOVER INTERACTION */
-
-      grid.addEventListener('pointermove', function (event) {
-        if (
-          event.pointerType !== 'mouse' &&
-          event.pointerType !== 'pen'
-        ) {
-          return;
-        }
-
-        const x = event.clientX;
-        const y = event.clientY;
-
-        let hoveredTile = null;
-
-        const tiles =
-          grid.querySelectorAll('.project');
-
-        for (const tile of tiles) {
-          const thumb = tile.querySelector('.thumb');
-
-          if (!thumb) {
-            continue;
-          }
-
-          const rect = thumb.getBoundingClientRect();
-
-          const inside =
-            x >= rect.left &&
-            x <= rect.right &&
-            y >= rect.top &&
-            y <= rect.bottom;
-
-          if (inside) {
-            hoveredTile = tile;
-            break;
-          }
-        }
-
-        if (hoveredTile) {
-          openProject(hoveredTile);
-        } else {
-          closeAllProjects();
-        }
-      });
-
-      grid.addEventListener('pointerleave', function (event) {
-        if (
-          event.pointerType === 'mouse' ||
-          event.pointerType === 'pen'
-        ) {
-          closeAllProjects();
-        }
-      });
-
-      document.addEventListener('click', function (event) {
-        if (!event.target.closest('#project-grid .project')) {
-          closeAllProjects();
-        }
-      });
-
-      /* INITIAL PAGE */
-
-      updateFromURL();
-
-    }());
-  </script>
+</script>
 
 </body>
 </html>
