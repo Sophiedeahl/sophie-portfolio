@@ -3,307 +3,488 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sophie Deahl | Portfolio</title>
 
 <style>
 
-/* ─────────────────────────────
-   GENERAL STYLE
-───────────────────────────── */
+:root {
+  --paper: #f5f5f2;
+  --ink: #111;
+  --blob: 51;
+}
 
 * {
-    box-sizing: border-box;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-    margin: 0;
-    background: #f3f3eb;
-    color: #161616;
-    font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
 a {
-    color: inherit;
-    text-underline-offset: 4px;
+  color: inherit;
+  text-underline-offset: 4px;
 }
 
-/* ─────────────────────────────
-   ANIMATED COLOUR BLOB
-───────────────────────────── */
+/* ANIMATED COLOUR FIELD */
 
 .blob {
-    position: fixed;
-    left: -22vw;
-    top: 25vh;
-    width: 65vw;
-    height: 65vw;
-    min-width: 440px;
-    min-height: 440px;
-    pointer-events: none;
-
-    background: radial-gradient(
-        ellipse,
-        #efdb38 0%,
-        #f0dd5477 30%,
-        #f0dd5418 54%,
-        transparent 70%
-    );
-
-    animation: breathe 9s ease-in-out infinite alternate;
-    transition: filter 1.4s;
-    z-index: -1;
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+  width: 570px;
+  height: 780px;
+  left: -350px;
+  top: 29vh;
+  border-radius: 43% 57% 62% 38%;
+  background: radial-gradient(
+    ellipse at center,
+    hsl(var(--blob), 100%, 51%) 0%,
+    hsl(var(--blob), 95%, 65%) 24%,
+    transparent 72%
+  );
+  filter: blur(32px);
+  opacity: .85;
+  animation: breathe 12s ease-in-out infinite alternate;
+  transition: background 1s, filter 1s;
 }
 
 @keyframes breathe {
-    to {
-        transform: translate(5vw, -5vh) scale(1.25);
-    }
+  0% {
+    transform: scale(.94) rotate(-8deg);
+  }
+  50% {
+    transform: scale(1.12, .96) translate(25px, -20px);
+  }
+  100% {
+    transform: scale(1.03, 1.16) rotate(12deg);
+  }
 }
 
-/* ─────────────────────────────
-   PAGE LAYOUT
-───────────────────────────── */
+/* PAGE STRUCTURE */
 
-main {
-    max-width: 1440px;
-    margin: auto;
-    padding: 8vh 7vw 5vh;
+.page {
+  max-width: 1800px;
+  margin: auto;
+  padding: 75px 5% 50px;
+  display: grid;
+  grid-template-columns: 24% minmax(0, 1fr);
+  column-gap: 4%;
 }
 
-header {
-    display: flex;
-    align-items: baseline;
-    gap: 24px;
-    flex-wrap: wrap;
-    margin-bottom: 10vh;
+.sidebar {
+  position: sticky;
+  top: 45px;
+  align-self: start;
+  font-size: 13px;
+  line-height: 1.65;
 }
 
-h1 {
-    font-size: clamp(42px, 7vw, 108px);
-    font-weight: 600;
-    letter-spacing: -0.075em;
-    margin: 0;
-    line-height: 1;
+.contact a {
+  text-decoration: none;
 }
 
-header span {
-    font-size: clamp(24px, 4vw, 58px);
-    letter-spacing: -0.055em;
-    font-weight: 300;
+.contact a:hover {
+  color: #ff6900;
 }
 
-.layout {
-    display: grid;
-    grid-template-columns: 1fr 2.5fr;
-    gap: 7vw;
-    animation: appear 1.2s 0.7s both;
+.section-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1px solid #888;
+  padding-bottom: 8px;
+  margin-bottom: 17px;
+  font-size: 12px;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+.sidebar p {
+  margin: 0 0 5px;
+}
+
+.about {
+  margin-top: 55px;
+  max-width: 270px;
+}
+
+.about p {
+  line-height: 1.5;
+}
+
+/* MAIN TITLE */
+
+.masthead {
+  margin: 0 0 65px;
+  animation: appear .8s ease both;
+}
+
+.masthead h1 {
+  font-size: clamp(36px, 5vw, 78px);
+  letter-spacing: -.055em;
+  line-height: .98;
+  font-weight: 700;
+  margin: 0;
+}
+
+.masthead .subtitle {
+  font-size: clamp(21px, 2.7vw, 37px);
+  letter-spacing: -.045em;
+  font-weight: 400;
+  margin-top: 9px;
+}
+
+.portfolio-word {
+  font-weight: 400;
+}
+
+/* PROJECT INDEX */
+
+.project-index {
+  animation: reveal .9s .6s ease both;
 }
 
 @keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(16px);
-    }
-
-    to {
-        opacity: 1;
-        transform: none;
-    }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
-/* ─────────────────────────────
-   SECTION HEADINGS
-───────────────────────────── */
-
-.label {
-    display: flex;
-    justify-content: space-between;
-    border-bottom: 1px solid #999;
-    padding-bottom: 10px;
-    font-size: 12px;
-    letter-spacing: 0.04em;
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-aside p {
-    font-size: 14px;
-    line-height: 1.6;
+.index-heading {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  padding-bottom: 12px;
+  text-transform: uppercase;
 }
 
-.group {
-    font-size: 11px;
-    letter-spacing: 0.09em;
-    text-transform: uppercase;
-    color: #666;
-    margin: 30px 0 5px;
+.project {
+  border-top: 1px solid #999;
 }
 
-/* ─────────────────────────────
-   INTERACTIVE PROJECT MENU
-───────────────────────────── */
-
-details {
-    border-bottom: 1px solid #aaa;
+.project:last-child {
+  border-bottom: 1px solid #999;
 }
 
-summary {
-    list-style: none;
-    display: grid;
-    grid-template-columns: 42px 1fr 24px;
-    align-items: baseline;
-    gap: 10px;
-    padding: 18px 0;
-    cursor: pointer;
-    font-size: clamp(17px, 2.4vw, 32px);
-    letter-spacing: -0.035em;
+.project summary {
+  display: grid;
+  grid-template-columns: 35px minmax(0, 1fr) 24px;
+  gap: 15px;
+  align-items: baseline;
+  padding: 22px 0;
+  cursor: pointer;
+  list-style: none;
 }
 
-summary::-webkit-details-marker {
-    display: none;
+.project summary::-webkit-details-marker {
+  display: none;
 }
 
-summary:hover,
-details[open] summary {
-    font-weight: bold;
+.project-number {
+  font-size: 12px;
+  font-weight: 400;
 }
 
-summary:focus-visible {
-    outline: 2px solid #555;
-    outline-offset: 4px;
+.project-name {
+  font-size: clamp(19px, 2.1vw, 32px);
+  letter-spacing: -.035em;
+  line-height: 1.14;
+  font-weight: 400;
 }
 
-.num,
-.plus {
-    font-size: 13px;
-    font-weight: 400;
-    letter-spacing: 0;
+.project-category {
+  display: block;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: .035em;
+  font-weight: 400;
+  margin-top: 8px;
+  color: #666;
 }
 
-.plus {
-    text-align: right;
-    font-size: 22px;
+.project summary:hover .project-name,
+.project[open] .project-name {
+  font-weight: 700;
 }
 
-details[open] .plus {
-    transform: rotate(45deg);
+.project summary:focus-visible {
+  outline: 1px solid #111;
+  outline-offset: 5px;
 }
 
-/* ─────────────────────────────
-   EXPANDED PROJECT CONTENT
-───────────────────────────── */
-
-.story {
-    padding: 8px 0 30px 52px;
-    animation: appear 0.5s both;
+.indicator {
+  font-size: 23px;
+  font-weight: 400;
+  text-align: right;
+  transition: transform .35s ease;
 }
 
-.meta {
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.07em;
-    color: #555;
+.project[open] .indicator {
+  transform: rotate(45deg);
 }
 
-.story p {
-    font-size: 17px;
-    line-height: 1.65;
-    max-width: 650px;
+/* EXPANDED PROJECT */
+
+.foldout {
+  padding: 12px 0 50px 50px;
+  min-width: 0;
 }
 
-.visual {
-    display: grid;
-    grid-template-columns: 1.4fr 1fr;
-    gap: 12px;
-    margin: 24px 0;
+.project[open] .foldout {
+  animation: reveal .45s ease both;
 }
 
-.placeholder {
-    aspect-ratio: 4 / 3;
-    border: 1px solid #aaa;
-    display: grid;
-    place-items: center;
-    text-align: center;
-    padding: 15px;
-    color: #666;
-    font-size: 11px;
-    letter-spacing: 0.08em;
-    background: #f3f3eb66;
+.foldout img,
+.foldout video,
+.foldout iframe {
+  display: block;
+  width: 100%;
+  max-width: 100%;
 }
 
-.story img {
-    width: 100%;
-    height: auto;
-    display: block;
+.foldout img {
+  height: auto;
 }
 
-.story a {
-    font-size: 13px;
+.foldout video {
+  height: auto;
 }
 
-/* ─────────────────────────────
-   FOOTER
-───────────────────────────── */
+.foldout iframe {
+  border: 0;
+  height: 380px;
+}
+
+.foldout figure {
+  margin: 0;
+}
+
+.foldout p {
+  font-size: 15px;
+  line-height: 1.55;
+  letter-spacing: -.015em;
+  margin: 0 0 19px;
+}
+
+.foldout h2 {
+  font-size: 18px;
+  line-height: 1.3;
+  margin: 0 0 18px;
+}
+
+.foldout .project-hero {
+  margin-bottom: 25px;
+}
+
+.foldout .project-hero-content {
+  display: none;
+}
+
+.foldout .project-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-size: 12px;
+  margin: 0 0 25px;
+}
+
+.foldout .project-year {
+  font-weight: bold;
+}
+
+.foldout .project-disciplines {
+  font-size: 11px;
+  text-transform: uppercase;
+  line-height: 1.5;
+  border-bottom: 1px solid #aaa;
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+}
+
+/* PRESERVE INDIVIDUAL PROJECT COMPOSITIONS */
+
+.foldout .project-grid,
+.foldout .project-details,
+.foldout .project-layout,
+.foldout section.project-story {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  align-items: start;
+}
+
+.foldout .project-gallery,
+.foldout .photo-section {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.foldout .project-gallery:has(> a:only-child) {
+  display: block;
+  margin-top: 0;
+}
+
+.foldout .project-column,
+.foldout .video-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.foldout .project-visuals,
+.foldout .network-section,
+.foldout .sketch-section,
+.foldout .project-extra-image {
+  margin-top: 28px;
+}
+
+.foldout .project-visuals {
+  display: grid;
+  gap: 25px;
+}
+
+.foldout .project-placeholder,
+.foldout .video-placeholder {
+  display: none;
+}
+
+.foldout a:has(img) {
+  display: block;
+  cursor: zoom-in;
+  overflow: hidden;
+}
+
+.foldout a img {
+  transition: transform .45s ease;
+}
+
+.foldout a:hover img {
+  transform: scale(1.015);
+}
+
+.foldout .photo-credit {
+  font-size: 11px;
+  color: #666;
+  margin-top: 15px;
+}
+
+.loading {
+  font-size: 13px;
+  color: #666;
+}
+
+.close-project {
+  display: block;
+  margin: 35px 0 0 auto;
+  border: 0;
+  border-bottom: 1px solid #111;
+  background: none;
+  padding: 5px 0;
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* FOOTER */
 
 footer {
-    display: flex;
-    justify-content: space-between;
-    border-top: 1px solid #aaa;
-    margin-top: 10vh;
-    padding-top: 12px;
-    font-size: 11px;
+  margin-top: 55px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  text-transform: uppercase;
 }
 
-/* ─────────────────────────────
-   MOBILE LAYOUT
-───────────────────────────── */
+/* MOBILE */
 
-@media (max-width: 700px) {
+@media (max-width: 760px) {
 
-    main {
-        padding: 6vh 6vw;
-    }
+  .page {
+    padding: 35px 6% 30px;
+    grid-template-columns: 1fr;
+  }
 
-    .layout {
-        grid-template-columns: 1fr;
-        gap: 30px;
-    }
+  .sidebar {
+    position: static;
+    order: 2;
+    margin-top: 55px;
+  }
 
-    header {
-        margin-bottom: 5vh;
-    }
+  .main {
+    order: 1;
+  }
 
-    aside p {
-        margin: 8px 0;
-    }
+  .masthead {
+    margin-bottom: 50px;
+  }
 
-    .story {
-        padding-left: 0;
-    }
+  .masthead h1 {
+    font-size: clamp(34px, 8vw, 55px);
+  }
 
-    .blob {
-        left: -300px;
-    }
+  .project summary {
+    grid-template-columns: 22px minmax(0, 1fr) 20px;
+    gap: 9px;
+    padding: 20px 0;
+  }
 
-    summary {
-        grid-template-columns: 30px 1fr 20px;
-    }
+  .project-name {
+    font-size: 22px;
+  }
 
-    .visual {
-        grid-template-columns: 1fr 1fr;
-    }
+  .foldout {
+    padding-left: 0;
+  }
+
+  .foldout .project-grid,
+  .foldout .project-details,
+  .foldout .project-layout,
+  .foldout section.project-story,
+  .foldout .project-gallery,
+  .foldout .photo-section {
+    grid-template-columns: 1fr;
+  }
+
+  .blob {
+    width: 380px;
+    height: 600px;
+    left: -270px;
+    opacity: .65;
+  }
+
 }
-
-/* Accessibility: reduced motion */
 
 @media (prefers-reduced-motion: reduce) {
-
-    *,
-    *::before,
-    *::after {
-        animation: none !important;
-        transition: none !important;
-    }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 </style>
@@ -313,295 +494,313 @@ footer {
 
 <div class="blob" aria-hidden="true"></div>
 
-<main>
+<div class="page">
 
-    <!-- OPENING TITLE -->
+  <aside class="sidebar" id="about">
 
-    <header>
-        <h1>Sophie Deahl</h1>
-        <span>| Portfolio</span>
-    </header>
+    <div class="contact">
+      <div class="section-label">Contact</div>
 
-    <div class="layout">
+      <p>LONDON, UK</p>
 
-        <!-- CONTACT COLUMN -->
+      <p>
+        <a href="mailto:deahl@hotmail.com">
+          DEAHL@HOTMAIL.COM
+        </a>
+      </p>
 
-        <aside>
+      <p>RIGHT TO WORK IN THE UK</p>
+    </div>
 
-            <div class="label">
-                CONTACT
-                <span>00</span>
-            </div>
+    <div class="about">
 
-            <p>
-                Designer &amp; Researcher<br>
-                London, UK
-            </p>
+      <div class="section-label">
+        <span>Profile</span>
+        <span>01</span>
+      </div>
 
-            <p>
-                <a href="mailto:deahl@hotmail.com">
-                    DEAHL@HOTMAIL.COM
-                </a>
-            </p>
+      <p>
+        I am an interdisciplinary designer and researcher
+        with a background in product design engineering
+        and urban sustainability.
+      </p>
 
-        </aside>
-
-        <!-- PROJECT INDEX -->
-
-        <section>
-
-            <div class="label">
-                SELECTED PROJECTS
-                <span>01—10</span>
-            </div>
-
-            <div id="projects"></div>
-
-        </section>
+      <p>
+        I enjoy exploring ideas, making things and
+        experimenting with creative technologies.
+        I combine research, visual thinking and
+        hands-on design to address social and
+        environmental challenges.
+      </p>
 
     </div>
 
+  </aside>
+
+  <main class="main">
+
+    <header class="masthead">
+
+      <h1>
+        SOPHIE DEAHL
+        <span class="portfolio-word">| PORTFOLIO</span>
+      </h1>
+
+      <div class="subtitle">
+        Designer &amp; Researcher
+      </div>
+
+    </header>
+
+    <section class="project-index" id="projects">
+
+      <div class="index-heading">
+        <span>Selected projects / 2014–2026</span>
+        <span>02</span>
+      </div>
+
+      <div id="project-list"></div>
+
+    </section>
+
     <footer>
-        <span>SOPHIE DEAHL</span>
-        <span>PORTFOLIO / 2026</span>
+      <span>Sophie Deahl © 2026</span>
+      <a href="#top" id="back-to-top">Back to top ↑</a>
     </footer>
 
-</main>
+  </main>
+
+</div>
+
+<script src="projects.js"></script>
 
 <script>
 
-/* ─────────────────────────────
-   PROJECT CONTENT
+const list = document.getElementById("project-list");
 
-   Each project contains:
-   Category
-   Title
-   Subtitle
-   Description
-   Original HTML filename
-   Colour variation
-───────────────────────────── */
-
-const projects = [
-
-    [
-        'Commissioned work',
-        'Immersive Urban Futures',
-        'MAD Movement / RVO',
-        'Research and early visual concepts for an immersive policy game exploring complex urban challenges.',
-        'commissioned-3',
-        0
-    ],
-
-    [
-        '',
-        'Neighbourhood Mobility Hubs',
-        'Advier / Utrecht',
-        'Spatial research and mapping to identify opportunities for neighbourhood mobility hubs.',
-        'commissioned-1',
-        25
-    ],
-
-    [
-        '',
-        'Energy Grid Analysis',
-        'VORM',
-        'Questionnaire design and analysis of 49 housing developments to identify potential grid congestion risks.',
-        'commissioned-2',
-        55
-    ],
-
-    [
-        'Academic design & research',
-        'Root Hunt',
-        'Game development',
-        'From original illustrations to a playable game, exploring Houdini, Unreal Engine and visual programming.',
-        'other-1',
-        -25
-    ],
-
-    [
-        '',
-        'Just Energy Transition',
-        'Living Lab / Amsterdam Zuidoost',
-        'Five-month Living Lab combining community interviews, co-creation, stakeholder mapping and visual communication to explore a just energy transition.',
-        'msc-3',
-        75
-    ],
-
-    [
-        '',
-        'Urban Densification',
-        'MSc thesis / Rotterdam',
-        'Investigated how collaboration unfolds between different stakeholders involved in vertical building extensions, using 11 interviews, meeting observations and visual mapping.',
-        'msc-2',
-        110
-    ],
-
-    [
-        '',
-        'Mapping Gentrification',
-        'Participatory design',
-        'Developed and tested a mapping tool to explore residents’ experiences of neighbourhood change.',
-        'msc-1',
-        35
-    ],
-
-    [
-        '',
-        'Zaanstraat',
-        'Architectural collage',
-        'Visualising possible neighbourhood futures, green spaces, shared facilities and community life.',
-        'msc-4',
-        -40
-    ],
-
-    [
-        '',
-        'Female Interaction Design',
-        'TomTom / Product design',
-        'User research involving 50 participants informed a personal safety product concept and 3D-printed prototype.',
-        'other-2',
-        140
-    ],
-
-    [
-        'Social impact',
-        'Turning Waste into Opportunity',
-        'CHAKO / Zanzibar',
-        'Contributed to establishing an upcycling workshop supporting local women.',
-        'other-3',
-        -15
-    ]
-
+const colours = [
+  51, 42, 72, 25, 95,
+  125, 55, 18, 195, 38
 ];
 
-/* ─────────────────────────────
-   GENERATE PROJECT MENU
-───────────────────────────── */
+let activeProject = null;
 
-const root = document.querySelector('#projects');
-const blob = document.querySelector('.blob');
+function changeColour(hue) {
+  document.documentElement.style.setProperty(
+    "--blob", hue
+  );
+}
 
-const base =
-    'https://sophiedeahl.github.io/sophie-portfolio/';
+/* BUILD THE PROJECT INDEX */
 
-projects.forEach(
-    ([group, title, meta, story, path, hue], i) => {
+projects.forEach((project, index) => {
 
-        // Create category heading
+  const details = document.createElement("details");
+  details.className = "project";
+  details.id = project.id;
 
-        if (group) {
+  const number = String(index + 1).padStart(2, "0");
 
-            const g = document.createElement('div');
+  details.innerHTML = `
+    <summary>
+      <span class="project-number">${number}</span>
 
-            g.className = 'group';
-            g.textContent = group;
+      <span class="project-name">
+        ${project.title.trim()}
+        <span class="project-category">
+          ${project.category}
+        </span>
+      </span>
 
-            root.append(g);
-        }
+      <span class="indicator" aria-hidden="true">+</span>
+    </summary>
 
-        // Create expandable project
+    <div class="foldout"></div>
+  `;
 
-        const d = document.createElement('details');
+  const summary = details.querySelector("summary");
+  const foldout = details.querySelector(".foldout");
+  const hue = colours[index % colours.length];
 
-        d.dataset.hue = hue;
+  let loaded = false;
+  let loading = false;
 
-        d.innerHTML = `
+  summary.addEventListener("mouseenter", () => {
+    changeColour(hue);
+  });
 
-            <summary>
+  summary.addEventListener("mouseleave", () => {
+    changeColour(activeProject?.hue ?? 51);
+  });
 
-                <span class="num">
-                    ${String(i + 1).padStart(2, '0')}
-                </span>
+  summary.addEventListener("focus", () => {
+    changeColour(hue);
+  });
 
-                <span>${title}</span>
+  summary.addEventListener("blur", () => {
+    changeColour(activeProject?.hue ?? 51);
+  });
 
-                <span class="plus" aria-hidden="true">
-                    +
-                </span>
+  details.addEventListener("toggle", async () => {
 
-            </summary>
+    if (!details.open) {
 
-            <div class="story">
+      foldout.querySelectorAll("video").forEach(video => {
+        video.pause();
+      });
 
-                <div class="meta">
-                    ${meta}
-                </div>
+      if (activeProject?.element === details) {
+        activeProject = null;
+        changeColour(51);
+      }
 
-                <p>${story}</p>
-
-                <div class="visual">
-
-                    <div class="placeholder">
-                        PROJECT IMAGE / 01
-                    </div>
-
-                    <div class="placeholder">
-                        PROJECT IMAGE / 02
-                    </div>
-
-                </div>
-
-                <a href="${base + path}.html"
-                   target="_blank"
-                   rel="noopener">
-
-                    Read original project ↗
-
-                </a>
-
-            </div>
-
-        `;
-
-        root.append(d);
-
-        /* Change blob colour on hover */
-
-        d.addEventListener('pointerenter', () => {
-
-            blob.style.filter =
-                `hue-rotate(${hue}deg)`;
-
-        });
-
-        /* Return to active project colour */
-
-        d.addEventListener('pointerleave', () => {
-
-            const active =
-                root.querySelector('details[open]');
-
-            blob.style.filter =
-                `hue-rotate(${active?.dataset.hue || 0}deg)`;
-
-        });
-
-        /* Only one project open at a time */
-
-        d.addEventListener('toggle', () => {
-
-            if (d.open) {
-
-                root.querySelectorAll('details[open]')
-                    .forEach(x => {
-
-                        if (x !== d) {
-                            x.open = false;
-                        }
-
-                    });
-
-                blob.style.filter =
-                    `hue-rotate(${hue}deg)`;
-
-            }
-
-        });
-
+      return;
     }
-);
+
+    /* Only one project open at a time */
+
+    document.querySelectorAll(".project[open]")
+      .forEach(other => {
+        if (other !== details) {
+          other.open = false;
+        }
+      });
+
+    activeProject = {
+      element: details,
+      hue: hue
+    };
+
+    changeColour(hue);
+
+    if (loaded || loading) return;
+
+    loading = true;
+
+    foldout.innerHTML =
+      '<p class="loading">Opening project…</p>';
+
+    try {
+
+      /* Retrieve original project HTML */
+
+      const response = await fetch(project.href);
+
+      if (!response.ok) {
+        throw new Error("Project could not be loaded");
+      }
+
+      const html = await response.text();
+
+      const doc = new DOMParser()
+        .parseFromString(html, "text/html");
+
+      const content = doc.querySelector(".project-content");
+
+      if (!content) {
+        throw new Error("Project content not found");
+      }
+
+      /* Keep all original content and media */
+
+      content.querySelectorAll(
+        "script, style, .project-top-navigation"
+      ).forEach(element => element.remove());
+
+      content.querySelectorAll("img").forEach(img => {
+        img.loading = "lazy";
+      });
+
+      content.querySelectorAll("video").forEach(video => {
+        video.removeAttribute("autoplay");
+        video.setAttribute("controls", "");
+        video.setAttribute("preload", "none");
+      });
+
+      content.querySelectorAll("iframe").forEach(frame => {
+        frame.loading = "lazy";
+      });
+
+      foldout.innerHTML = content.innerHTML;
+
+      /* Include index image if it is different
+         from all existing project images */
+
+      const images = Array.from(
+        foldout.querySelectorAll("img")
+      );
+
+      const hasIndexImage = images.some(img =>
+        img.getAttribute("src") === project.image
+      );
+
+      if (project.image && !hasIndexImage) {
+
+        const link = document.createElement("a");
+        link.href = project.image;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+
+        const image = document.createElement("img");
+        image.src = project.image;
+        image.alt = project.title;
+        image.loading = "lazy";
+
+        image.addEventListener("error", () => {
+          link.remove();
+        });
+
+        link.appendChild(image);
+        foldout.appendChild(link);
+      }
+
+      const close = document.createElement("button");
+
+      close.className = "close-project";
+      close.textContent = "CLOSE PROJECT ↑";
+
+      close.addEventListener("click", () => {
+        details.open = false;
+        summary.focus({ preventScroll: true });
+        summary.scrollIntoView({
+          behavior: "smooth",
+          block: "center"
+        });
+      });
+
+      foldout.appendChild(close);
+
+      loaded = true;
+
+    } catch (error) {
+
+      foldout.innerHTML = "";
+
+      const fallback = document.createElement("a");
+
+      fallback.href = project.href;
+      fallback.textContent = "Open original project →";
+
+      foldout.appendChild(fallback);
+
+    } finally {
+      loading = false;
+    }
+
+  });
+
+  list.appendChild(details);
+
+});
+
+document.getElementById("back-to-top")
+  .addEventListener("click", event => {
+    event.preventDefault();
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  });
 
 </script>
 
