@@ -4,14 +4,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Sophie Deahl | Portfolio</title>
 
 <style>
 
+/* GENERAL */
+
 :root {
-  --paper: #f5f5f2;
-  --ink: #111;
-  --blob: 51;
+  --paper: #f3f3eb;
+  --ink: #111111;
 }
 
 * {
@@ -35,163 +37,170 @@ a {
   text-underline-offset: 4px;
 }
 
-/* ANIMATED COLOUR FIELD */
+button {
+  font-family: inherit;
+  color: inherit;
+}
+
+/* ANIMATED YELLOW BLOB */
 
 .blob {
   position: fixed;
-  z-index: -1;
+  z-index: 0;
   pointer-events: none;
-  width: 570px;
-  height: 780px;
-  left: -350px;
-  top: 29vh;
-  border-radius: 43% 57% 62% 38%;
+  width: 650px;
+  height: 750px;
+  right: -350px;
+  top: -180px;
+
   background: radial-gradient(
-    ellipse at center,
-    hsl(var(--blob), 100%, 51%) 0%,
-    hsl(var(--blob), 95%, 65%) 24%,
-    transparent 72%
+    ellipse at 45% 50%,
+    #ffdc00 0%,
+    #ffe000 20%,
+    #ffe84b 38%,
+    transparent 70%
   );
-  filter: blur(32px);
+
+  border-radius: 43% 57% 62% 38%;
+  filter: blur(28px);
   opacity: .85;
-  animation: breathe 12s ease-in-out infinite alternate;
-  transition: background 1s, filter 1s;
+
+  animation: breathe 10s ease-in-out infinite alternate;
+  transition: filter 1.5s ease;
 }
 
 @keyframes breathe {
+
   0% {
-    transform: scale(.94) rotate(-8deg);
+    transform: scale(.95) rotate(-12deg);
   }
+
   50% {
-    transform: scale(1.12, .96) translate(25px, -20px);
+    transform: scale(1.15, .9) translate(-25px, 30px);
   }
+
   100% {
-    transform: scale(1.03, 1.16) rotate(12deg);
+    transform: scale(.95, 1.2) rotate(15deg);
   }
+
 }
 
-/* PAGE STRUCTURE */
+/* FULL WIDTH PAGE */
 
 .page {
-  max-width: 1800px;
-  margin: auto;
-  padding: 75px 5% 50px;
-  display: grid;
-  grid-template-columns: 24% minmax(0, 1fr);
-  column-gap: 4%;
+  position: relative;
+  z-index: 1;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 55px 7% 35px;
 }
 
-.sidebar {
-  position: sticky;
-  top: 45px;
-  align-self: start;
-  font-size: 13px;
-  line-height: 1.65;
-}
-
-.contact a {
-  text-decoration: none;
-}
-
-.contact a:hover {
-  color: #ff6900;
-}
-
-.section-label {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  border-bottom: 1px solid #888;
-  padding-bottom: 8px;
-  margin-bottom: 17px;
-  font-size: 12px;
-  font-weight: 400;
-  text-transform: uppercase;
-}
-
-.sidebar p {
-  margin: 0 0 5px;
-}
-
-.about {
-  margin-top: 55px;
-  max-width: 270px;
-}
-
-.about p {
-  line-height: 1.5;
-}
-
-/* MAIN TITLE */
+/* HEADER */
 
 .masthead {
-  margin: 0 0 65px;
+  margin-bottom: 80px;
   animation: appear .8s ease both;
 }
 
+.topline {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  text-transform: uppercase;
+  margin-bottom: 35px;
+}
+
 .masthead h1 {
-  font-size: clamp(36px, 5vw, 78px);
-  letter-spacing: -.055em;
-  line-height: .98;
-  font-weight: 700;
+  font-size: clamp(42px, 9vw, 135px);
+  font-weight: 750;
+  line-height: .9;
+  letter-spacing: -.075em;
   margin: 0;
 }
 
-.masthead .subtitle {
-  font-size: clamp(21px, 2.7vw, 37px);
-  letter-spacing: -.045em;
+.portfolio-title {
+  font-size: clamp(35px, 6.5vw, 95px);
   font-weight: 400;
-  margin-top: 9px;
+  letter-spacing: -.065em;
+  line-height: 1;
+  margin: 8px 0 22px;
 }
 
-.portfolio-word {
-  font-weight: 400;
+.header-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 20px;
 }
 
-/* PROJECT INDEX */
-
-.project-index {
-  animation: reveal .9s .6s ease both;
+.subtitle {
+  font-size: clamp(17px, 2.4vw, 30px);
+  letter-spacing: -.04em;
 }
+
+.contact-link {
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.contact-link:hover {
+  text-decoration: underline;
+}
+
+/* INTRO ANIMATION */
 
 @keyframes appear {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
 
-@keyframes reveal {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(12px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
   }
+
 }
 
-.index-heading {
+.project-index {
+  animation: appear .9s .5s ease both;
+}
+
+/* SECTION HEADINGS */
+
+.project-group {
+  margin-top: 65px;
+}
+
+.project-group:first-child {
+  margin-top: 0;
+}
+
+.group-heading {
   display: flex;
   justify-content: space-between;
-  font-size: 12px;
-  padding-bottom: 12px;
+  align-items: baseline;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 10px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 400;
   text-transform: uppercase;
 }
 
-.project {
-  border-top: 1px solid #999;
-}
+/* PROJECT TITLES */
 
-.project:last-child {
-  border-bottom: 1px solid #999;
+.project {
+  border-bottom: 1px solid #b9b9b1;
 }
 
 .project summary {
   display: grid;
-  grid-template-columns: 35px minmax(0, 1fr) 24px;
-  gap: 15px;
-  align-items: baseline;
-  padding: 22px 0;
+  grid-template-columns: minmax(0, 1fr) 45px;
+  align-items: center;
+  gap: 20px;
+  padding: 23px 0;
   cursor: pointer;
   list-style: none;
 }
@@ -200,26 +209,11 @@ a {
   display: none;
 }
 
-.project-number {
-  font-size: 12px;
-  font-weight: 400;
-}
-
 .project-name {
-  font-size: clamp(19px, 2.1vw, 32px);
-  letter-spacing: -.035em;
-  line-height: 1.14;
+  font-size: clamp(21px, 2.5vw, 37px);
   font-weight: 400;
-}
-
-.project-category {
-  display: block;
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: .035em;
-  font-weight: 400;
-  margin-top: 8px;
-  color: #666;
+  line-height: 1.13;
+  letter-spacing: -.04em;
 }
 
 .project summary:hover .project-name,
@@ -228,15 +222,15 @@ a {
 }
 
 .project summary:focus-visible {
-  outline: 1px solid #111;
+  outline: 1px solid var(--ink);
   outline-offset: 5px;
 }
 
 .indicator {
-  font-size: 23px;
-  font-weight: 400;
+  font-size: 29px;
+  font-weight: 300;
   text-align: right;
-  transition: transform .35s ease;
+  transition: transform .4s ease;
 }
 
 .project[open] .indicator {
@@ -246,12 +240,12 @@ a {
 /* EXPANDED PROJECT */
 
 .foldout {
-  padding: 12px 0 50px 50px;
   min-width: 0;
+  padding: 20px 0 65px;
 }
 
 .project[open] .foldout {
-  animation: reveal .45s ease both;
+  animation: appear .65s ease both;
 }
 
 .foldout img,
@@ -264,6 +258,7 @@ a {
 
 .foldout img {
   height: auto;
+  object-fit: contain;
 }
 
 .foldout video {
@@ -272,7 +267,7 @@ a {
 
 .foldout iframe {
   border: 0;
-  height: 380px;
+  height: 450px;
 }
 
 .foldout figure {
@@ -280,65 +275,103 @@ a {
 }
 
 .foldout p {
-  font-size: 15px;
-  line-height: 1.55;
+  font-size: clamp(15px, 1.25vw, 18px);
+  line-height: 1.6;
   letter-spacing: -.015em;
-  margin: 0 0 19px;
+  max-width: 65ch;
+  margin: 0 0 20px;
 }
 
 .foldout h2 {
-  font-size: 18px;
-  line-height: 1.3;
-  margin: 0 0 18px;
+  font-size: clamp(23px, 3vw, 40px);
+  font-weight: 600;
+  letter-spacing: -.045em;
+  line-height: 1.1;
+  margin: 0 0 25px;
 }
+
+.foldout h3 {
+  font-size: 19px;
+  letter-spacing: -.025em;
+}
+
+.foldout figcaption {
+  font-size: 12px;
+  line-height: 1.4;
+  margin-top: 9px;
+  color: #555;
+}
+
+/* PROJECT HERO */
 
 .foldout .project-hero {
-  margin-bottom: 25px;
+  position: relative;
+  height: auto;
+  min-height: 0;
+  margin: 0 0 35px;
 }
 
-.foldout .project-hero-content {
+.foldout .project-hero img {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+}
+
+.foldout .project-hero-content,
+.foldout .project-hero-overlay,
+.foldout .hero-overlay {
   display: none;
 }
+
+/* PROJECT INFORMATION */
 
 .foldout .project-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 20px;
-  font-size: 12px;
-  margin: 0 0 25px;
+  gap: 10px 25px;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 30px;
 }
 
 .foldout .project-year {
-  font-weight: bold;
+  font-weight: 700;
 }
 
 .foldout .project-disciplines {
-  font-size: 11px;
+  font-size: 12px;
   text-transform: uppercase;
   line-height: 1.5;
   border-bottom: 1px solid #aaa;
-  padding-bottom: 10px;
-  margin-bottom: 20px;
+  padding-bottom: 12px;
+  margin-bottom: 35px;
 }
 
-/* PRESERVE INDIVIDUAL PROJECT COMPOSITIONS */
+/* EDITORIAL PROJECT LAYOUTS */
 
 .foldout .project-grid,
 .foldout .project-details,
 .foldout .project-layout,
 .foldout section.project-story {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: 40px;
   align-items: start;
 }
 
-.foldout .project-gallery,
+.foldout .project-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+  margin-top: 35px;
+}
+
 .foldout .photo-section {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  margin-top: 28px;
+  gap: 20px;
+  margin-top: 35px;
 }
 
 .foldout .project-gallery:has(> a:only-child) {
@@ -350,38 +383,24 @@ a {
 .foldout .video-stack {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 25px;
 }
 
 .foldout .project-visuals,
 .foldout .network-section,
 .foldout .sketch-section,
 .foldout .project-extra-image {
-  margin-top: 28px;
+  margin-top: 40px;
 }
 
 .foldout .project-visuals {
   display: grid;
-  gap: 25px;
+  gap: 30px;
 }
 
 .foldout .project-placeholder,
 .foldout .video-placeholder {
   display: none;
-}
-
-.foldout a:has(img) {
-  display: block;
-  cursor: zoom-in;
-  overflow: hidden;
-}
-
-.foldout a img {
-  transition: transform .45s ease;
-}
-
-.foldout a:hover img {
-  transform: scale(1.015);
 }
 
 .foldout .photo-credit {
@@ -390,32 +409,109 @@ a {
   margin-top: 15px;
 }
 
+/* IMAGE INTERACTION */
+
+.foldout a:has(img) {
+  display: block;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.foldout img {
+  transition: opacity .3s ease;
+}
+
+.foldout a:hover img {
+  opacity: .9;
+}
+
+.additional-image {
+  display: block;
+  margin-top: 35px;
+}
+
+/* IMAGE LIGHTBOX */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 5%;
+  border: 0;
+  background: rgba(243, 243, 235, .98);
+}
+
+.lightbox[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox img {
+  max-width: 100%;
+  max-height: 90vh;
+  object-fit: contain;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  border: none;
+  background: transparent;
+  font-size: 35px;
+  cursor: pointer;
+}
+
+/* CLOSE PROJECT */
+
+.close-project {
+  display: block;
+  margin: 45px 0 0 auto;
+  border: 0;
+  border-bottom: 1px solid var(--ink);
+  background: none;
+  padding: 7px 0;
+  font-size: 12px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.close-project:hover {
+  font-weight: 700;
+}
+
 .loading {
   font-size: 13px;
   color: #666;
 }
 
-.close-project {
-  display: block;
-  margin: 35px 0 0 auto;
-  border: 0;
-  border-bottom: 1px solid #111;
-  background: none;
-  padding: 5px 0;
-  color: inherit;
-  font: inherit;
-  font-size: 12px;
-  cursor: pointer;
-}
-
 /* FOOTER */
 
 footer {
-  margin-top: 55px;
+  border-top: 1px solid var(--ink);
+  margin-top: 85px;
+  padding-top: 15px;
   display: flex;
   justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 15px;
   font-size: 11px;
   text-transform: uppercase;
+}
+
+footer a {
+  text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline;
 }
 
 /* MOBILE */
@@ -423,40 +519,50 @@ footer {
 @media (max-width: 760px) {
 
   .page {
-    padding: 35px 6% 30px;
-    grid-template-columns: 1fr;
-  }
-
-  .sidebar {
-    position: static;
-    order: 2;
-    margin-top: 55px;
-  }
-
-  .main {
-    order: 1;
+    padding: 30px 6%;
   }
 
   .masthead {
-    margin-bottom: 50px;
+    margin-bottom: 55px;
+  }
+
+  .topline {
+    font-size: 9px;
+    margin-bottom: 25px;
   }
 
   .masthead h1 {
-    font-size: clamp(34px, 8vw, 55px);
+    font-size: clamp(37px, 10vw, 70px);
+  }
+
+  .portfolio-title {
+    font-size: clamp(32px, 8vw, 55px);
+  }
+
+  .subtitle {
+    font-size: 17px;
+  }
+
+  .project-group {
+    margin-top: 45px;
   }
 
   .project summary {
-    grid-template-columns: 22px minmax(0, 1fr) 20px;
-    gap: 9px;
-    padding: 20px 0;
+    grid-template-columns: minmax(0, 1fr) 22px;
+    gap: 12px;
+    padding: 19px 0;
   }
 
   .project-name {
-    font-size: 22px;
+    font-size: 23px;
+  }
+
+  .indicator {
+    font-size: 23px;
   }
 
   .foldout {
-    padding-left: 0;
+    padding: 15px 0 35px;
   }
 
   .foldout .project-grid,
@@ -466,18 +572,31 @@ footer {
   .foldout .project-gallery,
   .foldout .photo-section {
     grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .foldout iframe {
+    height: 320px;
   }
 
   .blob {
-    width: 380px;
-    height: 600px;
-    left: -270px;
-    opacity: .65;
+    width: 420px;
+    height: 500px;
+    right: -250px;
+    top: -120px;
+    opacity: .7;
+  }
+
+  footer {
+    margin-top: 55px;
   }
 
 }
 
+/* ACCESSIBILITY */
+
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {
@@ -485,6 +604,7 @@ footer {
     transition: none !important;
     scroll-behavior: auto !important;
   }
+
 }
 
 </style>
@@ -494,313 +614,657 @@ footer {
 
 <div class="blob" aria-hidden="true"></div>
 
-<div class="page">
+<div class="page" id="top">
 
-  <aside class="sidebar" id="about">
+  <!-- HEADER -->
 
-    <div class="contact">
-      <div class="section-label">Contact</div>
+  <header class="masthead">
 
-      <p>LONDON, UK</p>
-
-      <p>
-        <a href="mailto:deahl@hotmail.com">
-          DEAHL@HOTMAIL.COM
-        </a>
-      </p>
-
-      <p>RIGHT TO WORK IN THE UK</p>
+    <div class="topline">
+      <span>Selected work / 2014—2026</span>
+      <span>London, UK</span>
     </div>
 
-    <div class="about">
+    <h1>SOPHIE DEAHL</h1>
 
-      <div class="section-label">
-        <span>Profile</span>
-        <span>01</span>
-      </div>
-
-      <p>
-        I am an interdisciplinary designer and researcher
-        with a background in product design engineering
-        and urban sustainability.
-      </p>
-
-      <p>
-        I enjoy exploring ideas, making things and
-        experimenting with creative technologies.
-        I combine research, visual thinking and
-        hands-on design to address social and
-        environmental challenges.
-      </p>
-
+    <div class="portfolio-title">
+      PORTFOLIO
     </div>
 
-  </aside>
+    <div class="header-bottom">
 
-  <main class="main">
-
-    <header class="masthead">
-
-      <h1>
-        SOPHIE DEAHL
-        <span class="portfolio-word">| PORTFOLIO</span>
-      </h1>
-
-      <div class="subtitle">
+      <span class="subtitle">
         Designer &amp; Researcher
-      </div>
+      </span>
 
-    </header>
+      <a class="contact-link"
+         href="mailto:deahl@hotmail.com">
+        CONTACT ↗
+      </a>
 
-    <section class="project-index" id="projects">
+    </div>
 
-      <div class="index-heading">
-        <span>Selected projects / 2014–2026</span>
-        <span>02</span>
-      </div>
+  </header>
 
-      <div id="project-list"></div>
+  <!-- PROJECT INDEX -->
 
-    </section>
+  <main class="project-index">
 
-    <footer>
-      <span>Sophie Deahl © 2026</span>
-      <a href="#top" id="back-to-top">Back to top ↑</a>
-    </footer>
+    <div id="project-list"></div>
 
   </main>
 
+  <!-- FOOTER -->
+
+  <footer>
+
+    <span>© Sophie Deahl 2026</span>
+
+    <a href="mailto:deahl@hotmail.com">
+      Get in touch ↗
+    </a>
+
+    <a href="#top">
+      Back to top ↑
+    </a>
+
+  </footer>
+
 </div>
+
+<!-- IMAGE VIEWER -->
+
+<dialog class="lightbox" id="lightbox">
+
+  <button class="lightbox-close"
+          aria-label="Close image">
+    ×
+  </button>
+
+  <img id="lightbox-image" alt="">
+
+</dialog>
+
+<!-- EXISTING PROJECT DATA -->
 
 <script src="projects.js"></script>
 
 <script>
 
+/* PROJECT CATEGORIES */
+
+const groups = [
+
+  {
+    title: "Commissioned work",
+    ids: [
+      "mobility-hub",
+      "ix-game",
+      "energy-grid"
+    ]
+  },
+
+  {
+    title: "Academic work",
+    ids: [
+      "msc-2",
+      "msc-1",
+      "msc-3",
+      "other-1",
+      "msc-4",
+      "other-2"
+    ]
+  },
+
+  {
+    title: "Social impact",
+    ids: [
+      "other-3"
+    ]
+  }
+
+];
+
 const list = document.getElementById("project-list");
+const blob = document.querySelector(".blob");
 
 const colours = [
-  51, 42, 72, 25, 95,
-  125, 55, 18, 195, 38
+  0, -25, 25, 45, -15,
+  65, 100, 15, -35, -10
 ];
 
 let activeProject = null;
+let projectIndex = 0;
+
+const reducedMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+).matches;
+
+/* CHANGE BLOB COLOUR */
 
 function changeColour(hue) {
-  document.documentElement.style.setProperty(
-    "--blob", hue
-  );
+
+  blob.style.filter =
+    `blur(28px) hue-rotate(${hue}deg)`;
+
 }
 
-/* BUILD THE PROJECT INDEX */
+/* IMAGE LIGHTBOX */
 
-projects.forEach((project, index) => {
+const lightbox = document.getElementById("lightbox");
 
-  const details = document.createElement("details");
-  details.className = "project";
-  details.id = project.id;
+const lightboxImage =
+  document.getElementById("lightbox-image");
 
-  const number = String(index + 1).padStart(2, "0");
+function showImage(src, alt) {
 
-  details.innerHTML = `
-    <summary>
-      <span class="project-number">${number}</span>
+  lightboxImage.src = src;
+  lightboxImage.alt = alt || "Project image";
 
-      <span class="project-name">
-        ${project.title.trim()}
-        <span class="project-category">
-          ${project.category}
-        </span>
-      </span>
+  lightbox.showModal();
 
-      <span class="indicator" aria-hidden="true">+</span>
-    </summary>
+}
 
-    <div class="foldout"></div>
-  `;
-
-  const summary = details.querySelector("summary");
-  const foldout = details.querySelector(".foldout");
-  const hue = colours[index % colours.length];
-
-  let loaded = false;
-  let loading = false;
-
-  summary.addEventListener("mouseenter", () => {
-    changeColour(hue);
+document.querySelector(".lightbox-close")
+  .addEventListener("click", () => {
+    lightbox.close();
   });
 
-  summary.addEventListener("mouseleave", () => {
-    changeColour(activeProject?.hue ?? 51);
-  });
+lightbox.addEventListener("click", event => {
 
-  summary.addEventListener("focus", () => {
-    changeColour(hue);
-  });
-
-  summary.addEventListener("blur", () => {
-    changeColour(activeProject?.hue ?? 51);
-  });
-
-  details.addEventListener("toggle", async () => {
-
-    if (!details.open) {
-
-      foldout.querySelectorAll("video").forEach(video => {
-        video.pause();
-      });
-
-      if (activeProject?.element === details) {
-        activeProject = null;
-        changeColour(51);
-      }
-
-      return;
-    }
-
-    /* Only one project open at a time */
-
-    document.querySelectorAll(".project[open]")
-      .forEach(other => {
-        if (other !== details) {
-          other.open = false;
-        }
-      });
-
-    activeProject = {
-      element: details,
-      hue: hue
-    };
-
-    changeColour(hue);
-
-    if (loaded || loading) return;
-
-    loading = true;
-
-    foldout.innerHTML =
-      '<p class="loading">Opening project…</p>';
-
-    try {
-
-      /* Retrieve original project HTML */
-
-      const response = await fetch(project.href);
-
-      if (!response.ok) {
-        throw new Error("Project could not be loaded");
-      }
-
-      const html = await response.text();
-
-      const doc = new DOMParser()
-        .parseFromString(html, "text/html");
-
-      const content = doc.querySelector(".project-content");
-
-      if (!content) {
-        throw new Error("Project content not found");
-      }
-
-      /* Keep all original content and media */
-
-      content.querySelectorAll(
-        "script, style, .project-top-navigation"
-      ).forEach(element => element.remove());
-
-      content.querySelectorAll("img").forEach(img => {
-        img.loading = "lazy";
-      });
-
-      content.querySelectorAll("video").forEach(video => {
-        video.removeAttribute("autoplay");
-        video.setAttribute("controls", "");
-        video.setAttribute("preload", "none");
-      });
-
-      content.querySelectorAll("iframe").forEach(frame => {
-        frame.loading = "lazy";
-      });
-
-      foldout.innerHTML = content.innerHTML;
-
-      /* Include index image if it is different
-         from all existing project images */
-
-      const images = Array.from(
-        foldout.querySelectorAll("img")
-      );
-
-      const hasIndexImage = images.some(img =>
-        img.getAttribute("src") === project.image
-      );
-
-      if (project.image && !hasIndexImage) {
-
-        const link = document.createElement("a");
-        link.href = project.image;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-
-        const image = document.createElement("img");
-        image.src = project.image;
-        image.alt = project.title;
-        image.loading = "lazy";
-
-        image.addEventListener("error", () => {
-          link.remove();
-        });
-
-        link.appendChild(image);
-        foldout.appendChild(link);
-      }
-
-      const close = document.createElement("button");
-
-      close.className = "close-project";
-      close.textContent = "CLOSE PROJECT ↑";
-
-      close.addEventListener("click", () => {
-        details.open = false;
-        summary.focus({ preventScroll: true });
-        summary.scrollIntoView({
-          behavior: "smooth",
-          block: "center"
-        });
-      });
-
-      foldout.appendChild(close);
-
-      loaded = true;
-
-    } catch (error) {
-
-      foldout.innerHTML = "";
-
-      const fallback = document.createElement("a");
-
-      fallback.href = project.href;
-      fallback.textContent = "Open original project →";
-
-      foldout.appendChild(fallback);
-
-    } finally {
-      loading = false;
-    }
-
-  });
-
-  list.appendChild(details);
+  if (event.target === lightbox) {
+    lightbox.close();
+  }
 
 });
 
-document.getElementById("back-to-top")
-  .addEventListener("click", event => {
-    event.preventDefault();
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth"
+/* BUILD PROJECT GROUPS */
+
+groups.forEach((group, groupIndex) => {
+
+  const section = document.createElement("section");
+
+  section.className = "project-group";
+
+  const heading = document.createElement("h2");
+
+  heading.className = "group-heading";
+
+  heading.innerHTML = `
+    <span>${group.title}</span>
+    <span>
+      ${String(groupIndex + 1).padStart(2, "0")}
+    </span>
+  `;
+
+  section.appendChild(heading);
+
+  group.ids.forEach(id => {
+
+    const project = projects.find(p => p.id === id);
+
+    if (!project) return;
+
+    const index = projectIndex++;
+
+    const hue = colours[index % colours.length];
+
+    const details = document.createElement("details");
+
+    details.className = "project";
+    details.id = project.id;
+
+    details.innerHTML = `
+
+      <summary>
+
+        <span class="project-name">
+          ${project.title.trim()}
+        </span>
+
+        <span class="indicator" aria-hidden="true">
+          +
+        </span>
+
+      </summary>
+
+      <div class="foldout"></div>
+
+    `;
+
+    const summary = details.querySelector("summary");
+
+    const foldout = details.querySelector(".foldout");
+
+    let loaded = false;
+    let loading = false;
+
+    /* HOVER INTERACTION */
+
+    summary.addEventListener("mouseenter", () => {
+
+      changeColour(hue);
+
     });
+
+    summary.addEventListener("mouseleave", () => {
+
+      changeColour(activeProject?.hue ?? 0);
+
+    });
+
+    summary.addEventListener("focus", () => {
+
+      changeColour(hue);
+
+    });
+
+    summary.addEventListener("blur", () => {
+
+      changeColour(activeProject?.hue ?? 0);
+
+    });
+
+    /* OPEN AND CLOSE PROJECT */
+
+    details.addEventListener("toggle", async () => {
+
+      if (!details.open) {
+
+        foldout.querySelectorAll("video")
+          .forEach(video => video.pause());
+
+        if (activeProject?.element === details) {
+
+          activeProject = null;
+          changeColour(0);
+
+        }
+
+        return;
+
+      }
+
+      /* Only one project open at a time */
+
+      document.querySelectorAll(".project[open]")
+        .forEach(other => {
+
+          if (other !== details) {
+            other.open = false;
+          }
+
+        });
+
+      activeProject = {
+        element: details,
+        hue: hue
+      };
+
+      changeColour(hue);
+
+      if (loaded || loading) return;
+
+      loading = true;
+
+      foldout.innerHTML =
+        '<p class="loading">Opening project…</p>';
+
+      try {
+
+        /* LOAD EXISTING PROJECT PAGE */
+
+        const projectURL = new URL(
+          project.href,
+          document.baseURI
+        );
+
+        const response = await fetch(projectURL.href);
+
+        if (!response.ok) {
+
+          throw new Error(
+            "Project could not be loaded"
+          );
+
+        }
+
+        const html = await response.text();
+
+        const doc = new DOMParser()
+          .parseFromString(html, "text/html");
+
+        const content =
+          doc.querySelector(".project-content")
+          || doc.querySelector("main");
+
+        if (!content) {
+
+          throw new Error(
+            "Project content not found"
+          );
+
+        }
+
+        /* REMOVE OLD NAVIGATION AND SCRIPTS */
+
+        content.querySelectorAll(
+          "script, style, .project-top-navigation, .project-navigation"
+        ).forEach(element => element.remove());
+
+        /* KEEP ALL ORIGINAL IMAGES */
+
+        content.querySelectorAll("img")
+          .forEach(img => {
+
+            img.loading = "lazy";
+
+            const src = img.getAttribute("src");
+
+            if (src) {
+
+              img.src = new URL(
+                src,
+                projectURL
+              ).href;
+
+            }
+
+          });
+
+        /* KEEP ALL ORIGINAL VIDEOS */
+
+        content.querySelectorAll("video")
+          .forEach(video => {
+
+            video.removeAttribute("autoplay");
+
+            video.setAttribute("controls", "");
+
+            video.setAttribute("preload", "none");
+
+            video.setAttribute("playsinline", "");
+
+            ["src", "poster"].forEach(attribute => {
+
+              const value =
+                video.getAttribute(attribute);
+
+              if (value) {
+
+                video.setAttribute(
+                  attribute,
+                  new URL(value, projectURL).href
+                );
+
+              }
+
+            });
+
+          });
+
+        content.querySelectorAll("source")
+          .forEach(source => {
+
+            const src = source.getAttribute("src");
+
+            if (src) {
+
+              source.src = new URL(
+                src,
+                projectURL
+              ).href;
+
+            }
+
+          });
+
+        /* KEEP INTERACTIVE MAPS */
+
+        content.querySelectorAll("iframe")
+          .forEach(frame => {
+
+            frame.loading = "lazy";
+
+            const src = frame.getAttribute("src");
+
+            if (src) {
+
+              frame.src = new URL(
+                src,
+                projectURL
+              ).href;
+
+            }
+
+          });
+
+        /* PRESERVE LINKS */
+
+        content.querySelectorAll("a[href]")
+          .forEach(link => {
+
+            const href = link.getAttribute("href");
+
+            if (href && !href.startsWith("#")) {
+
+              link.href = new URL(
+                href,
+                projectURL
+              ).href;
+
+            }
+
+          });
+
+        /* IMPORT PROJECT CONTENT */
+
+        foldout.innerHTML = content.innerHTML;
+
+        /* INCLUDE ORIGINAL HERO IF OUTSIDE MAIN */
+
+        const originalHero =
+          doc.querySelector(".project-hero");
+
+        if (
+          originalHero &&
+          !content.contains(originalHero)
+        ) {
+
+          const heroImage =
+            originalHero.querySelector("img");
+
+          if (heroImage) {
+
+            const src = heroImage.getAttribute("src");
+
+            if (src) {
+
+              const image = document.createElement("img");
+
+              image.src = new URL(
+                src,
+                projectURL
+              ).href;
+
+              image.alt = project.title;
+              image.loading = "lazy";
+
+              const existingImages = Array.from(
+                foldout.querySelectorAll("img")
+              );
+
+              if (!existingImages.some(
+                img => img.src === image.src
+              )) {
+
+                const hero =
+                  document.createElement("div");
+
+                hero.className = "project-hero";
+
+                hero.appendChild(image);
+
+                foldout.prepend(hero);
+
+              }
+
+            }
+
+          }
+
+        }
+
+        /* INCLUDE ORIGINAL INDEX IMAGE */
+
+        if (project.image) {
+
+          const imageURL = new URL(
+            project.image,
+            document.baseURI
+          ).href;
+
+          const images = Array.from(
+            foldout.querySelectorAll("img")
+          );
+
+          const alreadyIncluded = images.some(
+            img => img.src === imageURL
+          );
+
+          if (!alreadyIncluded) {
+
+            const image = document.createElement("img");
+
+            image.src = imageURL;
+            image.alt = project.title;
+            image.loading = "lazy";
+
+            image.className = "additional-image";
+
+            image.addEventListener("error", () => {
+              image.remove();
+            });
+
+            foldout.appendChild(image);
+
+          }
+
+        }
+
+        /* MAKE IMAGES CLICKABLE */
+
+        foldout.querySelectorAll("img")
+          .forEach(img => {
+
+            img.style.cursor = "zoom-in";
+
+            img.setAttribute("tabindex", "0");
+
+            img.addEventListener("click", event => {
+
+              event.preventDefault();
+              event.stopPropagation();
+
+              showImage(
+                img.currentSrc || img.src,
+                img.alt
+              );
+
+            });
+
+            img.addEventListener("keydown", event => {
+
+              if (
+                event.key === "Enter" ||
+                event.key === " "
+              ) {
+
+                event.preventDefault();
+
+                showImage(
+                  img.currentSrc || img.src,
+                  img.alt
+                );
+
+              }
+
+            });
+
+          });
+
+        /* CLOSE PROJECT BUTTON */
+
+        const close = document.createElement("button");
+
+        close.className = "close-project";
+
+        close.textContent = "Close project ↑";
+
+        close.addEventListener("click", () => {
+
+          details.open = false;
+
+          summary.focus({
+            preventScroll: true
+          });
+
+          summary.scrollIntoView({
+
+            behavior: reducedMotion
+              ? "auto"
+              : "smooth",
+
+            block: "center"
+
+          });
+
+        });
+
+        foldout.appendChild(close);
+
+        loaded = true;
+
+      } catch (error) {
+
+        console.error(
+          "Project loading failed:",
+          error
+        );
+
+        foldout.innerHTML = "";
+
+        const message = document.createElement("p");
+
+        message.textContent =
+          "This project could not be loaded.";
+
+        const fallback = document.createElement("a");
+
+        fallback.href = project.href;
+
+        fallback.textContent =
+          "Open original project ↗";
+
+        foldout.appendChild(message);
+
+        foldout.appendChild(fallback);
+
+      } finally {
+
+        loading = false;
+
+      }
+
+    });
+
+    section.appendChild(details);
+
   });
+
+  list.appendChild(section);
+
+});
 
 </script>
 
