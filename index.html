@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -42,7 +41,7 @@ button {
   color: inherit;
 }
 
-/* ANIMATED YELLOW BLOB */
+/* ANIMATED COLOUR BLOB */
 
 .blob {
   position: fixed;
@@ -70,7 +69,6 @@ button {
 }
 
 @keyframes breathe {
-
   0% {
     transform: scale(.95) rotate(-12deg);
   }
@@ -82,7 +80,6 @@ button {
   100% {
     transform: scale(.95, 1.2) rotate(15deg);
   }
-
 }
 
 /* FULL WIDTH PAGE */
@@ -100,14 +97,6 @@ button {
 .masthead {
   margin-bottom: 80px;
   animation: appear .8s ease both;
-}
-
-.topline {
-  display: flex;
-  justify-content: space-between;
-  font-size: 11px;
-  text-transform: uppercase;
-  margin-bottom: 35px;
 }
 
 .masthead h1 {
@@ -150,7 +139,6 @@ button {
 /* INTRO ANIMATION */
 
 @keyframes appear {
-
   from {
     opacity: 0;
     transform: translateY(12px);
@@ -160,7 +148,6 @@ button {
     opacity: 1;
     transform: translateY(0);
   }
-
 }
 
 .project-index {
@@ -241,6 +228,7 @@ button {
 
 .foldout {
   min-width: 0;
+  max-width: 1100px;
   padding: 20px 0 65px;
 }
 
@@ -248,40 +236,22 @@ button {
   animation: appear .65s ease both;
 }
 
-.foldout img,
-.foldout video,
-.foldout iframe {
-  display: block;
-  width: 100%;
-  max-width: 100%;
-}
-
-.foldout img {
-  height: auto;
-  object-fit: contain;
-}
-
-.foldout video {
-  height: auto;
-}
-
-.foldout iframe {
-  border: 0;
-  height: 450px;
-}
-
-.foldout figure {
-  margin: 0;
-}
+/* PROJECT TYPOGRAPHY */
 
 .foldout p {
   font-size: clamp(15px, 1.25vw, 18px);
-  line-height: 1.6;
+  line-height: 1.65;
   letter-spacing: -.015em;
-  max-width: 65ch;
+  max-width: 72ch;
   margin: 0 0 20px;
 }
 
+.foldout li {
+  max-width: 72ch;
+  line-height: 1.65;
+}
+
+.foldout h1,
 .foldout h2 {
   font-size: clamp(23px, 3vw, 40px);
   font-weight: 600;
@@ -293,6 +263,12 @@ button {
 .foldout h3 {
   font-size: 19px;
   letter-spacing: -.025em;
+  margin: 30px 0 12px;
+}
+
+.foldout h4 {
+  font-size: 16px;
+  margin: 24px 0 10px;
 }
 
 .foldout figcaption {
@@ -302,22 +278,9 @@ button {
   color: #555;
 }
 
-/* PROJECT HERO */
+/* REMOVE ORIGINAL PROJECT BANNERS */
 
-.foldout .project-hero {
-  position: relative;
-  height: auto;
-  min-height: 0;
-  margin: 0 0 35px;
-}
-
-.foldout .project-hero img {
-  width: 100%;
-  height: auto;
-  max-height: none;
-  object-fit: contain;
-}
-
+.foldout .project-hero,
 .foldout .project-hero-content,
 .foldout .project-hero-overlay,
 .foldout .hero-overlay {
@@ -348,16 +311,80 @@ button {
   margin-bottom: 35px;
 }
 
-/* EDITORIAL PROJECT LAYOUTS */
+/* TEXT-FIRST EDITORIAL LAYOUT */
 
 .foldout .project-grid,
 .foldout .project-details,
 .foldout .project-layout,
-.foldout section.project-story {
+.foldout section.project-story,
+.foldout .project-column {
+  display: block;
+}
+
+.foldout .article-intro {
+  margin-bottom: 25px;
+}
+
+/* PROJECT IMAGES AND MEDIA */
+
+.foldout img,
+.foldout video,
+.foldout iframe {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+}
+
+.foldout img {
+  height: auto;
+  object-fit: contain;
+  transition: opacity .3s ease;
+}
+
+.foldout video {
+  height: auto;
+}
+
+.foldout iframe {
+  border: 0;
+  height: 450px;
+}
+
+.foldout figure {
+  margin: 0;
+}
+
+/* IMAGE GALLERIES */
+
+.foldout .article-gallery {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
-  gap: 40px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
   align-items: start;
+  margin-top: 36px;
+  padding-top: 24px;
+  border-top: 1px solid #b9b9b1;
+}
+
+.foldout .article-gallery > :is(
+  .project-gallery,
+  .photo-section,
+  .project-visuals,
+  .network-section,
+  .sketch-section,
+  .project-extra-image,
+  .video-stack,
+  iframe,
+  video
+) {
+  grid-column: 1 / -1;
+  margin-top: 0;
+}
+
+.foldout .article-gallery img {
+  max-height: 480px;
+  object-fit: contain;
+  object-position: left top;
 }
 
 .foldout .project-gallery {
@@ -379,7 +406,10 @@ button {
   margin-top: 0;
 }
 
-.foldout .project-column,
+.foldout .project-gallery:has(> a:only-child) img {
+  max-width: 700px;
+}
+
 .foldout .video-stack {
   display: flex;
   flex-direction: column;
@@ -417,17 +447,9 @@ button {
   cursor: zoom-in;
 }
 
-.foldout img {
-  transition: opacity .3s ease;
-}
-
-.foldout a:hover img {
+.foldout a:hover img,
+.foldout img:hover {
   opacity: .9;
-}
-
-.additional-image {
-  display: block;
-  margin-top: 35px;
 }
 
 /* IMAGE LIGHTBOX */
@@ -526,11 +548,6 @@ footer a:hover {
     margin-bottom: 55px;
   }
 
-  .topline {
-    font-size: 9px;
-    margin-bottom: 25px;
-  }
-
   .masthead h1 {
     font-size: clamp(37px, 10vw, 70px);
   }
@@ -565,14 +582,15 @@ footer a:hover {
     padding: 15px 0 35px;
   }
 
-  .foldout .project-grid,
-  .foldout .project-details,
-  .foldout .project-layout,
-  .foldout section.project-story,
+  .foldout .article-gallery,
   .foldout .project-gallery,
   .foldout .photo-section {
     grid-template-columns: 1fr;
     gap: 25px;
+  }
+
+  .foldout .article-gallery img {
+    max-height: none;
   }
 
   .foldout iframe {
@@ -619,11 +637,6 @@ footer a:hover {
   <!-- HEADER -->
 
   <header class="masthead">
-
-    <div class="topline">
-      <span>Selected work / 2014—2026</span>
-      <span>London, UK</span>
-    </div>
 
     <h1>SOPHIE DEAHL</h1>
 
@@ -885,7 +898,7 @@ groups.forEach((group, groupIndex) => {
 
       }
 
-      /* Only one project open at a time */
+      /* ONLY ONE PROJECT OPEN AT A TIME */
 
       document.querySelectorAll(".project[open]")
         .forEach(other => {
@@ -952,7 +965,43 @@ groups.forEach((group, groupIndex) => {
           "script, style, .project-top-navigation, .project-navigation"
         ).forEach(element => element.remove());
 
-        /* KEEP ALL ORIGINAL IMAGES */
+        /* REMOVE LARGE OPENING IMAGES */
+        /* RETAIN WRITTEN INFORMATION */
+
+        content.querySelectorAll(".project-hero")
+          .forEach(hero => {
+
+            const copy = document.createElement("div");
+
+            copy.className = "article-intro";
+
+            hero.querySelectorAll(
+              "p, h2, h3, .project-meta, .project-disciplines"
+            ).forEach(el => {
+
+              if (
+                el.parentElement.closest(
+                  "p, h2, h3, .project-meta, .project-disciplines"
+                )
+              ) return;
+
+              copy.appendChild(el.cloneNode(true));
+
+            });
+
+            if (copy.childElementCount) {
+
+              hero.replaceWith(copy);
+
+            } else {
+
+              hero.remove();
+
+            }
+
+          });
+
+        /* KEEP ORIGINAL ARTICLE IMAGES */
 
         content.querySelectorAll("img")
           .forEach(img => {
@@ -972,7 +1021,7 @@ groups.forEach((group, groupIndex) => {
 
           });
 
-        /* KEEP ALL ORIGINAL VIDEOS */
+        /* KEEP ORIGINAL VIDEOS */
 
         content.querySelectorAll("video")
           .forEach(video => {
@@ -1061,94 +1110,81 @@ groups.forEach((group, groupIndex) => {
 
         foldout.innerHTML = content.innerHTML;
 
-        /* INCLUDE ORIGINAL HERO IF OUTSIDE MAIN */
+        /* REMOVE ANY REMAINING HERO ELEMENTS */
 
-        const originalHero =
-          doc.querySelector(".project-hero");
+        foldout.querySelectorAll(
+          ".project-hero, .project-hero-overlay, .hero-overlay"
+        ).forEach(el => el.remove());
 
-        if (
-          originalHero &&
-          !content.contains(originalHero)
-        ) {
+        /* MOVE VISUALS BELOW WRITTEN CONTENT */
 
-          const heroImage =
-            originalHero.querySelector("img");
+        const gallery = document.createElement("div");
 
-          if (heroImage) {
+        gallery.className = "article-gallery";
 
-            const src = heroImage.getAttribute("src");
+        const mediaSelector =
+          "img, video, iframe, picture";
 
-            if (src) {
+        const candidates = [
+          ...foldout.querySelectorAll(
+            "figure, " +
+            ".project-gallery, " +
+            ".photo-section, " +
+            ".project-visuals, " +
+            ".network-section, " +
+            ".sketch-section, " +
+            ".project-extra-image, " +
+            ".video-stack, " +
+            "a:has(img), " +
+            "picture, img, video, iframe"
+          )
+        ];
 
-              const image = document.createElement("img");
+        const visualOnly = el =>
 
-              image.src = new URL(
-                src,
-                projectURL
-              ).href;
+          el.matches(mediaSelector) ||
 
-              image.alt = project.title;
-              image.loading = "lazy";
+          (
+            el.querySelector(mediaSelector) &&
 
-              const existingImages = Array.from(
-                foldout.querySelectorAll("img")
-              );
+            !el.querySelector(
+              "p, h1, h2, h3, h4, ul, ol, table, blockquote"
+            ) &&
 
-              if (!existingImages.some(
-                img => img.src === image.src
-              )) {
-
-                const hero =
-                  document.createElement("div");
-
-                hero.className = "project-hero";
-
-                hero.appendChild(image);
-
-                foldout.prepend(hero);
-
-              }
-
-            }
-
-          }
-
-        }
-
-        /* INCLUDE ORIGINAL INDEX IMAGE */
-
-        if (project.image) {
-
-          const imageURL = new URL(
-            project.image,
-            document.baseURI
-          ).href;
-
-          const images = Array.from(
-            foldout.querySelectorAll("img")
+            ![...el.childNodes].some(
+              n => n.nodeType === 3 &&
+              n.textContent.trim()
+            )
           );
 
-          const alreadyIncluded = images.some(
-            img => img.src === imageURL
-          );
+        candidates.forEach(el => {
 
-          if (!alreadyIncluded) {
+          if (
+            !foldout.contains(el) ||
+            !visualOnly(el)
+          ) return;
 
-            const image = document.createElement("img");
+          if (
+            candidates.some(parent =>
 
-            image.src = imageURL;
-            image.alt = project.title;
-            image.loading = "lazy";
+              parent !== el &&
 
-            image.className = "additional-image";
+              foldout.contains(parent) &&
 
-            image.addEventListener("error", () => {
-              image.remove();
-            });
+              parent.contains(el) &&
 
-            foldout.appendChild(image);
+              visualOnly(parent)
 
-          }
+            )
+          ) return;
+
+          gallery.appendChild(el);
+
+        });
+
+        if (gallery.childElementCount) {
+
+          foldout.appendChild(gallery);
 
         }
 
