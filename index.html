@@ -1,6 +1,8 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -8,11 +10,10 @@
 
 <style>
 
-/* GENERAL */
-
 :root {
   --paper: #f3f3eb;
   --ink: #111111;
+  --line: #b9b9b1;
 }
 
 * {
@@ -37,7 +38,7 @@ a {
 }
 
 button {
-  font-family: inherit;
+  font: inherit;
   color: inherit;
 }
 
@@ -51,7 +52,6 @@ button {
   height: 750px;
   right: -350px;
   top: -180px;
-
   background: radial-gradient(
     ellipse at 45% 50%,
     #ffdc00 0%,
@@ -59,11 +59,9 @@ button {
     #ffe84b 38%,
     transparent 70%
   );
-
   border-radius: 43% 57% 62% 38%;
   filter: blur(28px);
   opacity: .85;
-
   animation: breathe 10s ease-in-out infinite alternate;
   transition: filter 1.5s ease;
 }
@@ -82,7 +80,7 @@ button {
   }
 }
 
-/* FULL WIDTH PAGE */
+/* PAGE */
 
 .page {
   position: relative;
@@ -136,7 +134,7 @@ button {
   text-decoration: underline;
 }
 
-/* INTRO ANIMATION */
+/* APPEAR ANIMATION */
 
 @keyframes appear {
   from {
@@ -154,7 +152,7 @@ button {
   animation: appear .9s .5s ease both;
 }
 
-/* SECTION HEADINGS */
+/* PROJECT GROUPS */
 
 .project-group {
   margin-top: 65px;
@@ -179,7 +177,7 @@ button {
 /* PROJECT TITLES */
 
 .project {
-  border-bottom: 1px solid #b9b9b1;
+  border-bottom: 1px solid var(--line);
 }
 
 .project summary {
@@ -216,7 +214,7 @@ button {
 .indicator {
   font-size: 29px;
   font-weight: 300;
-  text-align: right;
+  text-align: center;
   transition: transform .4s ease;
 }
 
@@ -228,63 +226,73 @@ button {
 
 .foldout {
   min-width: 0;
-  max-width: 1100px;
+  max-width: 1150px;
   padding: 20px 0 65px;
 }
 
 .project[open] .foldout {
-  animation: appear .65s ease both;
+  animation: appear .5s ease both;
 }
 
-/* PROJECT TYPOGRAPHY */
+/* PROJECT TEXT */
 
-.foldout p {
+.foldout p,
+.foldout li {
   font-size: clamp(15px, 1.25vw, 18px);
-  line-height: 1.65;
+  line-height: 1.7;
   letter-spacing: -.015em;
   max-width: 72ch;
+}
+
+.foldout p {
   margin: 0 0 20px;
 }
 
-.foldout li {
+.foldout ul,
+.foldout ol {
   max-width: 72ch;
-  line-height: 1.65;
+  padding-left: 22px;
+  margin-bottom: 25px;
+}
+
+.foldout li {
+  margin-bottom: 8px;
 }
 
 .foldout h1,
 .foldout h2 {
-  font-size: clamp(23px, 3vw, 40px);
+  font-size: clamp(23px, 2.6vw, 34px);
   font-weight: 600;
   letter-spacing: -.045em;
-  line-height: 1.1;
-  margin: 0 0 25px;
+  line-height: 1.15;
+  margin: 30px 0 16px;
 }
 
 .foldout h3 {
-  font-size: 19px;
-  letter-spacing: -.025em;
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -.035em;
   margin: 30px 0 12px;
 }
 
 .foldout h4 {
-  font-size: 16px;
+  font-size: 17px;
   margin: 24px 0 10px;
 }
 
-.foldout figcaption {
-  font-size: 12px;
-  line-height: 1.4;
-  margin-top: 9px;
-  color: #555;
+.foldout blockquote {
+  max-width: 65ch;
+  margin: 30px 0;
+  padding-left: 20px;
+  border-left: 2px solid var(--ink);
+  font-size: 19px;
+  line-height: 1.6;
 }
 
-/* REMOVE ORIGINAL PROJECT BANNERS */
-
-.foldout .project-hero,
-.foldout .project-hero-content,
-.foldout .project-hero-overlay,
-.foldout .hero-overlay {
-  display: none;
+.foldout hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 30px 0;
 }
 
 /* PROJECT INFORMATION */
@@ -295,7 +303,7 @@ button {
   gap: 10px 25px;
   font-size: 13px;
   line-height: 1.5;
-  margin-bottom: 30px;
+  margin-bottom: 25px;
 }
 
 .foldout .project-year {
@@ -304,128 +312,161 @@ button {
 
 .foldout .project-disciplines {
   font-size: 12px;
+  line-height: 1.6;
   text-transform: uppercase;
-  line-height: 1.5;
-  border-bottom: 1px solid #aaa;
-  padding-bottom: 12px;
-  margin-bottom: 35px;
+  margin-bottom: 25px;
 }
 
-/* TEXT-FIRST EDITORIAL LAYOUT */
+/* REMOVE OLD PROJECT BANNERS */
+
+.foldout .project-hero,
+.foldout .project-hero-overlay,
+.foldout .hero-overlay,
+.foldout .project-top-navigation,
+.foldout .project-navigation {
+  display: none !important;
+}
+
+/* EDITORIAL TEXT LAYOUT */
 
 .foldout .project-grid,
 .foldout .project-details,
 .foldout .project-layout,
-.foldout section.project-story,
+.foldout .project-story,
 .foldout .project-column {
-  display: block;
+  display: block !important;
+  width: 100%;
 }
 
-.foldout .article-intro {
+.article-intro {
   margin-bottom: 25px;
 }
 
-/* PROJECT IMAGES AND MEDIA */
+/* IMAGES */
 
-.foldout img,
-.foldout video,
-.foldout iframe {
+.foldout img {
   display: block;
   width: 100%;
   max-width: 100%;
-}
-
-.foldout img {
   height: auto;
   object-fit: contain;
-  transition: opacity .3s ease;
+  object-position: left top;
+  cursor: zoom-in;
+  transition: opacity .25s ease;
 }
 
-.foldout video {
-  height: auto;
-}
-
-.foldout iframe {
-  border: 0;
-  height: 450px;
+.foldout img:hover {
+  opacity: .85;
 }
 
 .foldout figure {
   margin: 0;
+  min-width: 0;
 }
 
-/* IMAGE GALLERIES */
-
-.foldout .article-gallery {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-  align-items: start;
-  margin-top: 36px;
-  padding-top: 24px;
-  border-top: 1px solid #b9b9b1;
+.foldout figcaption,
+.foldout .photo-credit {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #555;
+  margin-top: 10px;
 }
 
-.foldout .article-gallery > :is(
-  .project-gallery,
-  .photo-section,
-  .project-visuals,
-  .network-section,
-  .sketch-section,
-  .project-extra-image,
-  .video-stack,
-  iframe,
-  video
-) {
-  grid-column: 1 / -1;
-  margin-top: 0;
-}
+/* GALLERY */
 
-.foldout .article-gallery img {
-  max-height: 480px;
-  object-fit: contain;
-  object-position: left top;
-}
-
-.foldout .project-gallery {
+.article-gallery {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 25px;
+  align-items: start;
+  border-top: 1px solid var(--line);
   margin-top: 35px;
+  padding-top: 25px;
 }
 
-.foldout .photo-section {
-  display: grid;
+.article-gallery img {
+  max-height: 420px;
+}
+
+.article-gallery > * {
+  min-width: 0;
+  margin: 0 !important;
+}
+
+/* RESEARCH PROJECTS */
+
+.project[data-layout="research"] .article-gallery {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.project[data-layout="research"] .article-gallery img {
+  max-height: 500px;
+}
+
+/* DESIGN PROJECTS */
+
+.project[data-layout="design"] .article-gallery {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
-  margin-top: 35px;
 }
 
-.foldout .project-gallery:has(> a:only-child) {
-  display: block;
-  margin-top: 0;
+.project[data-layout="design"] .article-gallery img {
+  max-height: 340px;
 }
 
-.foldout .project-gallery:has(> a:only-child) img {
-  max-width: 700px;
+/* DOCUMENTARY PROJECTS */
+
+.project[data-layout="documentary"] .article-gallery {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
 }
 
-.foldout .video-stack {
-  display: flex;
-  flex-direction: column;
+.project[data-layout="documentary"] .article-gallery img {
+  max-height: 360px;
+}
+
+/* LARGER MAPS, DIAGRAMS AND VIDEOS */
+
+.article-gallery > .wide-media {
+  grid-column: 1 / -1;
+}
+
+.article-gallery > .wide-media img {
+  max-height: 650px;
+}
+
+.foldout .project-gallery,
+.foldout .photo-section {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 25px;
+  margin-top: 25px;
 }
 
 .foldout .project-visuals,
 .foldout .network-section,
 .foldout .sketch-section,
 .foldout .project-extra-image {
-  margin-top: 40px;
+  margin-top: 30px;
 }
 
-.foldout .project-visuals {
+.foldout .video-stack {
   display: grid;
-  gap: 30px;
+  gap: 25px;
+}
+
+.foldout video {
+  display: block;
+  width: 100%;
+  max-width: 900px;
+  height: auto;
+}
+
+.foldout iframe {
+  display: block;
+  width: 100%;
+  height: 450px;
+  border: 0;
 }
 
 .foldout .project-placeholder,
@@ -433,26 +474,45 @@ button {
   display: none;
 }
 
-.foldout .photo-credit {
-  font-size: 11px;
+/* PROJECT FOOTER */
+
+.project-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 45px;
+  padding-top: 15px;
+  border-top: 1px solid var(--line);
+}
+
+.report-link,
+.close-project {
+  font-size: 12px;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.close-project {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  margin-left: auto;
+}
+
+.report-link:hover,
+.close-project:hover {
+  text-decoration: underline;
+}
+
+.loading {
+  font-size: 13px;
   color: #666;
-  margin-top: 15px;
 }
 
-/* IMAGE INTERACTION */
-
-.foldout a:has(img) {
-  display: block;
-  overflow: hidden;
-  cursor: zoom-in;
-}
-
-.foldout a:hover img,
-.foldout img:hover {
-  opacity: .9;
-}
-
-/* IMAGE LIGHTBOX */
+/* IMAGE VIEWER */
 
 .lightbox {
   position: fixed;
@@ -484,33 +544,10 @@ button {
   position: absolute;
   top: 20px;
   right: 30px;
-  border: none;
+  border: 0;
   background: transparent;
   font-size: 35px;
   cursor: pointer;
-}
-
-/* CLOSE PROJECT */
-
-.close-project {
-  display: block;
-  margin: 45px 0 0 auto;
-  border: 0;
-  border-bottom: 1px solid var(--ink);
-  background: none;
-  padding: 7px 0;
-  font-size: 12px;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-
-.close-project:hover {
-  font-weight: 700;
-}
-
-.loading {
-  font-size: 13px;
-  color: #666;
 }
 
 /* FOOTER */
@@ -582,14 +619,14 @@ footer a:hover {
     padding: 15px 0 35px;
   }
 
-  .foldout .article-gallery,
+  .project[data-layout] .article-gallery,
   .foldout .project-gallery,
   .foldout .photo-section {
-    grid-template-columns: 1fr;
-    gap: 25px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
   }
 
-  .foldout .article-gallery img {
+  .project[data-layout] .article-gallery img {
     max-height: none;
   }
 
@@ -607,6 +644,16 @@ footer a:hover {
 
   footer {
     margin-top: 55px;
+  }
+
+}
+
+@media (max-width: 420px) {
+
+  .project[data-layout] .article-gallery,
+  .foldout .project-gallery,
+  .foldout .photo-section {
+    grid-template-columns: 1fr;
   }
 
 }
@@ -634,8 +681,6 @@ footer a:hover {
 
 <div class="page" id="top">
 
-  <!-- HEADER -->
-
   <header class="masthead">
 
     <h1>SOPHIE DEAHL</h1>
@@ -659,15 +704,11 @@ footer a:hover {
 
   </header>
 
-  <!-- PROJECT INDEX -->
-
   <main class="project-index">
 
     <div id="project-list"></div>
 
   </main>
-
-  <!-- FOOTER -->
 
   <footer>
 
@@ -685,9 +726,9 @@ footer a:hover {
 
 </div>
 
-<!-- IMAGE VIEWER -->
-
-<dialog class="lightbox" id="lightbox">
+<dialog class="lightbox"
+        id="lightbox"
+        aria-label="Enlarged project image">
 
   <button class="lightbox-close"
           aria-label="Close image">
@@ -698,13 +739,11 @@ footer a:hover {
 
 </dialog>
 
-<!-- EXISTING PROJECT DATA -->
-
 <script src="projects.js"></script>
 
 <script>
 
-/* PROJECT CATEGORIES */
+/* PROJECT GROUPS */
 
 const groups = [
 
@@ -738,6 +777,25 @@ const groups = [
 
 ];
 
+/* INDIVIDUAL PROJECT LAYOUTS */
+
+const layouts = {
+
+  "mobility-hub": "research",
+  "energy-grid": "research",
+  "msc-1": "research",
+  "msc-2": "research",
+  "msc-3": "research",
+
+  "ix-game": "design",
+  "other-1": "design",
+  "msc-4": "design",
+  "other-2": "design",
+
+  "other-3": "documentary"
+
+};
+
 const list = document.getElementById("project-list");
 const blob = document.querySelector(".blob");
 
@@ -753,7 +811,7 @@ const reducedMotion = window.matchMedia(
   "(prefers-reduced-motion: reduce)"
 ).matches;
 
-/* CHANGE BLOB COLOUR */
+/* COLOUR INTERACTION */
 
 function changeColour(hue) {
 
@@ -762,9 +820,10 @@ function changeColour(hue) {
 
 }
 
-/* IMAGE LIGHTBOX */
+/* IMAGE VIEWER */
 
-const lightbox = document.getElementById("lightbox");
+const lightbox =
+  document.getElementById("lightbox");
 
 const lightboxImage =
   document.getElementById("lightbox-image");
@@ -774,7 +833,9 @@ function showImage(src, alt) {
   lightboxImage.src = src;
   lightboxImage.alt = alt || "Project image";
 
-  lightbox.showModal();
+  if (!lightbox.open) {
+    lightbox.showModal();
+  }
 
 }
 
@@ -791,7 +852,380 @@ lightbox.addEventListener("click", event => {
 
 });
 
-/* BUILD PROJECT GROUPS */
+/* CLEAN PROJECT CONTENT */
+
+function cleanContent(doc, content, project, projectURL) {
+
+  content.querySelectorAll(
+    "script, style, .project-top-navigation, .project-navigation"
+  ).forEach(el => el.remove());
+
+  /* Preserve written information from old banners */
+
+  const heroes = [...doc.querySelectorAll(".project-hero")];
+
+  heroes.forEach(hero => {
+
+    const intro = document.createElement("div");
+
+    intro.className = "article-intro";
+
+    const selector =
+      "p, h2, h3, .project-meta, .project-disciplines";
+
+    hero.querySelectorAll(selector).forEach(el => {
+
+      const parent = el.parentElement.closest(selector);
+
+      if (parent && hero.contains(parent)) return;
+
+      const text = el.textContent.trim();
+
+      if (!text) return;
+
+      if (text === project.title.trim()) return;
+
+      const alreadyPresent = [...content.querySelectorAll(selector)]
+        .some(existing =>
+          !hero.contains(existing) &&
+          existing.textContent.trim() === text
+        );
+
+      if (!alreadyPresent) {
+
+        const copy = el.cloneNode(true);
+
+        copy.querySelectorAll(
+          "img, picture, video, iframe"
+        ).forEach(media => media.remove());
+
+        intro.appendChild(copy);
+
+      }
+
+    });
+
+    if (content.contains(hero)) {
+
+      if (intro.childElementCount) {
+        hero.replaceWith(intro);
+      } else {
+        hero.remove();
+      }
+
+    } else if (intro.childElementCount) {
+
+      content.prepend(intro);
+
+    }
+
+  });
+
+  /* Remove repeated project titles */
+
+  content.querySelectorAll("h1, h2").forEach(heading => {
+
+    const normalise = value =>
+      value.replace(/\s+/g, " ").trim().toLowerCase();
+
+    if (
+      normalise(heading.textContent) ===
+      normalise(project.title)
+    ) {
+      heading.remove();
+    }
+
+  });
+
+  /* Resolve original media paths */
+
+  content.querySelectorAll(
+    "img, video, source, iframe"
+  ).forEach(el => {
+
+    ["src", "poster"].forEach(attribute => {
+
+      const value = el.getAttribute(attribute);
+
+      if (value) {
+
+        el.setAttribute(
+          attribute,
+          new URL(value, projectURL).href
+        );
+
+      }
+
+    });
+
+    if (el.hasAttribute("srcset")) {
+
+      el.removeAttribute("srcset");
+
+    }
+
+    if (el.tagName === "IMG") {
+
+      el.loading = "lazy";
+      el.removeAttribute("width");
+      el.removeAttribute("height");
+
+    }
+
+    if (el.tagName === "IFRAME") {
+
+      el.loading = "lazy";
+
+    }
+
+    if (el.tagName === "VIDEO") {
+
+      el.removeAttribute("autoplay");
+      el.setAttribute("controls", "");
+      el.setAttribute("preload", "none");
+      el.setAttribute("playsinline", "");
+
+    }
+
+  });
+
+  /* Preserve original links */
+
+  content.querySelectorAll("a[href]").forEach(link => {
+
+    const href = link.getAttribute("href");
+
+    if (href && !href.startsWith("#")) {
+
+      link.href = new URL(href, projectURL).href;
+
+    }
+
+  });
+
+  /* Remove old inline layout restrictions */
+
+  content.querySelectorAll("[style]").forEach(el => {
+
+    [
+      "display",
+      "grid-template-columns",
+      "grid-column",
+      "flex-direction",
+      "width",
+      "height",
+      "max-width",
+      "min-height",
+      "position",
+      "background-image",
+      "order"
+    ].forEach(property => {
+
+      el.style.removeProperty(property);
+
+    });
+
+  });
+
+  return content;
+
+}
+
+/* ARRANGE PROJECT IMAGES */
+
+function arrangeGallery(foldout, project) {
+
+  const gallery = document.createElement("div");
+
+  gallery.className = "article-gallery";
+
+  const mediaSelector =
+    "img, video, iframe, picture";
+
+  const media = [
+    ...foldout.querySelectorAll(mediaSelector)
+  ];
+
+  const moved = new Set();
+  const seenImages = new Set();
+
+  media.forEach(el => {
+
+    if (!foldout.contains(el)) return;
+
+    if (
+      el.tagName === "IMG" &&
+      el.closest("picture")
+    ) return;
+
+    const figure = el.closest("figure");
+
+    const imageLink = el.closest("a");
+
+    const item = figure ||
+      (
+        imageLink &&
+        !imageLink.textContent.trim()
+          ? imageLink
+          : el
+      );
+
+    if (moved.has(item)) return;
+
+    const images = item.matches("img")
+      ? [item]
+      : [...item.querySelectorAll("img")];
+
+    /* Avoid displaying duplicate images */
+
+    if (
+      images.length === 1 &&
+      seenImages.has(images[0].src) &&
+      !item.textContent.trim()
+    ) {
+
+      item.remove();
+      return;
+
+    }
+
+    images.forEach(img => {
+      seenImages.add(img.src);
+    });
+
+    const wrapper = document.createElement("div");
+
+    wrapper.className = "gallery-item";
+
+    const hasLargeMedia =
+      item.matches("video, iframe") ||
+      item.querySelector("video, iframe");
+
+    const imageDescription = images.map(img =>
+      `${img.alt} ${img.src}`
+    ).join(" ").toLowerCase();
+
+    const isDiagram =
+      /map|diagram|network|cartograph|analysis|mapping/
+        .test(imageDescription);
+
+    if (hasLargeMedia || isDiagram) {
+
+      wrapper.classList.add("wide-media");
+
+    }
+
+    images.forEach(img => {
+
+      const checkRatio = () => {
+
+        if (
+          img.naturalHeight &&
+          img.naturalWidth / img.naturalHeight > 2
+        ) {
+
+          wrapper.classList.add("wide-media");
+
+        }
+
+      };
+
+      if (img.complete) {
+
+        checkRatio();
+
+      } else {
+
+        img.addEventListener("load", checkRatio, {
+          once: true
+        });
+
+      }
+
+    });
+
+    wrapper.appendChild(item);
+    gallery.appendChild(wrapper);
+
+    moved.add(item);
+
+  });
+
+  /* Remove empty original gallery containers */
+
+  const containers = [
+    ...foldout.querySelectorAll(
+      ".project-gallery, .photo-section, " +
+      ".project-visuals, .project-column, " +
+      ".video-stack, .network-section, " +
+      ".sketch-section, .project-extra-image"
+    )
+  ].reverse();
+
+  containers.forEach(el => {
+
+    if (
+      !el.textContent.trim() &&
+      !el.querySelector("img, video, iframe, a, svg")
+    ) {
+
+      el.remove();
+
+    }
+
+  });
+
+  if (gallery.childElementCount) {
+
+    foldout.appendChild(gallery);
+
+  }
+
+}
+
+/* MAKE IMAGES CLICKABLE */
+
+function activateImages(foldout) {
+
+  foldout.querySelectorAll("img").forEach(img => {
+
+    img.setAttribute("tabindex", "0");
+
+    img.addEventListener("click", event => {
+
+      event.preventDefault();
+      event.stopPropagation();
+
+      showImage(
+        img.currentSrc || img.src,
+        img.alt
+      );
+
+    });
+
+    img.addEventListener("keydown", event => {
+
+      if (
+        event.key === "Enter" ||
+        event.key === " "
+      ) {
+
+        event.preventDefault();
+
+        showImage(
+          img.currentSrc || img.src,
+          img.alt
+        );
+
+      }
+
+    });
+
+  });
+
+}
+
+/* BUILD PROJECT INDEX */
 
 groups.forEach((group, groupIndex) => {
 
@@ -827,23 +1261,19 @@ groups.forEach((group, groupIndex) => {
     details.className = "project";
     details.id = project.id;
 
+    details.dataset.layout =
+      layouts[project.id] || "design";
+
     details.innerHTML = `
-
       <summary>
-
-        <span class="project-name">
-          ${project.title.trim()}
-        </span>
-
-        <span class="indicator" aria-hidden="true">
-          +
-        </span>
-
+        <span class="project-name"></span>
+        <span class="indicator" aria-hidden="true">+</span>
       </summary>
-
       <div class="foldout"></div>
-
     `;
+
+    details.querySelector(".project-name").textContent =
+      project.title.trim();
 
     const summary = details.querySelector("summary");
 
@@ -852,7 +1282,7 @@ groups.forEach((group, groupIndex) => {
     let loaded = false;
     let loading = false;
 
-    /* HOVER INTERACTION */
+    /* HOVER */
 
     summary.addEventListener("mouseenter", () => {
 
@@ -878,7 +1308,7 @@ groups.forEach((group, groupIndex) => {
 
     });
 
-    /* OPEN AND CLOSE PROJECT */
+    /* OPEN PROJECT */
 
     details.addEventListener("toggle", async () => {
 
@@ -898,13 +1328,15 @@ groups.forEach((group, groupIndex) => {
 
       }
 
-      /* ONLY ONE PROJECT OPEN AT A TIME */
+      /* Only one project open at a time */
 
       document.querySelectorAll(".project[open]")
         .forEach(other => {
 
           if (other !== details) {
+
             other.open = false;
+
           }
 
         });
@@ -925,8 +1357,6 @@ groups.forEach((group, groupIndex) => {
 
       try {
 
-        /* LOAD EXISTING PROJECT PAGE */
-
         const projectURL = new URL(
           project.href,
           document.baseURI
@@ -936,9 +1366,7 @@ groups.forEach((group, groupIndex) => {
 
         if (!response.ok) {
 
-          throw new Error(
-            "Project could not be loaded"
-          );
+          throw new Error("Project could not be loaded");
 
         }
 
@@ -948,288 +1376,58 @@ groups.forEach((group, groupIndex) => {
           .parseFromString(html, "text/html");
 
         const content =
-          doc.querySelector(".project-content")
-          || doc.querySelector("main");
+          doc.querySelector(".project-content") ||
+          doc.querySelector("main");
 
         if (!content) {
 
-          throw new Error(
-            "Project content not found"
-          );
+          throw new Error("Project content not found");
 
         }
 
-        /* REMOVE OLD NAVIGATION AND SCRIPTS */
+        /* Preserve original text and media */
 
-        content.querySelectorAll(
-          "script, style, .project-top-navigation, .project-navigation"
-        ).forEach(element => element.remove());
+        const cleaned = cleanContent(
+          doc,
+          content,
+          project,
+          projectURL
+        );
 
-        /* REMOVE LARGE OPENING IMAGES */
-        /* RETAIN WRITTEN INFORMATION */
+        foldout.innerHTML = cleaned.innerHTML;
 
-        content.querySelectorAll(".project-hero")
-          .forEach(hero => {
+        /* Text first, images underneath */
 
-            const copy = document.createElement("div");
+        arrangeGallery(foldout, project);
 
-            copy.className = "article-intro";
+        activateImages(foldout);
 
-            hero.querySelectorAll(
-              "p, h2, h3, .project-meta, .project-disciplines"
-            ).forEach(el => {
+        /* PROJECT FOOTER */
 
-              if (
-                el.parentElement.closest(
-                  "p, h2, h3, .project-meta, .project-disciplines"
-                )
-              ) return;
+        const actions = document.createElement("div");
 
-              copy.appendChild(el.cloneNode(true));
+        actions.className = "project-actions";
 
-            });
+        if (project.pdf) {
 
-            if (copy.childElementCount) {
+          const report = document.createElement("a");
 
-              hero.replaceWith(copy);
+          report.className = "report-link";
 
-            } else {
+          report.href = new URL(
+            project.pdf,
+            document.baseURI
+          ).href;
 
-              hero.remove();
+          report.target = "_blank";
 
-            }
+          report.rel = "noopener noreferrer";
 
-          });
+          report.textContent = "View full project PDF ↗";
 
-        /* KEEP ORIGINAL ARTICLE IMAGES */
-
-        content.querySelectorAll("img")
-          .forEach(img => {
-
-            img.loading = "lazy";
-
-            const src = img.getAttribute("src");
-
-            if (src) {
-
-              img.src = new URL(
-                src,
-                projectURL
-              ).href;
-
-            }
-
-          });
-
-        /* KEEP ORIGINAL VIDEOS */
-
-        content.querySelectorAll("video")
-          .forEach(video => {
-
-            video.removeAttribute("autoplay");
-
-            video.setAttribute("controls", "");
-
-            video.setAttribute("preload", "none");
-
-            video.setAttribute("playsinline", "");
-
-            ["src", "poster"].forEach(attribute => {
-
-              const value =
-                video.getAttribute(attribute);
-
-              if (value) {
-
-                video.setAttribute(
-                  attribute,
-                  new URL(value, projectURL).href
-                );
-
-              }
-
-            });
-
-          });
-
-        content.querySelectorAll("source")
-          .forEach(source => {
-
-            const src = source.getAttribute("src");
-
-            if (src) {
-
-              source.src = new URL(
-                src,
-                projectURL
-              ).href;
-
-            }
-
-          });
-
-        /* KEEP INTERACTIVE MAPS */
-
-        content.querySelectorAll("iframe")
-          .forEach(frame => {
-
-            frame.loading = "lazy";
-
-            const src = frame.getAttribute("src");
-
-            if (src) {
-
-              frame.src = new URL(
-                src,
-                projectURL
-              ).href;
-
-            }
-
-          });
-
-        /* PRESERVE LINKS */
-
-        content.querySelectorAll("a[href]")
-          .forEach(link => {
-
-            const href = link.getAttribute("href");
-
-            if (href && !href.startsWith("#")) {
-
-              link.href = new URL(
-                href,
-                projectURL
-              ).href;
-
-            }
-
-          });
-
-        /* IMPORT PROJECT CONTENT */
-
-        foldout.innerHTML = content.innerHTML;
-
-        /* REMOVE ANY REMAINING HERO ELEMENTS */
-
-        foldout.querySelectorAll(
-          ".project-hero, .project-hero-overlay, .hero-overlay"
-        ).forEach(el => el.remove());
-
-        /* MOVE VISUALS BELOW WRITTEN CONTENT */
-
-        const gallery = document.createElement("div");
-
-        gallery.className = "article-gallery";
-
-        const mediaSelector =
-          "img, video, iframe, picture";
-
-        const candidates = [
-          ...foldout.querySelectorAll(
-            "figure, " +
-            ".project-gallery, " +
-            ".photo-section, " +
-            ".project-visuals, " +
-            ".network-section, " +
-            ".sketch-section, " +
-            ".project-extra-image, " +
-            ".video-stack, " +
-            "a:has(img), " +
-            "picture, img, video, iframe"
-          )
-        ];
-
-        const visualOnly = el =>
-
-          el.matches(mediaSelector) ||
-
-          (
-            el.querySelector(mediaSelector) &&
-
-            !el.querySelector(
-              "p, h1, h2, h3, h4, ul, ol, table, blockquote"
-            ) &&
-
-            ![...el.childNodes].some(
-              n => n.nodeType === 3 &&
-              n.textContent.trim()
-            )
-          );
-
-        candidates.forEach(el => {
-
-          if (
-            !foldout.contains(el) ||
-            !visualOnly(el)
-          ) return;
-
-          if (
-            candidates.some(parent =>
-
-              parent !== el &&
-
-              foldout.contains(parent) &&
-
-              parent.contains(el) &&
-
-              visualOnly(parent)
-
-            )
-          ) return;
-
-          gallery.appendChild(el);
-
-        });
-
-        if (gallery.childElementCount) {
-
-          foldout.appendChild(gallery);
+          actions.appendChild(report);
 
         }
-
-        /* MAKE IMAGES CLICKABLE */
-
-        foldout.querySelectorAll("img")
-          .forEach(img => {
-
-            img.style.cursor = "zoom-in";
-
-            img.setAttribute("tabindex", "0");
-
-            img.addEventListener("click", event => {
-
-              event.preventDefault();
-              event.stopPropagation();
-
-              showImage(
-                img.currentSrc || img.src,
-                img.alt
-              );
-
-            });
-
-            img.addEventListener("keydown", event => {
-
-              if (
-                event.key === "Enter" ||
-                event.key === " "
-              ) {
-
-                event.preventDefault();
-
-                showImage(
-                  img.currentSrc || img.src,
-                  img.alt
-                );
-
-              }
-
-            });
-
-          });
-
-        /* CLOSE PROJECT BUTTON */
 
         const close = document.createElement("button");
 
@@ -1257,16 +1455,15 @@ groups.forEach((group, groupIndex) => {
 
         });
 
-        foldout.appendChild(close);
+        actions.appendChild(close);
+
+        foldout.appendChild(actions);
 
         loaded = true;
 
       } catch (error) {
 
-        console.error(
-          "Project loading failed:",
-          error
-        );
+        console.error(error);
 
         foldout.innerHTML = "";
 
@@ -1283,7 +1480,6 @@ groups.forEach((group, groupIndex) => {
           "Open original project ↗";
 
         foldout.appendChild(message);
-
         foldout.appendChild(fallback);
 
       } finally {
