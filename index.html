@@ -1,27 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Sophie Deahl | Portfolio</title>
 
 <style>
-
 :root {
   --paper: #f3f3eb;
   --ink: #111111;
   --line: #b9b9b1;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
-html {
-  scroll-behavior: smooth;
-}body {
+html { scroll-behavior: smooth; }
+
+body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
@@ -54,7 +49,7 @@ button {
     #ffdc00 0%,
     #ffe000 20%,
     #ffe84b 38%,
-        transparent 70%
+    transparent 70%
   );
   border-radius: 43% 57% 62% 38%;
   filter: blur(28px);
@@ -64,17 +59,9 @@ button {
 }
 
 @keyframes breathe {
-  0% {
-    transform: scale(.95) rotate(-12deg);
-  }
-
-  50% {
-    transform: scale(1.15, .9) translate(-25px, 30px);
-  }
-
-  100% {
-    transform: scale(.95, 1.2) rotate(15deg);
-  }
+  0% { transform: scale(.95) rotate(-12deg); }
+  50% { transform: scale(1.15, .9) translate(-25px, 30px); }
+  100% { transform: scale(.95, 1.2) rotate(15deg); }
 }
 
 /* PAGE */
@@ -93,7 +80,8 @@ button {
   margin-bottom: 80px;
   animation: appear .8s ease both;
 }
-  .masthead h1 {
+
+.masthead h1 {
   font-size: clamp(42px, 9vw, 135px);
   font-weight: 750;
   line-height: .9;
@@ -119,23 +107,20 @@ button {
 .subtitle {
   font-size: clamp(17px, 2.4vw, 30px);
   letter-spacing: -.04em;
-}.contact-link {
+}
+
+.contact-link {
   font-size: 12px;
   text-decoration: none;
 }
 
-.contact-link:hover {
-  text-decoration: underline;
-}
-
-/* APPEAR ANIMATION */
+.contact-link:hover { text-decoration: underline; }
 
 @keyframes appear {
   from {
     opacity: 0;
     transform: translateY(12px);
   }
-
   to {
     opacity: 1;
     transform: translateY(0);
@@ -148,13 +133,8 @@ button {
 
 /* PROJECT GROUPS */
 
-.project-group {
-  margin-top: 65px;
-}
-
-.project-group:first-child {
-  margin-top: 0;
-}
+.project-group { margin-top: 65px; }
+.project-group:first-child { margin-top: 0; }
 
 .group-heading {
   display: flex;
@@ -222,73 +202,65 @@ button {
   min-width: 0;
   width: 100%;
   max-width: none;
-  padding: 20px 0 65px;
+  padding: 8px 0 24px;
 }
 
 .project[open] .foldout {
   animation: appear .5s ease both;
 }
 
-/* PROJECT TEXT */
-
 .foldout p,
 .foldout li {
-  font-size: clamp(15px, 1.25vw, 18px);
-  line-height: 1.7;
+  font-size: 14px;
+  line-height: 1.5;
   letter-spacing: -.015em;
   max-width: 72ch;
 }
 
 .foldout p {
-  margin: 0 0 20px;
+  margin: 0 0 10px;
 }
 
 .foldout ul,
 .foldout ol {
   max-width: 72ch;
   padding-left: 22px;
-  margin-bottom: 25px;
+  margin: 8px 0 12px;
 }
 
-.foldout li {
-  margin-bottom: 8px;
-}
+.foldout li { margin-bottom: 4px; }
 
 .foldout h1,
 .foldout h2 {
-  font-size: clamp(23px, 2.6vw, 34px);
+  font-size: 22px;
   font-weight: 600;
   letter-spacing: -.045em;
   line-height: 1.15;
   max-width: 35ch;
-  margin: 30px 0 16px;
+  margin: 16px 0 8px;
 }
 
-.foldout h3 {
-  font-size: 21px;
+.foldout h3,
+.foldout h4 {
+  font-size: 16px;
   font-weight: 600;
   letter-spacing: -.035em;
-  margin: 30px 0 12px;
-}
-
-.foldout h4 {
-  font-size: 17px;
-  margin: 24px 0 10px;
+  margin: 14px 0 7px;
 }
 
 .foldout blockquote {
   max-width: 65ch;
-  margin: 30px 0;
+  margin: 12px 0;
   padding-left: 20px;
   border-left: 2px solid var(--ink);
-  font-size: 19px;
+  font-size: 15px;
   line-height: 1.6;
 }
 
 .foldout hr {
   border: 0;
   border-top: 1px solid var(--line);
-  margin: 30px 0;
+  margin: 12px 0;
 }
 
 /* PROJECT INFORMATION */
@@ -299,7 +271,7 @@ button {
   gap: 10px 25px;
   font-size: 13px;
   line-height: 1.5;
-  margin-bottom: 25px;
+  margin-bottom: 12px;
 }
 
 .foldout .project-year {
@@ -310,22 +282,25 @@ button {
   font-size: 12px;
   line-height: 1.6;
   text-transform: uppercase;
-  margin-bottom: 25px;
+  margin-bottom: 12px;
 }
 
 .article-intro {
-  margin-bottom: 25px;
+  margin-bottom: 12px;
 }
 
-/* REMOVE OLD NAVIGATION AND BANNERS */
+/* REMOVE OLD NAVIGATION */
 
 .foldout .project-top-navigation,
 .foldout .project-navigation,
-.foldout .project-hero {
+.foldout .project-hero,
+.foldout .project-actions,
+.foldout .report-link,
+.foldout .close-project {
   display: none !important;
 }
 
-/* RESET ORIGINAL TEXT LAYOUTS */
+/* RESET ORIGINAL LAYOUTS */
 
 .foldout .project-grid,
 .foldout .project-details,
@@ -371,65 +346,16 @@ button {
 .foldout .photo-credit,
 .foldout .image-caption,
 .foldout .caption {
-  font-size: 12px;
-  line-height: 1.5;
+  font-size: 11px;
+  line-height: 1.35;
   color: #555;
-  margin-top: 10px;
+  margin-top: 5px;
 }
 
 .foldout figcaption p {
   font-size: inherit;
   line-height: inherit;
   margin-bottom: 5px;
-}
-
-/* LARGE EDITORIAL IMAGE GALLERY */
-
-.article-gallery {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 40px 25px;
-  align-items: start;
-  margin-top: 40px;
-}
-
-.gallery-item {
-  width: 100%;
-  min-width: 0;
-  margin: 0 !important;
-}
-
-.gallery-item > a {
-  display: block;
-}
-
-/* PRIMARY VISUALS */
-
-.article-gallery > .wide-media {
-  grid-column: 1 / -1;
-}/* RESEARCH PROJECTS:
-   KEEP MAPS AND DIAGRAMS LARGE */
-
-.project[data-layout="research"] .gallery-item {
-  grid-column: 1 / -1;
-}
-
-/* IMMERSIVE GAME AND VISUALISATION PROJECTS */
-
-#ix-game .gallery-item,
-#msc-4 .gallery-item,
-#other-1 .gallery-item {
-  grid-column: 1 / -1;
-}
-
-/* SUPPORTING PHOTOGRAPHS */
-
-.project[data-layout="documentary"] .gallery-item {
-  grid-column: auto;
-}
-
-.project[data-layout="documentary"] .wide-media {
-  grid-column: 1 / -1;
 }
 
 /* ORIGINAL IMAGE CONTAINERS */
@@ -477,42 +403,209 @@ button {
   display: none;
 }
 
-/* PROJECT FOOTER */
-
-.project-actions {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 20px;
-  margin-top: 45px;
-  padding-top: 15px;
-  border-top: 1px solid var(--line);
-}
-
-.report-link,
-.close-project {
-  font-size: 12px;
-  text-transform: uppercase;
-  text-decoration: none;
-}
-
-.close-project {
-  border: 0;
-  background: transparent;
-  padding: 0;
-  cursor: pointer;
-  margin-left: auto;
-}
-
-.report-link:hover,
-.close-project:hover {
-  text-decoration: underline;
-}
-
 .loading {
   font-size: 13px;
   color: #666;
+}
+
+/* COMPACT PROJECT OVERVIEWS */
+
+.project-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.project-overview > * {
+  min-width: 0;
+}
+
+.project-overview.no-gallery {
+  grid-template-columns: 1fr;
+}
+
+.article-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+  margin: 0;
+  counter-reset: visual;
+}
+
+.gallery-item {
+  width: 100%;
+  min-width: 0;
+  margin: 0 !important;
+}
+
+.gallery-item > a {
+  display: block;
+}
+
+.foldout .article-gallery > .gallery-item {
+  grid-column: auto !important;
+}
+
+.foldout .article-gallery img {
+  width: 100%;
+  height: 135px !important;
+  max-height: 135px !important;
+  object-fit: contain;
+  object-position: center;
+}
+
+.foldout .article-gallery video {
+  max-height: 170px;
+  object-fit: contain;
+}
+
+.foldout .article-gallery iframe {
+  height: 170px;
+}
+
+.foldout .article-gallery > .interactive-media {
+  grid-column: span 2 !important;
+}
+
+/* EDITORIAL PORTFOLIO SPREADS */
+
+.project-copy {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.project-copy::before {
+  content: "PROJECT OVERVIEW";
+  display: block;
+  font-size: 10px;
+  letter-spacing: .15em;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.article-gallery > .gallery-item {
+  counter-increment: visual;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 7px;
+}
+
+.article-gallery > .gallery-item::after {
+  content: counter(visual, decimal-leading-zero);
+  display: block;
+  font-size: 10px;
+  color: #666;
+  margin-top: 5px;
+}
+
+.foldout .article-gallery > .gallery-item:first-child {
+  grid-column: span 2 !important;
+}
+
+.foldout .article-gallery > .gallery-item:first-child img {
+  height: 175px !important;
+  max-height: 175px !important;
+}
+
+.article-gallery.gallery-below {
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  counter-reset: visual 5;
+}
+
+.foldout .gallery-below > .gallery-item:first-child {
+  grid-column: auto !important;
+}
+
+.foldout .gallery-below > .gallery-item:first-child img {
+  height: 135px !important;
+  max-height: 135px !important;
+}
+
+/* MAGAZINE TYPOGRAPHY */
+
+.foldout .project-copy p {
+  line-height: 1.55;
+  margin-bottom: 11px;
+}
+
+.foldout .project-copy p.editorial-lead {
+  font-size: clamp(17px, 1.55vw, 21px);
+  line-height: 1.4;
+  letter-spacing: -.035em;
+  font-weight: 500;
+  margin-bottom: 15px;
+}
+
+.project-copy strong,
+.project-copy b {
+  font-weight: 750;
+}
+
+.foldout .project-copy h2,
+.foldout .project-copy h3,
+.foldout .project-copy h4 {
+  font-size: 12px;
+  line-height: 1.4;
+  text-transform: uppercase;
+  letter-spacing: .09em;
+  font-weight: 700;
+  margin: 17px 0 7px;
+}
+
+.foldout .project-copy .project-meta,
+.foldout .project-copy .project-disciplines {
+  font-size: 10px;
+  letter-spacing: .07em;
+}
+
+.foldout .project-copy blockquote {
+  font-family: Georgia, serif;
+  font-size: 18px;
+  line-height: 1.4;
+  font-style: italic;
+}
+
+.curated-copy::before {
+  display: none;
+}
+
+.foldout .project-copy .article-question {
+  font-size: clamp(21px, 2.1vw, 30px);
+  line-height: 1.16;
+  letter-spacing: -.045em;
+  text-transform: none;
+  font-weight: 400;
+  margin: 10px 0 15px;
+}
+
+/* ENERGY GRID STATISTICS */
+
+.energy-visuals {
+  min-width: 0;
+}
+
+.energy-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 0 0 10px;
+  margin-bottom: 20px;
+}
+
+.energy-stats strong {
+  display: block;
+  font-size: clamp(24px, 3vw, 38px);
+  font-weight: 400;
+  letter-spacing: -.05em;
+}
+
+.energy-stats span {
+  font-size: 11px;
+  line-height: 1.3;
 }
 
 /* FULL-SCREEN IMAGE VIEWER */
@@ -620,19 +713,29 @@ footer a:hover {
     font-size: 23px;
   }
 
-  .foldout {
-    padding: 15px 0 35px;
+  .project-overview {
+    grid-template-columns: 1fr;
+    gap: 14px;
   }
 
-  .article-gallery,
+  .article-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
   .foldout .project-gallery,
   .foldout .photo-section {
     grid-template-columns: 1fr;
     gap: 25px;
   }
 
-  .article-gallery .gallery-item {
-    grid-column: 1 / -1 !important;
+  .foldout .article-gallery img {
+    height: 115px !important;
+    max-height: 115px !important;
+  }
+
+  .article-gallery.gallery-below {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .foldout iframe {
@@ -656,7 +759,6 @@ footer a:hover {
 /* ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {
-
   *,
   *::before,
   *::after {
@@ -664,91 +766,130 @@ footer a:hover {
     transition: none !important;
     scroll-behavior: auto !important;
   }
-
-}/* COMPACT PROJECT OVERVIEWS */
-.foldout { padding: 8px 0 24px; }
-.foldout p, .foldout li { font-size: 14px; line-height: 1.5; }
-.foldout p { margin: 0 0 10px; }
-.foldout ul, .foldout ol { margin: 8px 0 12px; }
-.foldout li { margin-bottom: 4px; }
-.foldout h1, .foldout h2 { font-size: 22px; margin: 16px 0 8px; }
-.foldout h3, .foldout h4 { font-size: 16px; margin: 14px 0 7px; }
-.foldout .project-meta, .foldout .project-disciplines,
-.foldout .article-intro { margin-bottom: 12px; }
-.foldout blockquote { font-size: 15px; margin: 12px 0; }
-.foldout hr { margin: 12px 0; }
-.project-overview { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 24px; align-items: start; }
-.project-overview > * { min-width: 0; }
-.project-overview.no-gallery { grid-template-columns: 1fr; }
-.article-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; }
-.foldout .article-gallery > .gallery-item { grid-column: auto !important; }
-.foldout .article-gallery img { width: 100%; height: 135px !important; max-height: 135px !important; object-fit: contain; object-position: center; }
-.foldout .article-gallery video { max-height: 170px; object-fit: contain; }
-.foldout .article-gallery iframe { height: 170px; }
-.foldout .article-gallery > .interactive-media { grid-column: span 2 !important; }
-.foldout figcaption, .foldout .photo-credit, .foldout .image-caption, .foldout .caption { font-size: 11px; line-height: 1.35; margin-top: 5px; }
-.project-actions { margin-top: 18px; padding-top: 10px; }
-
-@media (max-width: 760px) {
-  .project-overview { grid-template-columns: 1fr; gap: 14px; }
-  .article-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .foldout .article-gallery img { height: 115px !important; max-height: 115px !important; }
 }
 
+/* REFINED COMMISSIONED PROJECTS */
 
-/* Editorial portfolio spreads */
+/* Remove decorative numbering and lines */
 
-.project-copy { border-top: 1px solid var(--line); padding-top: 10px; }
-.project-copy::before { content: "PROJECT OVERVIEW"; display: block; font-size: 10px; letter-spacing: .12em; margin-bottom: 12px; }
-.article-gallery { counter-reset: visual; }
-.article-gallery > .gallery-item { counter-increment: visual; border-bottom: 1px solid var(--line); padding-bottom: 7px; }
-.article-gallery > .gallery-item::after { content: counter(visual, decimal-leading-zero); display: block; font-size: 10px; color: #666; margin-top: 5px; }
-.foldout .article-gallery > .gallery-item:first-child { grid-column: span 2 !important; }
-.foldout .article-gallery > .gallery-item:first-child img { height: 175px !important; max-height: 175px !important; }
-.article-gallery.gallery-below { grid-column: 1 / -1; grid-template-columns: repeat(5, minmax(0, 1fr)); counter-reset: visual 5; }
-.foldout .gallery-below > .gallery-item:first-child { grid-column: auto !important; }
-.foldout .gallery-below > .gallery-item:first-child img { height: 135px !important; max-height: 135px !important; }
-
-@media (max-width: 760px) {
-  .article-gallery.gallery-below { grid-template-columns: repeat(2,minmax(0,1fr)); }
+#mobility-hub .gallery-item,
+#ix-game .gallery-item,
+#energy-grid .gallery-item {
+  border: none;
+  padding: 0;
 }
 
+#mobility-hub .gallery-item::after,
+#ix-game .gallery-item::after,
+#energy-grid .gallery-item::after {
+  display: none;
+}
 
-/* Magazine-style typography */
+#mobility-hub .project-copy,
+#ix-game .project-copy,
+#energy-grid .project-copy {
+  border-top: none;
+  padding-top: 0;
+}
 
-.project-copy { font-size: 14px; line-height: 1.55; }
-.project-copy::before { letter-spacing: .15em; font-weight: 700; margin-bottom: 12px; }
-.foldout .project-copy p { line-height: 1.55; margin-bottom: 11px; }
-.foldout .project-copy p.editorial-lead { font-size: clamp(17px, 1.55vw, 21px); line-height: 1.4; letter-spacing: -.035em; font-weight: 500; margin-bottom: 15px; }
-.project-copy strong, .project-copy b { font-weight: 750; }
-.foldout .project-copy h2, .foldout .project-copy h3, .foldout .project-copy h4 { font-size: 12px; line-height: 1.4; text-transform: uppercase; letter-spacing: .09em; font-weight: 700; margin: 17px 0 7px; }
-.foldout .project-copy .project-meta, .foldout .project-copy .project-disciplines { font-size: 10px; letter-spacing: .07em; }
-.foldout .project-copy blockquote { font-family: Georgia, serif; font-size: 18px; line-height: 1.4; font-style: italic; }
+/* Remove fixed thumbnail dimensions */
 
+#mobility-hub .foldout .article-gallery .gallery-item img,
+#ix-game .foldout .article-gallery .gallery-item img,
+#energy-grid .foldout .article-gallery .gallery-item img {
+  width: 100%;
+  height: auto !important;
+  max-height: none !important;
+  object-fit: contain;
+}
 
-/* Individually curated commissioned articles */
+/* PROJECT 1: MOBILITY HUBS */
 
-.curated-copy::before { display:none; }
-.foldout .project-copy .article-question { font-size:clamp(21px,2.1vw,30px); line-height:1.16; letter-spacing:-.045em; text-transform:none; font-weight:400; margin:10px 0 15px; }
-.editorial-facts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; border-block:1px solid var(--line); padding:10px 0; margin:14px 0; }
-.editorial-facts span { display:block; font-size:10px; color:#555; }
-.editorial-facts strong { display:block; font-size:clamp(13px,1.4vw,19px); font-weight:400; letter-spacing:-.04em; }
+#mobility-hub .project-overview {
+  grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+  gap: 32px;
+}
 
-#ix-game .article-gallery:not(.gallery-below) { grid-template-columns:repeat(2,minmax(0,1fr)); }
-#ix-game .article-gallery > .gallery-item:first-child { grid-column:auto !important; }
-#ix-game .article-gallery img { height:145px !important; max-height:145px !important; }
+#mobility-hub .article-gallery {
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
 
-#energy-grid .project-overview { grid-template-columns:minmax(0,55fr) minmax(0,45fr); }
-.energy-visuals { min-width:0; }
-.energy-stats { display:grid; grid-template-columns:1fr 1fr; gap:12px; border-block:1px solid var(--line); padding:10px 0; margin-bottom:12px; }
-.energy-stats strong { display:block; font-size:clamp(24px,3vw,38px); font-weight:400; letter-spacing:-.05em; }
-.energy-stats span { font-size:11px; line-height:1.3; }
-#energy-grid .article-gallery { grid-template-columns:repeat(2,minmax(0,1fr)); }
-#energy-grid .article-gallery img { height:110px !important; max-height:110px !important; }
-#energy-grid .article-gallery iframe { height:150px; }
+#mobility-hub .foldout .article-gallery > .gallery-item {
+  grid-column: 1 / -1 !important;
+}
 
-@media(max-width:760px) {
-  #energy-grid .project-overview { grid-template-columns:1fr; }
+#mobility-hub .article-gallery iframe {
+  height: 340px;
+}
+
+/* PROJECT 2: IX-GAME */
+
+#ix-game .project-overview {
+  grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+  gap: 32px;
+}
+
+#ix-game .article-gallery {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+#ix-game .foldout .article-gallery > .gallery-item {
+  grid-column: auto !important;
+}
+
+#ix-game .editorial-facts {
+  display: none;
+}
+
+/* PROJECT 3: ENERGY GRID */
+
+#energy-grid .project-overview {
+  grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+  gap: 32px;
+}
+
+#energy-grid .article-gallery {
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+#energy-grid .foldout .article-gallery > .gallery-item {
+  grid-column: 1 / -1 !important;
+}
+
+#energy-grid .foldout .article-gallery .gallery-item img {
+  width: 100%;
+  max-width: 360px;
+  height: auto !important;
+  max-height: none !important;
+  margin: 0 auto;
+}
+
+#energy-grid .energy-stats {
+  border: none;
+}
+
+/* COMMISSIONED PROJECTS ON MOBILE */
+
+@media (max-width: 760px) {
+
+  #mobility-hub .project-overview,
+  #ix-game .project-overview,
+  #energy-grid .project-overview {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  #mobility-hub .article-gallery iframe {
+    height: 300px;
+  }
+
+  #energy-grid .foldout .article-gallery .gallery-item img {
+    max-width: 100%;
+  }
+
 }
 
 </style>
@@ -784,9 +925,7 @@ footer a:hover {
   </header>
 
   <main class="project-index">
-
     <div id="project-list"></div>
-
   </main>
 
   <footer>
@@ -820,7 +959,9 @@ footer a:hover {
 
 <script src="projects.js"></script>
 
-<script>/* PROJECT GROUPS */
+<script>
+
+/* PROJECT GROUPS */
 
 const groups = [
 
@@ -884,10 +1025,6 @@ const colours = [
 let activeProject = null;
 let projectIndex = 0;
 
-const reducedMotion = window.matchMedia(
-  "(prefers-reduced-motion: reduce)"
-).matches;
-
 /* COLOUR INTERACTION */
 
 function changeColour(hue) {
@@ -936,13 +1073,9 @@ function resolveURL(value, baseURL) {
   if (!value) return value;
 
   try {
-
     return new URL(value, baseURL).href;
-
   } catch {
-
     return value;
-
   }
 
 }
@@ -1004,7 +1137,13 @@ function cleanContent(doc, content, project, projectURL) {
 
       if (!text) return;
 
-      if ([project.title, project.originalTitle].filter(Boolean).some(title => title.trim().toLowerCase() === text.toLowerCase())) return;
+      if (
+        [project.title, project.originalTitle]
+          .filter(Boolean)
+          .some(title =>
+            title.trim().toLowerCase() === text.toLowerCase()
+          )
+      ) return;
 
       const alreadyPresent = [
         ...content.querySelectorAll(selector)
@@ -1032,13 +1171,9 @@ function cleanContent(doc, content, project, projectURL) {
     if (content.contains(hero)) {
 
       if (intro.childElementCount) {
-
         hero.replaceWith(intro);
-
       } else {
-
         hero.remove();
-
       }
 
     } else if (intro.childElementCount) {
@@ -1051,12 +1186,17 @@ function cleanContent(doc, content, project, projectURL) {
 
   /* REMOVE REPEATED PROJECT TITLES */
 
-  content.querySelectorAll("h1, h2").forEach(heading => {    const normalise = value =>
+  content.querySelectorAll("h1, h2").forEach(heading => {
+
+    const normalise = value =>
       value.replace(/\s+/g, " ").trim().toLowerCase();
 
     if (
-      [project.title, project.originalTitle].filter(Boolean).some(title =>
-        normalise(heading.textContent) === normalise(title))
+      [project.title, project.originalTitle]
+        .filter(Boolean)
+        .some(title =>
+          normalise(heading.textContent) === normalise(title)
+        )
     ) {
 
       heading.remove();
@@ -1065,13 +1205,11 @@ function cleanContent(doc, content, project, projectURL) {
 
   });
 
-  /* PRESERVE ORIGINAL MEDIA PATHS AND ATTRIBUTES */
+  /* PRESERVE ORIGINAL MEDIA PATHS */
 
   content.querySelectorAll(
     "img, video, source, iframe"
   ).forEach(el => {
-
-    /* Support images that use lazy-loading attributes */
 
     if (el.tagName === "IMG") {
 
@@ -1084,15 +1222,11 @@ function cleanContent(doc, content, project, projectURL) {
         el.getAttribute("data-srcset");
 
       if (lazySrc) {
-
         el.setAttribute("src", lazySrc);
-
       }
 
       if (lazySrcset) {
-
         el.setAttribute("srcset", lazySrcset);
-
       }
 
       el.loading = "lazy";
@@ -1143,9 +1277,7 @@ function cleanContent(doc, content, project, projectURL) {
     }
 
     if (el.tagName === "IFRAME") {
-
       el.loading = "lazy";
-
     }
 
     if (el.tagName === "VIDEO") {
@@ -1166,15 +1298,12 @@ function cleanContent(doc, content, project, projectURL) {
     const href = link.getAttribute("href");
 
     if (href && !href.startsWith("#")) {
-
       link.href = resolveURL(href, baseURL);
-
     }
 
   });
 
-  /* REMOVE OLD LAYOUT RESTRICTIONS,
-     BUT KEEP IMAGE SOURCES AND BACKGROUNDS */
+  /* REMOVE OLD LAYOUT RESTRICTIONS */
 
   content.querySelectorAll("[style]").forEach(el => {
 
@@ -1195,8 +1324,6 @@ function cleanContent(doc, content, project, projectURL) {
       el.style.removeProperty(property);
 
     });
-
-    /* Resolve relative background image paths */
 
     const background = el.style.backgroundImage;
 
@@ -1241,8 +1368,6 @@ function arrangeGallery(foldout, project) {
 
     if (!foldout.contains(el)) return;
 
-    /* Keep responsive pictures intact */
-
     if (
       el.tagName === "IMG" &&
       el.closest("picture")
@@ -1260,7 +1385,7 @@ function arrangeGallery(foldout, project) {
           : el
       );
 
-    /* Preserve an image's accompanying caption */
+    /* PRESERVE ACCOMPANYING CAPTIONS */
 
     if (!figure) {
 
@@ -1274,7 +1399,9 @@ function arrangeGallery(foldout, project) {
 
         const mediaCount = parent.querySelectorAll(
           "img, video, iframe"
-        ).length;        const hasOtherText = [...parent.children].some(child =>
+        ).length;
+
+        const hasOtherText = [...parent.children].some(child =>
 
           child !== item &&
           !child.contains(item) &&
@@ -1314,10 +1441,42 @@ function arrangeGallery(foldout, project) {
       item.matches("video, iframe") ||
       item.querySelector("video, iframe");
 
-    if (hasLargeMedia) wrapper.classList.add("interactive-media");
+    if (hasLargeMedia) {
+      wrapper.classList.add("interactive-media");
+    }
 
     images.forEach(img => {
-      img.setAttribute("sizes", "(max-width: 760px) 44vw, 18vw");
+
+      if (project.id === "mobility-hub") {
+
+        img.setAttribute(
+          "sizes",
+          "(max-width: 760px) 88vw, 45vw"
+        );
+
+      } else if (project.id === "ix-game") {
+
+        img.setAttribute(
+          "sizes",
+          "(max-width: 760px) 44vw, 25vw"
+        );
+
+      } else if (project.id === "energy-grid") {
+
+        img.setAttribute(
+          "sizes",
+          "(max-width: 760px) 88vw, 360px"
+        );
+
+      } else {
+
+        img.setAttribute(
+          "sizes",
+          "(max-width: 760px) 44vw, 18vw"
+        );
+
+      }
+
     });
 
     wrapper.appendChild(item);
@@ -1357,35 +1516,61 @@ function arrangeGallery(foldout, project) {
 
   });
 
-  /* Place the explanation beside the compact visual gallery. */
-
   const overview = document.createElement("div");
+
   overview.className = "project-overview";
 
   const copy = document.createElement("div");
+
   copy.className = "project-copy";
 
   copy.append(...Array.from(foldout.childNodes));
 
   curateArticle(copy, project);
 
-  copy.querySelectorAll('a[href]').forEach(link => {
-    if (/\.pdf(?:[?#]|$)/i.test(link.href) || /view full project|open original project|full project report/i.test(link.textContent)) link.remove();
+  copy.querySelectorAll("a[href]").forEach(link => {
+
+    if (
+      /\.pdf(?:[?#]|$)/i.test(link.href) ||
+      /view full project|open original project|full project report/i.test(
+        link.textContent
+      )
+    ) {
+
+      link.remove();
+
+    }
+
   });
 
   overview.appendChild(copy);
 
   if (gallery.childElementCount) {
 
-    if (project.id === 'energy-grid') {
+    if (project.id === "energy-grid") {
 
-      const visuals = document.createElement('div');
+      const visuals = document.createElement("div");
 
-      visuals.className = 'energy-visuals';
+      visuals.className = "energy-visuals";
 
-      visuals.innerHTML = '<div class="energy-stats"><div><strong>49</strong><span>Residential developments analysed</span></div><div><strong>~13</strong><span>Projects requiring closer investigation</span></div></div>';
+      visuals.innerHTML = `
+        <div class="energy-stats">
+
+          <div>
+            <strong>49</strong>
+            <span>Residential developments analysed</span>
+          </div>
+
+          <div>
+            <strong>~13</strong>
+            <span>Projects requiring closer investigation</span>
+          </div>
+
+        </div>
+      `;
 
       visuals.appendChild(gallery);
+
       overview.appendChild(visuals);
 
     } else {
@@ -1400,7 +1585,11 @@ function arrangeGallery(foldout, project) {
 
       below.className = "article-gallery gallery-below";
 
-      while (gallery.childElementCount > 5) below.appendChild(gallery.children[5]);
+      while (gallery.childElementCount > 5) {
+
+        below.appendChild(gallery.children[5]);
+
+      }
 
       overview.appendChild(below);
 
@@ -1416,76 +1605,174 @@ function arrangeGallery(foldout, project) {
 
 }
 
-
 /* APPROVED PROJECT ARTICLES */
 
 const curatedArticles = {
 
-  "mobility-hub": `<div class="project-meta">2021 / Advier &amp; SVP</div>
+  "mobility-hub": `
 
-  <div class="project-disciplines">Spatial analysis / Urban research</div>
+    <div class="project-meta">
+      2021 / Advier &amp; SVP
+    </div>
 
-  <h2 class="article-question">Where do mobility hubs make sense?</h2>
+    <div class="project-disciplines">
+      Spatial analysis / Urban research
+    </div>
 
-  <p class="editorial-lead">Working on behalf of the Municipality of Utrecht with Advier and SVP, I investigated connections between <strong>transport networks, shared mobility, pedestrian and cycling access, and urban destinations.</strong></p>
+    <h2 class="article-question">
+      Where do mobility hubs make sense?
+    </h2>
 
-  <h3>Mapping urban relationships</h3>
+    <p class="editorial-lead">
+      Working on behalf of the Municipality of Utrecht
+      with Advier and SVP, I investigated connections
+      between <strong>transport networks, shared mobility,
+      pedestrian and cycling access, and urban destinations.</strong>
+    </p>
 
-  <p>Using Google My Maps alongside paper maps and manual sketches, I investigated how different mobility layers intersected. Rather than producing a final ranking, the research supported discussions about potential hub locations.</p>
+    <h3>Mapping urban relationships</h3>
 
-  <blockquote>Part detective work, part spatial puzzle.</blockquote>
+    <p>
+      Using Google My Maps alongside paper maps and manual
+      sketches, I investigated how different mobility layers
+      intersected. Rather than producing a final ranking,
+      the research supported discussions about potential
+      hub locations.
+    </p>
 
-  <p>I particularly enjoyed connecting fragmented information and translating spatial patterns into something others could understand.</p>
+    <blockquote>
+      Part detective work, part spatial puzzle.
+    </blockquote>
 
-  <p>The analysis supported the team's assessment of potential pilot sites and contributed to its municipal advisory report.</p>`,
+    <p>
+      I particularly enjoyed connecting fragmented information
+      and translating spatial patterns into something others
+      could understand.
+    </p>
 
-  "ix-game": `<div class="project-meta">2025 / MAD MOVEMENT &amp; MOMOLAB<br>For <a href="https://www.ciiic.nl/" target="_blank" rel="noopener noreferrer">CIIIC — Creative Industries Immersive Impact Coalition</a></div>
+    <p>
+      The analysis supported the team's assessment of potential
+      pilot sites and contributed to its municipal advisory report.
+    </p>
 
-  <div class="project-disciplines">Design research / Ideation / Immersive experiences</div>
+  `,
 
-  <h2 class="article-question">How can we create a collective immersive experience without VR headsets?</h2>
+  "ix-game": `
 
-  <p class="editorial-lead">Working alongside another designer during the initial ideation phase, I explored how an immersive game could help policy makers engage with <strong>possible futures of the Netherlands towards 2050.</strong></p>
+    <div class="project-meta">
+      2025 / MAD MOVEMENT &amp; MOMOLAB
+      <br>
+      For <a href="https://www.ciiic.nl/"
+             target="_blank"
+             rel="noopener noreferrer">
+        CIIIC — Creative Industries Immersive Impact Coalition
+      </a>
+    </div>
 
-  <div class="editorial-facts">
-    <div><span>01 /</span><strong>Collective.</strong></div>
-    <div><span>02 /</span><strong>Headset-free.</strong></div>
-    <div><span>03 /</span><strong>Mobile.</strong></div>
-  </div>
+    <div class="project-disciplines">
+      Design research / Ideation / Immersive experiences
+    </div>
 
-  <h3>Designing for a shared experience</h3>
+    <h2 class="article-question">
+      How can we create a collective immersive experience
+      without VR headsets?
+    </h2>
 
-  <p>Rather than creating an individual virtual reality experience, we explored how immersion could take place in a group setting, allowing policy makers to work together and collectively explore future scenarios. The experience also needed to be transportable, allowing it to travel between different locations.</p>
+    <p class="editorial-lead">
+      Working alongside another designer during the initial
+      ideation phase, I explored how an immersive game could
+      help policy makers engage with
+      <strong>possible futures of the Netherlands towards 2050.</strong>
+    </p>
 
-  <h3>Grounding imagination in research</h3>
+    <h3>Designing for a shared experience</h3>
 
-  <p>Alongside the creative ideation, we conducted literature research into possible future scenarios, eventually drawing on <a href="https://www.pbl.nl/en/publications/mapping-scenarios-for-the-netherlands-in-2050" target="_blank" rel="noopener noreferrer"><em>Mapping Scenarios for the Netherlands in 2050</em></a> by PBL Netherlands Environmental Assessment Agency.</p>
+    <p>
+      Rather than creating an individual virtual reality
+      experience, we explored how immersion could take place
+      in a group setting, allowing policy makers to work
+      together and collectively explore future scenarios.
+      The experience also needed to be transportable,
+      allowing it to travel between different locations.
+    </p>
 
-  <h3>Drawing as a design tool</h3>
+    <h3>Grounding imagination in research</h3>
 
-  <p>The sketches presented here were an important part of the ideation process. Through drawing, I translated our emerging ideas into tangible concepts, helping the team establish a shared understanding of the proposed experience.</p>
+    <p>
+      Alongside the creative ideation, we conducted literature
+      research into possible future scenarios, eventually
+      drawing on
+      <a href="https://www.pbl.nl/en/publications/mapping-scenarios-for-the-netherlands-in-2050"
+         target="_blank"
+         rel="noopener noreferrer">
+        <em>Mapping Scenarios for the Netherlands in 2050</em>
+      </a>
+      by PBL Netherlands Environmental Assessment Agency.
+    </p>
 
-  <p>These sketches also served as a <strong>communication tool between the design team and the client</strong>, illustrating the direction we wanted to take and supporting the proposal for further funding from CIIIC.</p>`,
+    <h3>Drawing as a design tool</h3>
 
-  "energy-grid": `<div class="project-meta">2026 / VORM</div>
+    <p>
+      The sketches presented here were an important part of
+      the ideation process. Through drawing, I translated
+      our emerging ideas into tangible concepts, helping
+      the team establish a shared understanding of the
+      proposed experience.
+    </p>
 
-  <div class="project-disciplines">Data analysis / Energy infrastructure / Urban development</div>
+    <p>
+      These sketches also served as a
+      <strong>communication tool between the design team
+      and the client</strong>, illustrating the direction
+      we wanted to take and supporting the proposal for
+      further funding from CIIIC.
+    </p>
 
-  <h2 class="article-question">What happens when we urgently need new homes, but the electricity grid cannot keep up?</h2>
+  `,
 
-  <p class="editorial-lead">Grid congestion introduces a new layer of complexity to housing development. This project explores the relationship between <strong>energy infrastructure and the feasibility of residential developments.</strong></p>
+  "energy-grid": `
 
-  <h3>Making infrastructure dependencies visible</h3>
+    <div class="project-meta">
+      2026 / VORM
+    </div>
 
-  <p>Bringing together spatial information, technical requirements and grid capacity data to better understand the implications of grid congestion for individual housing developments.</p>`
+    <div class="project-disciplines">
+      Data analysis / Energy infrastructure / Urban development
+    </div>
+
+    <h2 class="article-question">
+      What happens when we urgently need new homes,
+      but the electricity grid cannot keep up?
+    </h2>
+
+    <p class="editorial-lead">
+      Grid congestion introduces a new layer of complexity
+      to housing development. This project explores the
+      relationship between
+      <strong>energy infrastructure and the feasibility
+      of residential developments.</strong>
+    </p>
+
+    <h3>Making infrastructure dependencies visible</h3>
+
+    <p>
+      Bringing together spatial information, technical
+      requirements and grid capacity data to better
+      understand the implications of grid congestion
+      for individual housing developments.
+    </p>
+
+  `
 
 };
+
+/* APPLY CURATED ARTICLES */
 
 function curateArticle(copy, project) {
 
   if (curatedArticles[project.id]) {
 
-    copy.classList.add('curated-copy');
+    copy.classList.add("curated-copy");
 
     copy.innerHTML = curatedArticles[project.id];
 
@@ -1493,30 +1780,29 @@ function curateArticle(copy, project) {
 
     styleEditorialCopy(copy);
 
-    if (project.id === 'energy-grid') {
-
-      const question = document.createElement('h2');
-
-      question.className = 'article-question';
-
-      question.textContent = 'What happens when we urgently need new homes, but the electricity grid cannot keep up?';
-
-      copy.prepend(question);
-
-    }
-
   }
 
 }
 
-/* Add restrained editorial emphasis without rewriting project copy. */
+/* EDITORIAL EMPHASIS FOR OTHER PROJECTS */
 
 function styleEditorialCopy(copy) {
 
-  const paragraphs = [...copy.querySelectorAll('p')].filter(p =>
-    p.textContent.trim().length > 65 && !p.closest('figcaption, blockquote, .project-meta, .project-disciplines, .caption, .photo-credit, .image-caption'));
+  const paragraphs = [...copy.querySelectorAll("p")].filter(p =>
 
-  if (paragraphs.length) paragraphs[0].classList.add('editorial-lead');
+    p.textContent.trim().length > 65 &&
+    !p.closest(
+      "figcaption, blockquote, .project-meta, " +
+      ".project-disciplines, .caption, .photo-credit, .image-caption"
+    )
+
+  );
+
+  if (paragraphs.length) {
+
+    paragraphs[0].classList.add("editorial-lead");
+
+  }
 
   const terms = /\b(immersive experiences?|policy makers|policymakers|urban futures|mobility hubs?|energy grids?|spatial analysis|design research|participatory design|systems thinking|scenario planning|interactive experiences?|social impact|urban mobility|energy transition|climate adaptation|public space|stakeholder engagement|co-design|prototyping|visualisation|visualization)\b/gi;
 
@@ -1526,23 +1812,33 @@ function styleEditorialCopy(copy) {
 
   for (const p of paragraphs) {
 
-    if (total >= 6 || p.querySelector('strong, b')) continue;
+    if (total >= 6 || p.querySelector("strong, b")) continue;
 
-    const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+    const walker = document.createTreeWalker(
+      p,
+      NodeFilter.SHOW_TEXT
+    );
 
     const nodes = [];
 
-    while (walker.nextNode()) nodes.push(walker.currentNode);
+    while (walker.nextNode()) {
+
+      nodes.push(walker.currentNode);
+
+    }
 
     for (const node of nodes) {
 
-      if (node.parentElement.closest('a, strong, b, code, em, i')) continue;
+      if (
+        node.parentElement.closest("a, strong, b, code, em, i")
+      ) continue;
 
-      const match = [...node.textContent.matchAll(terms)].find(m => !used.has(m[0].toLowerCase()));
+      const match = [...node.textContent.matchAll(terms)]
+        .find(m => !used.has(m[0].toLowerCase()));
 
       if (!match) continue;
 
-      const strong = document.createElement('strong');
+      const strong = document.createElement("strong");
 
       strong.textContent = match[0];
 
@@ -1562,7 +1858,9 @@ function styleEditorialCopy(copy) {
 
   }
 
-}/* MAKE IMAGES CLICKABLE */
+}
+
+/* MAKE IMAGES CLICKABLE */
 
 function activateImages(foldout) {
 
@@ -1578,7 +1876,7 @@ function activateImages(foldout) {
       event.stopPropagation();
 
       showImage(
-        img.src || img.currentSrc,
+        img.currentSrc || img.src,
         img.alt
       );
 
@@ -1596,7 +1894,7 @@ function activateImages(foldout) {
         event.preventDefault();
 
         showImage(
-          img.src || img.currentSrc,
+          img.currentSrc || img.src,
           img.alt
         );
 
@@ -1604,7 +1902,7 @@ function activateImages(foldout) {
 
     });
 
-    /* Try the original image if a responsive source fails */
+    /* TRY ORIGINAL IMAGE IF RESPONSIVE SOURCE FAILS */
 
     img.addEventListener("error", () => {
 
@@ -1638,6 +1936,21 @@ function activateImages(foldout) {
 
 }
 
+/* APPROVED PROJECT TITLES */
+
+const updatedTitles = {
+
+  "mobility-hub":
+    "Identifying Opportunities for Neighbourhood Hubs in Utrecht",
+
+  "ix-game":
+    "Ideation for an IX-game for Policy Makers",
+
+  "energy-grid":
+    "Energy Grid Analysis for Real Estate Projects"
+
+};
+
 /* BUILD PROJECT INDEX */
 
 groups.forEach((group, groupIndex) => {
@@ -1661,18 +1974,17 @@ groups.forEach((group, groupIndex) => {
 
   group.ids.forEach(id => {
 
-   const originalProject = projects.find(p => p.id === id);
+    const originalProject = projects.find(p => p.id === id);
 
-const updatedTitles = {
-  "mobility-hub": "Identifying Opportunities for Neighbourhood Hubs in Utrecht",
-  "ix-game": "Ideation for an IX-game for Policy Makers"
-};
+    const project = originalProject && {
 
-const project = originalProject && {
-  ...originalProject,
-  originalTitle: originalProject.title,
-  title: updatedTitles[id] || originalProject.title
-};
+      ...originalProject,
+
+      originalTitle: originalProject.title,
+
+      title: updatedTitles[id] || originalProject.title
+
+    };
 
     if (!project) return;
 
@@ -1683,6 +1995,7 @@ const project = originalProject && {
     const details = document.createElement("details");
 
     details.className = "project";
+
     details.id = project.id;
 
     details.dataset.layout =
@@ -1753,7 +2066,7 @@ const project = originalProject && {
 
       }
 
-      /* Only one project open at a time */
+      /* ONLY ONE PROJECT OPEN AT A TIME */
 
       document.querySelectorAll(".project[open]")
         .forEach(other => {
@@ -1812,8 +2125,6 @@ const project = originalProject && {
 
         }
 
-        /* PRESERVE ORIGINAL PROJECT CONTENT */
-
         const cleaned = cleanContent(
           doc,
           content,
@@ -1822,12 +2133,14 @@ const project = originalProject && {
         );
 
         foldout.replaceChildren(
-          ...Array.from(cleaned.childNodes).map(node =>
-            document.importNode(node, true)
-          )
-        );
 
-        /* ARRANGE LARGE VISUALS */
+          ...Array.from(cleaned.childNodes).map(node =>
+
+            document.importNode(node, true)
+
+          )
+
+        );
 
         arrangeGallery(foldout, project);
 
