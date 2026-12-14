@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -22,9 +21,7 @@
 
 html {
   scroll-behavior: smooth;
-}
-
-body {
+}body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
@@ -57,7 +54,7 @@ button {
     #ffdc00 0%,
     #ffe000 20%,
     #ffe84b 38%,
-    transparent 70%
+        transparent 70%
   );
   border-radius: 43% 57% 62% 38%;
   filter: blur(28px);
@@ -96,8 +93,7 @@ button {
   margin-bottom: 80px;
   animation: appear .8s ease both;
 }
-
-.masthead h1 {
+  .masthead h1 {
   font-size: clamp(42px, 9vw, 135px);
   font-weight: 750;
   line-height: .9;
@@ -123,9 +119,7 @@ button {
 .subtitle {
   font-size: clamp(17px, 2.4vw, 30px);
   letter-spacing: -.04em;
-}
-
-.contact-link {
+}.contact-link {
   font-size: 12px;
   text-decoration: none;
 }
@@ -413,9 +407,7 @@ button {
 
 .article-gallery > .wide-media {
   grid-column: 1 / -1;
-}
-
-/* RESEARCH PROJECTS:
+}/* RESEARCH PROJECTS:
    KEEP MAPS AND DIAGRAMS LARGE */
 
 .project[data-layout="research"] .gallery-item {
@@ -673,6 +665,90 @@ footer a:hover {
     scroll-behavior: auto !important;
   }
 
+}/* COMPACT PROJECT OVERVIEWS */
+.foldout { padding: 8px 0 24px; }
+.foldout p, .foldout li { font-size: 14px; line-height: 1.5; }
+.foldout p { margin: 0 0 10px; }
+.foldout ul, .foldout ol { margin: 8px 0 12px; }
+.foldout li { margin-bottom: 4px; }
+.foldout h1, .foldout h2 { font-size: 22px; margin: 16px 0 8px; }
+.foldout h3, .foldout h4 { font-size: 16px; margin: 14px 0 7px; }
+.foldout .project-meta, .foldout .project-disciplines,
+.foldout .article-intro { margin-bottom: 12px; }
+.foldout blockquote { font-size: 15px; margin: 12px 0; }
+.foldout hr { margin: 12px 0; }
+.project-overview { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 24px; align-items: start; }
+.project-overview > * { min-width: 0; }
+.project-overview.no-gallery { grid-template-columns: 1fr; }
+.article-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; }
+.foldout .article-gallery > .gallery-item { grid-column: auto !important; }
+.foldout .article-gallery img { width: 100%; height: 135px !important; max-height: 135px !important; object-fit: contain; object-position: center; }
+.foldout .article-gallery video { max-height: 170px; object-fit: contain; }
+.foldout .article-gallery iframe { height: 170px; }
+.foldout .article-gallery > .interactive-media { grid-column: span 2 !important; }
+.foldout figcaption, .foldout .photo-credit, .foldout .image-caption, .foldout .caption { font-size: 11px; line-height: 1.35; margin-top: 5px; }
+.project-actions { margin-top: 18px; padding-top: 10px; }
+
+@media (max-width: 760px) {
+  .project-overview { grid-template-columns: 1fr; gap: 14px; }
+  .article-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .foldout .article-gallery img { height: 115px !important; max-height: 115px !important; }
+}
+
+
+/* Editorial portfolio spreads */
+
+.project-copy { border-top: 1px solid var(--line); padding-top: 10px; }
+.project-copy::before { content: "PROJECT OVERVIEW"; display: block; font-size: 10px; letter-spacing: .12em; margin-bottom: 12px; }
+.article-gallery { counter-reset: visual; }
+.article-gallery > .gallery-item { counter-increment: visual; border-bottom: 1px solid var(--line); padding-bottom: 7px; }
+.article-gallery > .gallery-item::after { content: counter(visual, decimal-leading-zero); display: block; font-size: 10px; color: #666; margin-top: 5px; }
+.foldout .article-gallery > .gallery-item:first-child { grid-column: span 2 !important; }
+.foldout .article-gallery > .gallery-item:first-child img { height: 175px !important; max-height: 175px !important; }
+.article-gallery.gallery-below { grid-column: 1 / -1; grid-template-columns: repeat(5, minmax(0, 1fr)); counter-reset: visual 5; }
+.foldout .gallery-below > .gallery-item:first-child { grid-column: auto !important; }
+.foldout .gallery-below > .gallery-item:first-child img { height: 135px !important; max-height: 135px !important; }
+
+@media (max-width: 760px) {
+  .article-gallery.gallery-below { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+
+
+/* Magazine-style typography */
+
+.project-copy { font-size: 14px; line-height: 1.55; }
+.project-copy::before { letter-spacing: .15em; font-weight: 700; margin-bottom: 12px; }
+.foldout .project-copy p { line-height: 1.55; margin-bottom: 11px; }
+.foldout .project-copy p.editorial-lead { font-size: clamp(17px, 1.55vw, 21px); line-height: 1.4; letter-spacing: -.035em; font-weight: 500; margin-bottom: 15px; }
+.project-copy strong, .project-copy b { font-weight: 750; }
+.foldout .project-copy h2, .foldout .project-copy h3, .foldout .project-copy h4 { font-size: 12px; line-height: 1.4; text-transform: uppercase; letter-spacing: .09em; font-weight: 700; margin: 17px 0 7px; }
+.foldout .project-copy .project-meta, .foldout .project-copy .project-disciplines { font-size: 10px; letter-spacing: .07em; }
+.foldout .project-copy blockquote { font-family: Georgia, serif; font-size: 18px; line-height: 1.4; font-style: italic; }
+
+
+/* Individually curated commissioned articles */
+
+.curated-copy::before { display:none; }
+.foldout .project-copy .article-question { font-size:clamp(21px,2.1vw,30px); line-height:1.16; letter-spacing:-.045em; text-transform:none; font-weight:400; margin:10px 0 15px; }
+.editorial-facts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; border-block:1px solid var(--line); padding:10px 0; margin:14px 0; }
+.editorial-facts span { display:block; font-size:10px; color:#555; }
+.editorial-facts strong { display:block; font-size:clamp(13px,1.4vw,19px); font-weight:400; letter-spacing:-.04em; }
+
+#ix-game .article-gallery:not(.gallery-below) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+#ix-game .article-gallery > .gallery-item:first-child { grid-column:auto !important; }
+#ix-game .article-gallery img { height:145px !important; max-height:145px !important; }
+
+#energy-grid .project-overview { grid-template-columns:minmax(0,55fr) minmax(0,45fr); }
+.energy-visuals { min-width:0; }
+.energy-stats { display:grid; grid-template-columns:1fr 1fr; gap:12px; border-block:1px solid var(--line); padding:10px 0; margin-bottom:12px; }
+.energy-stats strong { display:block; font-size:clamp(24px,3vw,38px); font-weight:400; letter-spacing:-.05em; }
+.energy-stats span { font-size:11px; line-height:1.3; }
+#energy-grid .article-gallery { grid-template-columns:repeat(2,minmax(0,1fr)); }
+#energy-grid .article-gallery img { height:110px !important; max-height:110px !important; }
+#energy-grid .article-gallery iframe { height:150px; }
+
+@media(max-width:760px) {
+  #energy-grid .project-overview { grid-template-columns:1fr; }
 }
 
 </style>
@@ -744,9 +820,7 @@ footer a:hover {
 
 <script src="projects.js"></script>
 
-<script>
-
-/* PROJECT GROUPS */
+<script>/* PROJECT GROUPS */
 
 const groups = [
 
@@ -930,7 +1004,7 @@ function cleanContent(doc, content, project, projectURL) {
 
       if (!text) return;
 
-      if (text === project.title.trim()) return;
+      if ([project.title, project.originalTitle].filter(Boolean).some(title => title.trim().toLowerCase() === text.toLowerCase())) return;
 
       const alreadyPresent = [
         ...content.querySelectorAll(selector)
@@ -977,14 +1051,12 @@ function cleanContent(doc, content, project, projectURL) {
 
   /* REMOVE REPEATED PROJECT TITLES */
 
-  content.querySelectorAll("h1, h2").forEach(heading => {
-
-    const normalise = value =>
+  content.querySelectorAll("h1, h2").forEach(heading => {    const normalise = value =>
       value.replace(/\s+/g, " ").trim().toLowerCase();
 
     if (
-      normalise(heading.textContent) ===
-      normalise(project.title)
+      [project.title, project.originalTitle].filter(Boolean).some(title =>
+        normalise(heading.textContent) === normalise(title))
     ) {
 
       heading.remove();
@@ -1202,9 +1274,7 @@ function arrangeGallery(foldout, project) {
 
         const mediaCount = parent.querySelectorAll(
           "img, video, iframe"
-        ).length;
-
-        const hasOtherText = [...parent.children].some(child =>
+        ).length;        const hasOtherText = [...parent.children].some(child =>
 
           child !== item &&
           !child.contains(item) &&
@@ -1244,60 +1314,10 @@ function arrangeGallery(foldout, project) {
       item.matches("video, iframe") ||
       item.querySelector("video, iframe");
 
-    const imageDescription = images.map(img =>
-
-      `${img.alt} ${img.getAttribute("src") || ""}`
-
-    ).join(" ").toLowerCase();
-
-    const isDiagram =
-
-      /map|diagram|network|cartograph|analysis|mapping|plan|render|visualisation|visualization|panorama|game/
-
-      .test(imageDescription);
-
-    if (hasLargeMedia || isDiagram) {
-
-      wrapper.classList.add("wide-media");
-
-    }
-
-    /* Landscape visuals receive the full page width */
+    if (hasLargeMedia) wrapper.classList.add("interactive-media");
 
     images.forEach(img => {
-
-      const checkRatio = () => {
-
-        if (
-          img.naturalHeight &&
-          img.naturalWidth / img.naturalHeight >= 1.45
-        ) {
-
-          wrapper.classList.add("wide-media");
-
-        }
-
-      };
-
-      if (img.complete && img.naturalWidth) {
-
-        checkRatio();
-
-      } else {
-
-        img.addEventListener("load", checkRatio, {
-          once: true
-        });
-
-      }
-
-      /* Keep responsive images appropriately sharp */
-
-      img.setAttribute(
-        "sizes",
-        "(max-width: 760px) 88vw, 86vw"
-      );
-
+      img.setAttribute("sizes", "(max-width: 760px) 44vw, 18vw");
     });
 
     wrapper.appendChild(item);
@@ -1337,17 +1357,212 @@ function arrangeGallery(foldout, project) {
 
   });
 
-  /* Keep all visuals after the project explanation */
+  /* Place the explanation beside the compact visual gallery. */
+
+  const overview = document.createElement("div");
+  overview.className = "project-overview";
+
+  const copy = document.createElement("div");
+  copy.className = "project-copy";
+
+  copy.append(...Array.from(foldout.childNodes));
+
+  curateArticle(copy, project);
+
+  copy.querySelectorAll('a[href]').forEach(link => {
+    if (/\.pdf(?:[?#]|$)/i.test(link.href) || /view full project|open original project|full project report/i.test(link.textContent)) link.remove();
+  });
+
+  overview.appendChild(copy);
 
   if (gallery.childElementCount) {
 
-    foldout.appendChild(gallery);
+    if (project.id === 'energy-grid') {
+
+      const visuals = document.createElement('div');
+
+      visuals.className = 'energy-visuals';
+
+      visuals.innerHTML = '<div class="energy-stats"><div><strong>49</strong><span>Residential developments analysed</span></div><div><strong>~13</strong><span>Projects requiring closer investigation</span></div></div>';
+
+      visuals.appendChild(gallery);
+      overview.appendChild(visuals);
+
+    } else {
+
+      overview.appendChild(gallery);
+
+    }
+
+    if (gallery.childElementCount > 5) {
+
+      const below = document.createElement("div");
+
+      below.className = "article-gallery gallery-below";
+
+      while (gallery.childElementCount > 5) below.appendChild(gallery.children[5]);
+
+      overview.appendChild(below);
+
+    }
+
+  } else {
+
+    overview.classList.add("no-gallery");
+
+  }
+
+  foldout.appendChild(overview);
+
+}
+
+
+/* APPROVED PROJECT ARTICLES */
+
+const curatedArticles = {
+
+  "mobility-hub": `<div class="project-meta">2021 / Advier &amp; SVP</div>
+
+  <div class="project-disciplines">Spatial analysis / Urban research</div>
+
+  <h2 class="article-question">Where do mobility hubs make sense?</h2>
+
+  <p class="editorial-lead">Working on behalf of the Municipality of Utrecht with Advier and SVP, I investigated connections between <strong>transport networks, shared mobility, pedestrian and cycling access, and urban destinations.</strong></p>
+
+  <h3>Mapping urban relationships</h3>
+
+  <p>Using Google My Maps alongside paper maps and manual sketches, I investigated how different mobility layers intersected. Rather than producing a final ranking, the research supported discussions about potential hub locations.</p>
+
+  <blockquote>Part detective work, part spatial puzzle.</blockquote>
+
+  <p>I particularly enjoyed connecting fragmented information and translating spatial patterns into something others could understand.</p>
+
+  <p>The analysis supported the team's assessment of potential pilot sites and contributed to its municipal advisory report.</p>`,
+
+  "ix-game": `<div class="project-meta">2025 / MAD MOVEMENT &amp; MOMOLAB<br>For <a href="https://www.ciiic.nl/" target="_blank" rel="noopener noreferrer">CIIIC — Creative Industries Immersive Impact Coalition</a></div>
+
+  <div class="project-disciplines">Design research / Ideation / Immersive experiences</div>
+
+  <h2 class="article-question">How can we create a collective immersive experience without VR headsets?</h2>
+
+  <p class="editorial-lead">Working alongside another designer during the initial ideation phase, I explored how an immersive game could help policy makers engage with <strong>possible futures of the Netherlands towards 2050.</strong></p>
+
+  <div class="editorial-facts">
+    <div><span>01 /</span><strong>Collective.</strong></div>
+    <div><span>02 /</span><strong>Headset-free.</strong></div>
+    <div><span>03 /</span><strong>Mobile.</strong></div>
+  </div>
+
+  <h3>Designing for a shared experience</h3>
+
+  <p>Rather than creating an individual virtual reality experience, we explored how immersion could take place in a group setting, allowing policy makers to work together and collectively explore future scenarios. The experience also needed to be transportable, allowing it to travel between different locations.</p>
+
+  <h3>Grounding imagination in research</h3>
+
+  <p>Alongside the creative ideation, we conducted literature research into possible future scenarios, eventually drawing on <a href="https://www.pbl.nl/en/publications/mapping-scenarios-for-the-netherlands-in-2050" target="_blank" rel="noopener noreferrer"><em>Mapping Scenarios for the Netherlands in 2050</em></a> by PBL Netherlands Environmental Assessment Agency.</p>
+
+  <h3>Drawing as a design tool</h3>
+
+  <p>The sketches presented here were an important part of the ideation process. Through drawing, I translated our emerging ideas into tangible concepts, helping the team establish a shared understanding of the proposed experience.</p>
+
+  <p>These sketches also served as a <strong>communication tool between the design team and the client</strong>, illustrating the direction we wanted to take and supporting the proposal for further funding from CIIIC.</p>`,
+
+  "energy-grid": `<div class="project-meta">2026 / VORM</div>
+
+  <div class="project-disciplines">Data analysis / Energy infrastructure / Urban development</div>
+
+  <h2 class="article-question">What happens when we urgently need new homes, but the electricity grid cannot keep up?</h2>
+
+  <p class="editorial-lead">Grid congestion introduces a new layer of complexity to housing development. This project explores the relationship between <strong>energy infrastructure and the feasibility of residential developments.</strong></p>
+
+  <h3>Making infrastructure dependencies visible</h3>
+
+  <p>Bringing together spatial information, technical requirements and grid capacity data to better understand the implications of grid congestion for individual housing developments.</p>`
+
+};
+
+function curateArticle(copy, project) {
+
+  if (curatedArticles[project.id]) {
+
+    copy.classList.add('curated-copy');
+
+    copy.innerHTML = curatedArticles[project.id];
+
+  } else {
+
+    styleEditorialCopy(copy);
+
+    if (project.id === 'energy-grid') {
+
+      const question = document.createElement('h2');
+
+      question.className = 'article-question';
+
+      question.textContent = 'What happens when we urgently need new homes, but the electricity grid cannot keep up?';
+
+      copy.prepend(question);
+
+    }
 
   }
 
 }
 
-/* MAKE IMAGES CLICKABLE */
+/* Add restrained editorial emphasis without rewriting project copy. */
+
+function styleEditorialCopy(copy) {
+
+  const paragraphs = [...copy.querySelectorAll('p')].filter(p =>
+    p.textContent.trim().length > 65 && !p.closest('figcaption, blockquote, .project-meta, .project-disciplines, .caption, .photo-credit, .image-caption'));
+
+  if (paragraphs.length) paragraphs[0].classList.add('editorial-lead');
+
+  const terms = /\b(immersive experiences?|policy makers|policymakers|urban futures|mobility hubs?|energy grids?|spatial analysis|design research|participatory design|systems thinking|scenario planning|interactive experiences?|social impact|urban mobility|energy transition|climate adaptation|public space|stakeholder engagement|co-design|prototyping|visualisation|visualization)\b/gi;
+
+  const used = new Set();
+
+  let total = 0;
+
+  for (const p of paragraphs) {
+
+    if (total >= 6 || p.querySelector('strong, b')) continue;
+
+    const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+
+    const nodes = [];
+
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+
+    for (const node of nodes) {
+
+      if (node.parentElement.closest('a, strong, b, code, em, i')) continue;
+
+      const match = [...node.textContent.matchAll(terms)].find(m => !used.has(m[0].toLowerCase()));
+
+      if (!match) continue;
+
+      const strong = document.createElement('strong');
+
+      strong.textContent = match[0];
+
+      const tail = node.splitText(match.index);
+
+      tail.splitText(match[0].length);
+
+      tail.replaceWith(strong);
+
+      used.add(match[0].toLowerCase());
+
+      total++;
+
+      break;
+
+    }
+
+  }
+
+}/* MAKE IMAGES CLICKABLE */
 
 function activateImages(foldout) {
 
@@ -1363,7 +1578,7 @@ function activateImages(foldout) {
       event.stopPropagation();
 
       showImage(
-        img.currentSrc || img.src,
+        img.src || img.currentSrc,
         img.alt
       );
 
@@ -1381,7 +1596,7 @@ function activateImages(foldout) {
         event.preventDefault();
 
         showImage(
-          img.currentSrc || img.src,
+          img.src || img.currentSrc,
           img.alt
         );
 
@@ -1446,7 +1661,18 @@ groups.forEach((group, groupIndex) => {
 
   group.ids.forEach(id => {
 
-    const project = projects.find(p => p.id === id);
+   const originalProject = projects.find(p => p.id === id);
+
+const updatedTitles = {
+  "mobility-hub": "Identifying Opportunities for Neighbourhood Hubs in Utrecht",
+  "ix-game": "Ideation for an IX-game for Policy Makers"
+};
+
+const project = originalProject && {
+  ...originalProject,
+  originalTitle: originalProject.title,
+  title: updatedTitles[id] || originalProject.title
+};
 
     if (!project) return;
 
@@ -1607,63 +1833,6 @@ groups.forEach((group, groupIndex) => {
 
         activateImages(foldout);
 
-        /* PROJECT FOOTER */
-
-        const actions = document.createElement("div");
-
-        actions.className = "project-actions";
-
-        if (project.pdf) {
-
-          const report = document.createElement("a");
-
-          report.className = "report-link";
-
-          report.href = new URL(
-            project.pdf,
-            document.baseURI
-          ).href;
-
-          report.target = "_blank";
-
-          report.rel = "noopener noreferrer";
-
-          report.textContent = "View full project PDF ↗";
-
-          actions.appendChild(report);
-
-        }
-
-        const close = document.createElement("button");
-
-        close.className = "close-project";
-
-        close.textContent = "Close project ↑";
-
-        close.addEventListener("click", () => {
-
-          details.open = false;
-
-          summary.focus({
-            preventScroll: true
-          });
-
-          summary.scrollIntoView({
-
-            behavior: reducedMotion
-              ? "auto"
-              : "smooth",
-
-            block: "center"
-
-          });
-
-        });
-
-        actions.appendChild(close);
-
-        foldout.appendChild(actions);
-
         loaded = true;
 
       } catch (error) {
@@ -1677,16 +1846,7 @@ groups.forEach((group, groupIndex) => {
         message.textContent =
           "This project could not be loaded.";
 
-        const fallback = document.createElement("a");
-
-        fallback.href = project.href;
-
-        fallback.textContent =
-          "Open original project ↗";
-
         foldout.appendChild(message);
-
-        foldout.appendChild(fallback);
 
       } finally {
 
