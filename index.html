@@ -13,7 +13,6 @@
 }
 
 * { box-sizing: border-box; }
-
 html { scroll-behavior: smooth; }
 
 body {
@@ -114,7 +113,9 @@ button {
   text-decoration: none;
 }
 
-.contact-link:hover { text-decoration: underline; }
+.contact-link:hover {
+  text-decoration: underline;
+}
 
 @keyframes appear {
   from {
@@ -133,8 +134,13 @@ button {
 
 /* PROJECT GROUPS */
 
-.project-group { margin-top: 65px; }
-.project-group:first-child { margin-top: 0; }
+.project-group {
+  margin-top: 65px;
+}
+
+.project-group:first-child {
+  margin-top: 0;
+}
 
 .group-heading {
   display: flex;
@@ -228,7 +234,9 @@ button {
   margin: 8px 0 12px;
 }
 
-.foldout li { margin-bottom: 4px; }
+.foldout li {
+  margin-bottom: 4px;
+}
 
 .foldout h1,
 .foldout h2 {
@@ -408,7 +416,7 @@ button {
   color: #666;
 }
 
-/* COMPACT PROJECT OVERVIEWS */
+/* PROJECT OVERVIEWS */
 
 .project-overview {
   display: grid;
@@ -573,39 +581,239 @@ button {
   display: none;
 }
 
-.foldout .project-copy .article-question {
-  font-size: clamp(21px, 2.1vw, 30px);
-  line-height: 1.16;
-  letter-spacing: -.045em;
-  text-transform: none;
-  font-weight: 400;
-  margin: 10px 0 15px;
+/* REVISED COMMISSIONED PROJECTS */
+
+:is(#mobility-hub, #ix-game, #energy-grid)
+.project-copy {
+  border: none;
+  padding: 0;
 }
 
-/* ENERGY GRID STATISTICS */
+:is(#mobility-hub, #ix-game, #energy-grid)
+.project-copy::before {
+  display: none;
+}
 
-.energy-visuals {
+:is(#mobility-hub, #ix-game, #energy-grid)
+.foldout .project-copy p {
+  font-size: 14px;
+  line-height: 1.55;
+  margin-bottom: 14px;
+}
+
+:is(#mobility-hub, #ix-game, #energy-grid)
+.foldout .project-copy p.editorial-lead {
+  font-size: clamp(19px, 1.65vw, 25px);
+  line-height: 1.4;
+  letter-spacing: -.035em;
+  font-weight: 400;
+  margin-top: 18px;
+  margin-bottom: 22px;
+  max-width: none;
+}
+
+:is(#mobility-hub, #ix-game, #energy-grid)
+.project-copy strong {
+  font-weight: 700;
+}
+
+:is(#mobility-hub, #ix-game, #energy-grid)
+.foldout .project-copy .project-meta {
+  display: block;
+  font-size: 12px;
+  line-height: 1.6;
+  letter-spacing: .025em;
+  margin-bottom: 8px;
+}
+
+:is(#mobility-hub, #ix-game, #energy-grid)
+.foldout .project-copy .project-disciplines {
+  font-size: 10px;
+  margin-bottom: 15px;
+}
+
+:is(#mobility-hub, #ix-game, #energy-grid)
+.project-copy a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+:is(#mobility-hub, #ix-game, #energy-grid)
+.project-overview {
+  grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+  gap: 32px;
+  align-items: start;
+}
+
+:is(#mobility-hub, #ix-game, #energy-grid)
+.article-gallery .gallery-item {
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+:is(#mobility-hub, #ix-game, #energy-grid)
+.gallery-item::after,
+:is(#mobility-hub, #ix-game, #energy-grid)
+.gallery-item::before {
+  content: none !important;
+  display: none !important;
+}
+
+:is(#mobility-hub, #ix-game, #energy-grid)
+.gallery-item figcaption,
+:is(#mobility-hub, #ix-game, #energy-grid)
+.gallery-item .caption,
+:is(#mobility-hub, #ix-game, #energy-grid)
+.gallery-item .image-caption {
+  display: none;
+}
+
+:is(#mobility-hub, #ix-game, #energy-grid)
+.gallery-item[hidden] {
+  display: none !important;
+}
+
+/* PROJECT 1 — MOBILITY HUBS */
+
+#mobility-hub .article-gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+#mobility-hub .foldout .article-gallery > .gallery-item {
+  grid-column: 1 / -1 !important;
+}
+
+#mobility-hub .foldout .article-gallery iframe {
+  display: block;
+  width: 100% !important;
+  height: clamp(420px, 38vw, 600px) !important;
+  max-height: none !important;
+  border: none;
+}
+
+#mobility-hub .foldout .article-gallery img {
+  width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  max-width: none !important;
+}
+
+.map-controls {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 11px;
+  margin-top: 8px;
+}
+
+.map-controls button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* PROJECT 2 — IX-GAME */
+
+#ix-game .editorial-facts {
+  display: none !important;
+}
+
+#ix-game .article-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px 0;
+  align-items: start;
+  margin: 0;
+}
+
+#ix-game .foldout .article-gallery > .gallery-item {
+  display: flex;
+  grid-column: auto !important;
+  width: 100%;
   min-width: 0;
 }
 
-.energy-stats {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  padding: 0 0 10px;
-  margin-bottom: 20px;
+#ix-game .article-gallery > .gallery-item:nth-child(odd) {
+  justify-content: flex-end;
 }
 
-.energy-stats strong {
+#ix-game .article-gallery > .gallery-item:nth-child(even) {
+  justify-content: flex-start;
+}
+
+#ix-game .article-gallery .gallery-item figure,
+#ix-game .article-gallery .gallery-item a,
+#ix-game .article-gallery .gallery-item picture {
+  display: flex;
+  width: auto;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+#ix-game .foldout .article-gallery .gallery-item img {
   display: block;
-  font-size: clamp(24px, 3vw, 38px);
-  font-weight: 400;
-  letter-spacing: -.05em;
+  width: auto !important;
+  height: var(--sketch-height, 200px) !important;
+  max-height: none !important;
+  max-width: 100% !important;
+  object-fit: contain;
+  margin: 0 !important;
+  padding: 0 !important;
 }
 
-.energy-stats span {
-  font-size: 11px;
-  line-height: 1.3;
+#ix-game .article-gallery > .gallery-item:nth-child(odd) img {
+  object-position: right center;
+}
+
+#ix-game .article-gallery > .gallery-item:nth-child(even) img {
+  object-position: left center;
+}
+
+/* PROJECT 3 — ENERGY GRID */
+
+#energy-grid .article-gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  gap: 0;
+}
+
+#energy-grid .foldout .article-gallery > .gallery-item {
+  grid-column: 1 / -1 !important;
+  width: 100%;
+}
+
+#energy-grid .foldout .article-gallery .gallery-item img {
+  display: block;
+  width: 100% !important;
+  max-width: none !important;
+  height: auto !important;
+  max-height: none !important;
+  object-fit: contain;
+  margin: 0 !important;
+}
+
+#energy-grid .article-gallery figure,
+#energy-grid .article-gallery picture,
+#energy-grid .article-gallery a {
+  display: block;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+#energy-grid .energy-stats {
+  display: none !important;
 }
 
 /* FULL-SCREEN IMAGE VIEWER */
@@ -754,6 +962,21 @@ footer a:hover {
     margin-top: 55px;
   }
 
+  :is(#mobility-hub, #ix-game, #energy-grid)
+  .project-overview {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  :is(#mobility-hub, #ix-game, #energy-grid)
+  .foldout .project-copy p.editorial-lead {
+    font-size: 21px;
+  }
+
+  #mobility-hub .foldout .article-gallery iframe {
+    height: 400px !important;
+  }
+
 }
 
 /* ACCESSIBILITY */
@@ -766,130 +989,6 @@ footer a:hover {
     transition: none !important;
     scroll-behavior: auto !important;
   }
-}
-
-/* REFINED COMMISSIONED PROJECTS */
-
-/* Remove decorative numbering and lines */
-
-#mobility-hub .gallery-item,
-#ix-game .gallery-item,
-#energy-grid .gallery-item {
-  border: none;
-  padding: 0;
-}
-
-#mobility-hub .gallery-item::after,
-#ix-game .gallery-item::after,
-#energy-grid .gallery-item::after {
-  display: none;
-}
-
-#mobility-hub .project-copy,
-#ix-game .project-copy,
-#energy-grid .project-copy {
-  border-top: none;
-  padding-top: 0;
-}
-
-/* Remove fixed thumbnail dimensions */
-
-#mobility-hub .foldout .article-gallery .gallery-item img,
-#ix-game .foldout .article-gallery .gallery-item img,
-#energy-grid .foldout .article-gallery .gallery-item img {
-  width: 100%;
-  height: auto !important;
-  max-height: none !important;
-  object-fit: contain;
-}
-
-/* PROJECT 1: MOBILITY HUBS */
-
-#mobility-hub .project-overview {
-  grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
-  gap: 32px;
-}
-
-#mobility-hub .article-gallery {
-  grid-template-columns: 1fr;
-  gap: 18px;
-}
-
-#mobility-hub .foldout .article-gallery > .gallery-item {
-  grid-column: 1 / -1 !important;
-}
-
-#mobility-hub .article-gallery iframe {
-  height: 340px;
-}
-
-/* PROJECT 2: IX-GAME */
-
-#ix-game .project-overview {
-  grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
-  gap: 32px;
-}
-
-#ix-game .article-gallery {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-}
-
-#ix-game .foldout .article-gallery > .gallery-item {
-  grid-column: auto !important;
-}
-
-#ix-game .editorial-facts {
-  display: none;
-}
-
-/* PROJECT 3: ENERGY GRID */
-
-#energy-grid .project-overview {
-  grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
-  gap: 32px;
-}
-
-#energy-grid .article-gallery {
-  grid-template-columns: 1fr;
-  gap: 16px;
-}
-
-#energy-grid .foldout .article-gallery > .gallery-item {
-  grid-column: 1 / -1 !important;
-}
-
-#energy-grid .foldout .article-gallery .gallery-item img {
-  width: 100%;
-  max-width: 360px;
-  height: auto !important;
-  max-height: none !important;
-  margin: 0 auto;
-}
-
-#energy-grid .energy-stats {
-  border: none;
-}
-
-/* COMMISSIONED PROJECTS ON MOBILE */
-
-@media (max-width: 760px) {
-
-  #mobility-hub .project-overview,
-  #ix-game .project-overview,
-  #energy-grid .project-overview {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-
-  #mobility-hub .article-gallery iframe {
-    height: 300px;
-  }
-
-  #energy-grid .foldout .article-gallery .gallery-item img {
-    max-width: 100%;
-  }
-
 }
 
 </style>
@@ -1249,6 +1348,19 @@ function cleanContent(doc, content, project, projectURL) {
 
     }
 
+    if (el.tagName === "IFRAME" &&
+        project.id === "mobility-hub") {
+
+      const lazySrc =
+        el.getAttribute("data-src") ||
+        el.getAttribute("data-lazy-src");
+
+      if (lazySrc) {
+        el.setAttribute("src", lazySrc);
+      }
+
+    }
+
     ["src", "poster"].forEach(attribute => {
 
       const value = el.getAttribute(attribute);
@@ -1343,6 +1455,185 @@ function cleanContent(doc, content, project, projectURL) {
   });
 
   return content;
+
+}
+
+/* INTERACTIVE MAP */
+
+function prepareMobilityMap(gallery) {
+
+  const map = gallery.querySelector("iframe");
+
+  if (!map) return;
+
+  const mapItem = map.closest(".gallery-item");
+
+  if (!mapItem) return;
+
+  const src = map.getAttribute("src");
+
+  if (!src || src === "about:blank") {
+
+    mapItem.hidden = true;
+    return;
+
+  }
+
+  let mapURL;
+
+  try {
+
+    mapURL = new URL(src, document.baseURI);
+
+    const mapID = mapURL.searchParams.get("mid");
+
+    if (
+      /(^|\.)google\.[a-z.]+$/i.test(mapURL.hostname) &&
+      mapURL.pathname.includes("/maps/") &&
+      mapID
+    ) {
+
+      const embedURL = new URL(
+        "https://www.google.com/maps/d/embed"
+      );
+
+      embedURL.searchParams.set("mid", mapID);
+
+      map.src = embedURL.href;
+
+      mapURL = new URL(
+        "https://www.google.com/maps/d/viewer"
+      );
+
+      mapURL.searchParams.set("mid", mapID);
+
+    }
+
+  } catch {
+
+    mapItem.hidden = true;
+    return;
+
+  }
+
+  map.title = "Interactive spatial analysis of Utrecht";
+  map.loading = "eager";
+
+  const staticItems = [
+    ...gallery.querySelectorAll(".gallery-item")
+  ].filter(item =>
+
+    item !== mapItem && item.querySelector("img")
+
+  );
+
+  staticItems.forEach(item => {
+    item.hidden = true;
+  });
+
+  gallery.prepend(mapItem);
+
+  const controls = document.createElement("div");
+
+  controls.className = "map-controls";
+
+  const externalLink = document.createElement("a");
+
+  externalLink.href = mapURL.href;
+  externalLink.target = "_blank";
+  externalLink.rel = "noopener noreferrer";
+  externalLink.textContent = "Explore map in Google Maps ↗";
+
+  controls.appendChild(externalLink);
+
+  if (staticItems.length) {
+
+    const fallbackButton = document.createElement("button");
+
+    fallbackButton.type = "button";
+    fallbackButton.textContent = "Show static map";
+
+    let showStatic = false;
+
+    fallbackButton.addEventListener("click", () => {
+
+      showStatic = !showStatic;
+
+      map.style.display = showStatic ? "none" : "block";
+
+      staticItems.forEach(item => {
+        item.hidden = !showStatic;
+      });
+
+      fallbackButton.textContent = showStatic
+        ? "Show interactive map"
+        : "Show static map";
+
+    });
+
+    controls.appendChild(fallbackButton);
+
+  }
+
+  mapItem.appendChild(controls);
+
+}
+
+/* EQUAL-HEIGHT IX-GAME SKETCHES */
+
+function prepareSketchGallery(gallery) {
+
+  const images = [...gallery.querySelectorAll("img")];
+
+  if (!images.length) return;
+
+  function resizeSketches() {
+
+    const width = gallery.clientWidth;
+
+    if (!width) return;
+
+    const ratios = images
+      .filter(img => img.naturalWidth && img.naturalHeight)
+      .map(img => img.naturalWidth / img.naturalHeight);
+
+    if (!ratios.length) return;
+
+    const widestRatio = Math.max(...ratios);
+
+    const height = Math.min(
+      300,
+      (width / 2) / widestRatio
+    );
+
+    gallery.style.setProperty(
+      "--sketch-height",
+      `${height}px`
+    );
+
+  }
+
+  images.forEach(img => {
+
+    img.loading = "eager";
+
+    img.addEventListener("load", resizeSketches);
+
+  });
+
+  if ("ResizeObserver" in window) {
+
+    const observer = new ResizeObserver(resizeSketches);
+
+    observer.observe(gallery);
+
+  } else {
+
+    window.addEventListener("resize", resizeSketches);
+
+  }
+
+  requestAnimationFrame(resizeSketches);
 
 }
 
@@ -1451,7 +1742,7 @@ function arrangeGallery(foldout, project) {
 
         img.setAttribute(
           "sizes",
-          "(max-width: 760px) 88vw, 45vw"
+          "(max-width: 760px) 88vw, 48vw"
         );
 
       } else if (project.id === "ix-game") {
@@ -1465,7 +1756,7 @@ function arrangeGallery(foldout, project) {
 
         img.setAttribute(
           "sizes",
-          "(max-width: 760px) 88vw, 360px"
+          "(max-width: 760px) 88vw, 48vw"
         );
 
       } else {
@@ -1547,39 +1838,15 @@ function arrangeGallery(foldout, project) {
 
   if (gallery.childElementCount) {
 
-    if (project.id === "energy-grid") {
+    overview.appendChild(gallery);
 
-      const visuals = document.createElement("div");
+    const commissioned = [
+      "mobility-hub",
+      "ix-game",
+      "energy-grid"
+    ].includes(project.id);
 
-      visuals.className = "energy-visuals";
-
-      visuals.innerHTML = `
-        <div class="energy-stats">
-
-          <div>
-            <strong>49</strong>
-            <span>Residential developments analysed</span>
-          </div>
-
-          <div>
-            <strong>~13</strong>
-            <span>Projects requiring closer investigation</span>
-          </div>
-
-        </div>
-      `;
-
-      visuals.appendChild(gallery);
-
-      overview.appendChild(visuals);
-
-    } else {
-
-      overview.appendChild(gallery);
-
-    }
-
-    if (gallery.childElementCount > 5) {
+    if (!commissioned && gallery.childElementCount > 5) {
 
       const below = document.createElement("div");
 
@@ -1603,6 +1870,18 @@ function arrangeGallery(foldout, project) {
 
   foldout.appendChild(overview);
 
+  if (project.id === "mobility-hub") {
+
+    prepareMobilityMap(gallery);
+
+  }
+
+  if (project.id === "ix-game") {
+
+    prepareSketchGallery(gallery);
+
+  }
+
 }
 
 /* APPROVED PROJECT ARTICLES */
@@ -1619,40 +1898,43 @@ const curatedArticles = {
       Spatial analysis / Urban research
     </div>
 
-    <h2 class="article-question">
-      Where do mobility hubs make sense?
-    </h2>
-
     <p class="editorial-lead">
+      Where do mobility hubs make sense?
       Working on behalf of the Municipality of Utrecht
-      with Advier and SVP, I investigated connections
-      between <strong>transport networks, shared mobility,
-      pedestrian and cycling access, and urban destinations.</strong>
+      with Advier and SVP, I explored the
+      <strong>spatial relationships between transport
+      networks, shared mobility, pedestrian and cycling
+      access, and urban destinations</strong>
+      to identify opportunities for neighbourhood hubs.
     </p>
-
-    <h3>Mapping urban relationships</h3>
 
     <p>
-      Using Google My Maps alongside paper maps and manual
-      sketches, I investigated how different mobility layers
-      intersected. Rather than producing a final ranking,
-      the research supported discussions about potential
-      hub locations.
+      Using digital mapping alongside paper maps and
+      manual sketches, I investigated how different
+      mobility layers intersected and where interesting
+      opportunities emerged.
     </p>
 
-    <blockquote>
+    <p>
       Part detective work, part spatial puzzle.
-    </blockquote>
-
-    <p>
-      I particularly enjoyed connecting fragmented information
-      and translating spatial patterns into something others
-      could understand.
+      I particularly enjoyed connecting fragmented
+      information and translating spatial patterns
+      into something others could understand.
     </p>
 
     <p>
-      The analysis supported the team's assessment of potential
-      pilot sites and contributed to its municipal advisory report.
+      Rather than producing a definitive ranking of
+      locations, my analysis supported the team's
+      assessment of potential pilot sites and
+      contributed to its municipal advisory report.
+    </p>
+
+    <p>
+      The interactive map shown here is the Google
+      My Maps workspace I used to explore the city,
+      bringing together different spatial layers
+      to investigate relationships and identify
+      opportunities.
     </p>
 
   `,
@@ -1660,11 +1942,19 @@ const curatedArticles = {
   "ix-game": `
 
     <div class="project-meta">
-      2025 / MAD MOVEMENT &amp; MOMOLAB
+      2025 /
+      <a href="https://madmovement.pizza/"
+         target="_blank"
+         rel="noopener noreferrer">MAD MOVEMENT</a>
+      &amp;
+      <a href="https://momolab.nl/"
+         target="_blank"
+         rel="noopener noreferrer">MOMOLAB</a>
       <br>
-      For <a href="https://www.ciiic.nl/"
-             target="_blank"
-             rel="noopener noreferrer">
+      For
+      <a href="https://www.ciiic.nl/"
+         target="_blank"
+         rel="noopener noreferrer">
         CIIIC — Creative Industries Immersive Impact Coalition
       </a>
     </div>
@@ -1673,35 +1963,29 @@ const curatedArticles = {
       Design research / Ideation / Immersive experiences
     </div>
 
-    <h2 class="article-question">
-      How can we create a collective immersive experience
-      without VR headsets?
-    </h2>
-
     <p class="editorial-lead">
-      Working alongside another designer during the initial
-      ideation phase, I explored how an immersive game could
-      help policy makers engage with
-      <strong>possible futures of the Netherlands towards 2050.</strong>
+      How can we create a collective immersive experience
+      without VR headsets? Working alongside another
+      designer during the initial ideation phase,
+      I explored how an immersive game could encourage
+      policy makers to
+      <strong>collectively imagine, experience and
+      discuss possible futures of the Netherlands
+      in 2050.</strong>
     </p>
 
-    <h3>Designing for a shared experience</h3>
-
     <p>
-      Rather than creating an individual virtual reality
-      experience, we explored how immersion could take place
-      in a group setting, allowing policy makers to work
-      together and collectively explore future scenarios.
-      The experience also needed to be transportable,
-      allowing it to travel between different locations.
+      Rather than designing an individual virtual
+      reality experience, we explored ways of bringing
+      people together in a shared immersive environment.
+      The experience also needed to be mobile and
+      adaptable to different locations.
     </p>
 
-    <h3>Grounding imagination in research</h3>
-
     <p>
-      Alongside the creative ideation, we conducted literature
-      research into possible future scenarios, eventually
-      drawing on
+      Alongside the creative ideation, we conducted
+      literature research into future scenarios,
+      eventually drawing on
       <a href="https://www.pbl.nl/en/publications/mapping-scenarios-for-the-netherlands-in-2050"
          target="_blank"
          rel="noopener noreferrer">
@@ -1710,22 +1994,24 @@ const curatedArticles = {
       by PBL Netherlands Environmental Assessment Agency.
     </p>
 
-    <h3>Drawing as a design tool</h3>
-
     <p>
-      The sketches presented here were an important part of
-      the ideation process. Through drawing, I translated
-      our emerging ideas into tangible concepts, helping
-      the team establish a shared understanding of the
-      proposed experience.
+      The installation has since been realised as
+      <a href="https://stadophetspel.nl/"
+         target="_blank"
+         rel="noopener noreferrer">Stad op het Spel</a>
+      and was presented at
+      <a href="https://ddw.nl/nl/programma/archief/2026/stad-op-het-spel"
+         target="_blank"
+         rel="noopener noreferrer">Dutch Design Week 2026</a>.
     </p>
 
     <p>
-      These sketches also served as a
-      <strong>communication tool between the design team
-      and the client</strong>, illustrating the direction
-      we wanted to take and supporting the proposal for
-      further funding from CIIIC.
+      The sketches shown here are from the initial
+      ideation phase. Through drawing, I translated
+      our emerging ideas into tangible concepts,
+      helping establish a shared design direction,
+      communicate our ideas to the client and support
+      the proposal for further funding.
     </p>
 
   `,
@@ -1740,26 +2026,30 @@ const curatedArticles = {
       Data analysis / Energy infrastructure / Urban development
     </div>
 
-    <h2 class="article-question">
+    <p class="editorial-lead">
       What happens when we urgently need new homes,
       but the electricity grid cannot keep up?
-    </h2>
-
-    <p class="editorial-lead">
-      Grid congestion introduces a new layer of complexity
-      to housing development. This project explores the
-      relationship between
-      <strong>energy infrastructure and the feasibility
-      of residential developments.</strong>
+      At VORM, I explored how grid congestion affects
+      the <strong>feasibility of residential developments</strong>,
+      making the relationship between energy infrastructure
+      and housing development more visible.
     </p>
 
-    <h3>Making infrastructure dependencies visible</h3>
+    <p>
+      By bringing together spatial information,
+      technical requirements and grid capacity data,
+      I investigated the implications of grid
+      congestion for individual housing developments.
+      The analysis helped identify which projects
+      required closer investigation from an energy
+      infrastructure perspective.
+    </p>
 
     <p>
-      Bringing together spatial information, technical
-      requirements and grid capacity data to better
-      understand the implications of grid congestion
-      for individual housing developments.
+      The map shown here visualises the geographical
+      distribution of the residential developments
+      analysed, providing a spatial overview of
+      the findings.
     </p>
 
   `
