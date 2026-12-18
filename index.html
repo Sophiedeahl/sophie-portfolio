@@ -6,6 +6,7 @@
 <title>Sophie Deahl | Portfolio</title>
 
 <style>
+
 :root {
   --paper: #f3f3eb;
   --ink: #111111;
@@ -13,6 +14,7 @@
 }
 
 * { box-sizing: border-box; }
+
 html { scroll-behavior: smooth; }
 
 body {
@@ -33,7 +35,7 @@ button {
   color: inherit;
 }
 
-/* ANIMATED COLOUR BLOB */
+/* COLOUR BLOB */
 
 .blob {
   position: fixed;
@@ -63,7 +65,7 @@ button {
   100% { transform: scale(.95, 1.2) rotate(15deg); }
 }
 
-/* PAGE */
+/* OPENING PAGE */
 
 .page {
   position: relative;
@@ -72,8 +74,6 @@ button {
   margin: 0 auto;
   padding: 55px 7% 35px;
 }
-
-/* HEADER */
 
 .masthead {
   margin-bottom: 80px;
@@ -132,7 +132,7 @@ button {
   animation: appear .9s .5s ease both;
 }
 
-/* PROJECT GROUPS */
+/* PROJECT INDEX */
 
 .project-group {
   margin-top: 65px;
@@ -153,8 +153,6 @@ button {
   font-weight: 400;
   text-transform: uppercase;
 }
-
-/* PROJECT TITLES */
 
 .project {
   border-bottom: 1px solid var(--line);
@@ -202,7 +200,7 @@ button {
   transform: rotate(45deg);
 }
 
-/* EXPANDED PROJECT */
+/* FOLDOUTS */
 
 .foldout {
   min-width: 0;
@@ -271,8 +269,6 @@ button {
   margin: 12px 0;
 }
 
-/* PROJECT INFORMATION */
-
 .foldout .project-meta {
   display: flex;
   flex-wrap: wrap;
@@ -297,8 +293,6 @@ button {
   margin-bottom: 12px;
 }
 
-/* REMOVE OLD NAVIGATION */
-
 .foldout .project-top-navigation,
 .foldout .project-navigation,
 .foldout .project-hero,
@@ -307,8 +301,6 @@ button {
 .foldout .close-project {
   display: none !important;
 }
-
-/* RESET ORIGINAL LAYOUTS */
 
 .foldout .project-grid,
 .foldout .project-details,
@@ -321,7 +313,7 @@ button {
   min-width: 0;
 }
 
-/* PROJECT IMAGES */
+/* IMAGES AND MEDIA */
 
 .foldout img {
   display: block;
@@ -366,8 +358,6 @@ button {
   margin-bottom: 5px;
 }
 
-/* ORIGINAL IMAGE CONTAINERS */
-
 .foldout .project-gallery,
 .foldout .photo-section {
   display: grid;
@@ -389,8 +379,6 @@ button {
   display: grid;
   gap: 30px;
 }
-
-/* VIDEOS AND INTERACTIVE CONTENT */
 
 .foldout video {
   display: block;
@@ -416,7 +404,7 @@ button {
   color: #666;
 }
 
-/* PROJECT OVERVIEWS */
+/* PROJECT SPREAD */
 
 .project-overview {
   display: grid;
@@ -476,8 +464,6 @@ button {
 .foldout .article-gallery > .interactive-media {
   grid-column: span 2 !important;
 }
-
-/* EDITORIAL PORTFOLIO SPREADS */
 
 .project-copy {
   border-top: 1px solid var(--line);
@@ -581,27 +567,27 @@ button {
   display: none;
 }
 
-/* REVISED COMMISSIONED PROJECTS */
+/* CONSISTENT COMMISSIONED AND ACADEMIC PROJECT STYLES */
 
-:is(#mobility-hub, #ix-game, #energy-grid)
+:is(#mobility-hub, #ix-game, #energy-grid, #msc-2, #msc-1, #msc-3, #other-1, #msc-4, #other-2)
 .project-copy {
   border: none;
   padding: 0;
 }
 
-:is(#mobility-hub, #ix-game, #energy-grid)
+:is(#mobility-hub, #ix-game, #energy-grid, #msc-2, #msc-1, #msc-3, #other-1, #msc-4, #other-2)
 .project-copy::before {
   display: none;
 }
 
-:is(#mobility-hub, #ix-game, #energy-grid)
+:is(#mobility-hub, #ix-game, #energy-grid, #msc-2, #msc-1, #msc-3, #other-1, #msc-4, #other-2)
 .foldout .project-copy p {
   font-size: 14px;
   line-height: 1.55;
   margin-bottom: 14px;
 }
 
-:is(#mobility-hub, #ix-game, #energy-grid)
+:is(#mobility-hub, #ix-game, #energy-grid, #msc-2, #msc-1, #msc-3, #other-1, #msc-4, #other-2)
 .foldout .project-copy p.editorial-lead {
   font-size: clamp(19px, 1.65vw, 25px);
   line-height: 1.4;
@@ -612,12 +598,12 @@ button {
   max-width: none;
 }
 
-:is(#mobility-hub, #ix-game, #energy-grid)
+:is(#mobility-hub, #ix-game, #energy-grid, #msc-2, #msc-1, #msc-3, #other-1, #msc-4, #other-2)
 .project-copy strong {
   font-weight: 700;
 }
 
-:is(#mobility-hub, #ix-game, #energy-grid)
+:is(#mobility-hub, #ix-game, #energy-grid, #msc-2, #msc-1, #msc-3, #other-1, #msc-4, #other-2)
 .foldout .project-copy .project-meta {
   display: block;
   font-size: 12px;
@@ -626,55 +612,51 @@ button {
   margin-bottom: 8px;
 }
 
-:is(#mobility-hub, #ix-game, #energy-grid)
+:is(#mobility-hub, #ix-game, #energy-grid, #msc-2, #msc-1, #msc-3, #other-1, #msc-4, #other-2)
 .foldout .project-copy .project-disciplines {
   font-size: 10px;
   margin-bottom: 15px;
 }
 
-:is(#mobility-hub, #ix-game, #energy-grid)
+:is(#mobility-hub, #ix-game, #energy-grid, #msc-2, #msc-1, #msc-3, #other-1, #msc-4, #other-2)
 .project-copy a {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
-:is(#mobility-hub, #ix-game, #energy-grid)
+:is(#mobility-hub, #ix-game, #energy-grid, #msc-2, #msc-1, #msc-3, #other-1, #msc-4, #other-2)
 .project-overview {
   grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
   gap: 32px;
   align-items: start;
 }
 
-:is(#mobility-hub, #ix-game, #energy-grid)
+:is(#mobility-hub, #ix-game, #energy-grid, #msc-2, #msc-1, #msc-3, #other-1, #msc-4, #other-2)
 .article-gallery .gallery-item {
   border: none !important;
   padding: 0 !important;
   margin: 0 !important;
 }
 
-:is(#mobility-hub, #ix-game, #energy-grid)
+:is(#mobility-hub, #ix-game, #energy-grid, #msc-2, #msc-1, #msc-3, #other-1, #msc-4, #other-2)
 .gallery-item::after,
-:is(#mobility-hub, #ix-game, #energy-grid)
+:is(#mobility-hub, #ix-game, #energy-grid, #msc-2, #msc-1, #msc-3, #other-1, #msc-4, #other-2)
 .gallery-item::before {
   content: none !important;
   display: none !important;
 }
 
-:is(#mobility-hub, #ix-game, #energy-grid)
-.gallery-item figcaption,
-:is(#mobility-hub, #ix-game, #energy-grid)
-.gallery-item .caption,
-:is(#mobility-hub, #ix-game, #energy-grid)
-.gallery-item .image-caption {
+:is(#mobility-hub, #ix-game, #energy-grid, #msc-2, #msc-1, #msc-3, #other-1, #msc-4, #other-2)
+.gallery-item :is(figcaption, .caption, .image-caption) {
   display: none;
 }
 
-:is(#mobility-hub, #ix-game, #energy-grid)
+:is(#mobility-hub, #ix-game, #energy-grid, #msc-2, #msc-1, #msc-3, #other-1, #msc-4, #other-2)
 .gallery-item[hidden] {
   display: none !important;
 }
 
-/* PROJECT 1 — MOBILITY HUBS */
+/* MOBILITY HUB */
 
 #mobility-hub .article-gallery {
   display: grid;
@@ -720,7 +702,7 @@ button {
   cursor: pointer;
 }
 
-/* PROJECT 2 — IX-GAME */
+/* IX GAME */
 
 #ix-game .editorial-facts {
   display: none !important;
@@ -779,7 +761,7 @@ button {
   object-position: left center;
 }
 
-/* PROJECT 3 — ENERGY GRID */
+/* ENERGY GRID */
 
 #energy-grid .article-gallery {
   display: grid;
@@ -816,7 +798,112 @@ button {
   display: none !important;
 }
 
-/* FULL-SCREEN IMAGE VIEWER */
+/* ACADEMIC PROJECTS */
+
+.academic-project .project-copy .project-copy {
+  border: 0;
+  padding: 0;
+}
+
+.academic-project .project-copy .project-copy::before {
+  content: none;
+  display: none;
+}
+
+.academic-project .article-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 0;
+  width: 100%;
+}
+
+.academic-project .academic-image-row,
+.academic-project .academic-video-row {
+  display: flex;
+  justify-content: center;
+  align-items: start;
+  gap: 5px;
+  width: 100%;
+}
+
+.academic-project .academic-image-row > .gallery-item {
+  flex: 0 1 auto;
+  max-width: 100%;
+  min-width: 0;
+  width: calc(
+    var(--academic-height, 150px) * var(--media-ratio, 1.5)
+  );
+}
+
+.academic-project .academic-image-row :is(figure, picture, a) {
+  display: block;
+  width: 100%;
+  margin: 0;
+}
+
+.academic-project .foldout .academic-image-row img {
+  display: block;
+  width: 100% !important;
+  height: var(--academic-height, 150px) !important;
+  max-height: none !important;
+  object-fit: contain;
+}
+
+.academic-project .academic-single-image {
+  width: 100%;
+}
+
+.academic-project .foldout .academic-single-image img {
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  object-fit: contain;
+}
+
+.academic-project .academic-video-row > .gallery-item {
+  flex: 1 1 0;
+  min-width: 0;
+  width: 100%;
+}
+
+.academic-project .foldout .academic-video-row video {
+  display: block;
+  width: 100% !important;
+  max-width: 100%;
+  height: auto !important;
+  min-height: 0;
+  max-height: none !important;
+  aspect-ratio: auto 16 / 9;
+  object-fit: contain;
+  background: #151515;
+}
+
+.academic-project .academic-video-row figure {
+  width: 100%;
+}
+
+.academic-project .academic-video-row iframe {
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+.academic-project .academic-video-gallery {
+  grid-column: 1 / -1;
+}
+
+.academic-project .academic-video-fallback {
+  display: block;
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+.academic-project .academic-video-fallback[hidden] {
+  display: none;
+}
+
+/* FULL SIZE IMAGE VIEWER */
 
 .lightbox {
   position: fixed;
@@ -962,13 +1049,13 @@ footer a:hover {
     margin-top: 55px;
   }
 
-  :is(#mobility-hub, #ix-game, #energy-grid)
+  :is(#mobility-hub, #ix-game, #energy-grid, #msc-2, #msc-1, #msc-3, #other-1, #msc-4, #other-2)
   .project-overview {
     grid-template-columns: minmax(0, 1fr);
     gap: 24px;
   }
 
-  :is(#mobility-hub, #ix-game, #energy-grid)
+  :is(#mobility-hub, #ix-game, #energy-grid, #msc-2, #msc-1, #msc-3, #other-1, #msc-4, #other-2)
   .foldout .project-copy p.editorial-lead {
     font-size: 21px;
   }
@@ -977,14 +1064,19 @@ footer a:hover {
     height: 400px !important;
   }
 
+  .academic-project .academic-video-row {
+    flex-direction: column;
+  }
+
+  .academic-project .academic-video-row > .gallery-item {
+    flex: none;
+    width: 100%;
+  }
+
 }
 
-/* ACCESSIBILITY */
-
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  *, *::before, *::after {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
@@ -1004,18 +1096,13 @@ footer a:hover {
 
     <h1>SOPHIE DEAHL</h1>
 
-    <div class="portfolio-title">
-      PORTFOLIO
-    </div>
+    <div class="portfolio-title">PORTFOLIO</div>
 
     <div class="header-bottom">
 
-      <span class="subtitle">
-        Designer &amp; Researcher
-      </span>
+      <span class="subtitle">Designer &amp; Researcher</span>
 
-      <a class="contact-link"
-         href="mailto:deahl@hotmail.com">
+      <a class="contact-link" href="mailto:deahl@hotmail.com">
         CONTACT ↗
       </a>
 
@@ -1048,9 +1135,7 @@ footer a:hover {
         aria-label="Enlarged project image">
 
   <button class="lightbox-close"
-          aria-label="Close image">
-    ×
-  </button>
+          aria-label="Close image">×</button>
 
   <img id="lightbox-image" alt="">
 
@@ -1063,7 +1148,6 @@ footer a:hover {
 /* PROJECT GROUPS */
 
 const groups = [
-
   {
     title: "Commissioned work",
     ids: [
@@ -1072,7 +1156,6 @@ const groups = [
       "energy-grid"
     ]
   },
-
   {
     title: "Academic work",
     ids: [
@@ -1084,33 +1167,27 @@ const groups = [
       "other-2"
     ]
   },
-
   {
     title: "Social impact",
-    ids: [
-      "other-3"
-    ]
+    ids: ["other-3"]
   }
-
 ];
 
-/* INDIVIDUAL PROJECT LAYOUTS */
+const academicIds = new Set(
+  groups.find(group => group.title === "Academic work").ids
+);
 
 const layouts = {
-
   "mobility-hub": "research",
   "energy-grid": "research",
   "msc-1": "research",
   "msc-2": "research",
   "msc-3": "research",
-
   "ix-game": "design",
   "other-1": "design",
   "msc-4": "design",
   "other-2": "design",
-
   "other-3": "documentary"
-
 };
 
 const list = document.getElementById("project-list");
@@ -1124,32 +1201,22 @@ const colours = [
 let activeProject = null;
 let projectIndex = 0;
 
-/* COLOUR INTERACTION */
-
 function changeColour(hue) {
-
-  blob.style.filter =
-    `blur(28px) hue-rotate(${hue}deg)`;
-
+  blob.style.filter = `blur(28px) hue-rotate(${hue}deg)`;
 }
 
 /* IMAGE VIEWER */
 
-const lightbox =
-  document.getElementById("lightbox");
-
-const lightboxImage =
-  document.getElementById("lightbox-image");
+const lightbox = document.getElementById("lightbox");
+const lightboxImage = document.getElementById("lightbox-image");
 
 function showImage(src, alt) {
-
   lightboxImage.src = src;
   lightboxImage.alt = alt || "Project image";
 
   if (!lightbox.open) {
     lightbox.showModal();
   }
-
 }
 
 document.querySelector(".lightbox-close")
@@ -1158,17 +1225,14 @@ document.querySelector(".lightbox-close")
   });
 
 lightbox.addEventListener("click", event => {
-
   if (event.target === lightbox) {
     lightbox.close();
   }
-
 });
 
-/* RESOLVE ORIGINAL FILE PATHS */
+/* MEDIA PATHS */
 
 function resolveURL(value, baseURL) {
-
   if (!value) return value;
 
   try {
@@ -1176,30 +1240,20 @@ function resolveURL(value, baseURL) {
   } catch {
     return value;
   }
-
 }
 
-/* PRESERVE RESPONSIVE IMAGE SOURCES */
-
 function resolveSrcset(value, baseURL) {
-
   if (!value) return value;
-
   if (value.includes("data:")) return value;
 
   return value.split(",").map(entry => {
-
     const parts = entry.trim().split(/\s+/);
-
     parts[0] = resolveURL(parts[0], baseURL);
-
     return parts.join(" ");
-
   }).join(", ");
-
 }
 
-/* CLEAN PROJECT CONTENT */
+/* CLEAN ORIGINAL PROJECT CONTENT */
 
 function cleanContent(doc, content, project, projectURL) {
 
@@ -1213,14 +1267,11 @@ function cleanContent(doc, content, project, projectURL) {
     "script, style, .project-top-navigation, .project-navigation"
   ).forEach(el => el.remove());
 
-  /* KEEP WRITTEN INFORMATION FROM OLD HERO SECTIONS */
-
   const heroes = [...doc.querySelectorAll(".project-hero")];
 
   heroes.forEach(hero => {
 
     const intro = document.createElement("div");
-
     intro.className = "article-intro";
 
     const selector =
@@ -1247,10 +1298,8 @@ function cleanContent(doc, content, project, projectURL) {
       const alreadyPresent = [
         ...content.querySelectorAll(selector)
       ].some(existing =>
-
         !hero.contains(existing) &&
         existing.textContent.trim() === text
-
       );
 
       if (!alreadyPresent) {
@@ -1276,14 +1325,10 @@ function cleanContent(doc, content, project, projectURL) {
       }
 
     } else if (intro.childElementCount) {
-
       content.prepend(intro);
-
     }
 
   });
-
-  /* REMOVE REPEATED PROJECT TITLES */
 
   content.querySelectorAll("h1, h2").forEach(heading => {
 
@@ -1297,14 +1342,10 @@ function cleanContent(doc, content, project, projectURL) {
           normalise(heading.textContent) === normalise(title)
         )
     ) {
-
       heading.remove();
-
     }
 
   });
-
-  /* PRESERVE ORIGINAL MEDIA PATHS */
 
   content.querySelectorAll(
     "img, video, source, iframe"
@@ -1317,8 +1358,7 @@ function cleanContent(doc, content, project, projectURL) {
         el.getAttribute("data-lazy-src") ||
         el.getAttribute("data-original");
 
-      const lazySrcset =
-        el.getAttribute("data-srcset");
+      const lazySrcset = el.getAttribute("data-srcset");
 
       if (lazySrc) {
         el.setAttribute("src", lazySrc);
@@ -1328,8 +1368,23 @@ function cleanContent(doc, content, project, projectURL) {
         el.setAttribute("srcset", lazySrcset);
       }
 
-      el.loading = "lazy";
+      el.loading = academicIds.has(project.id)
+        ? "eager"
+        : "lazy";
+
       el.decoding = "async";
+
+    }
+
+    if (el.tagName === "VIDEO") {
+
+      const lazySrc =
+        el.getAttribute("data-src") ||
+        el.getAttribute("data-lazy-src");
+
+      if (lazySrc) {
+        el.setAttribute("src", lazySrc);
+      }
 
     }
 
@@ -1348,8 +1403,10 @@ function cleanContent(doc, content, project, projectURL) {
 
     }
 
-    if (el.tagName === "IFRAME" &&
-        project.id === "mobility-hub") {
+    if (
+      el.tagName === "IFRAME" &&
+      project.id === "mobility-hub"
+    ) {
 
       const lazySrc =
         el.getAttribute("data-src") ||
@@ -1366,12 +1423,10 @@ function cleanContent(doc, content, project, projectURL) {
       const value = el.getAttribute(attribute);
 
       if (value) {
-
         el.setAttribute(
           attribute,
           resolveURL(value, baseURL)
         );
-
       }
 
     });
@@ -1396,14 +1451,15 @@ function cleanContent(doc, content, project, projectURL) {
 
       el.removeAttribute("autoplay");
       el.setAttribute("controls", "");
-      el.setAttribute("preload", "none");
+      el.setAttribute(
+        "preload",
+        academicIds.has(project.id) ? "metadata" : "none"
+      );
       el.setAttribute("playsinline", "");
 
     }
 
   });
-
-  /* PRESERVE ORIGINAL LINKS */
 
   content.querySelectorAll("a[href]").forEach(link => {
 
@@ -1414,8 +1470,6 @@ function cleanContent(doc, content, project, projectURL) {
     }
 
   });
-
-  /* REMOVE OLD LAYOUT RESTRICTIONS */
 
   content.querySelectorAll("[style]").forEach(el => {
 
@@ -1432,9 +1486,7 @@ function cleanContent(doc, content, project, projectURL) {
       "position",
       "order"
     ].forEach(property => {
-
       el.style.removeProperty(property);
-
     });
 
     const background = el.style.backgroundImage;
@@ -1444,9 +1496,7 @@ function cleanContent(doc, content, project, projectURL) {
       el.style.backgroundImage = background.replace(
         /url\(\s*(['"]?)(.*?)\1\s*\)/g,
         (match, quote, url) => {
-
           return `url("${resolveURL(url, baseURL)}")`;
-
         }
       );
 
@@ -1458,7 +1508,7 @@ function cleanContent(doc, content, project, projectURL) {
 
 }
 
-/* INTERACTIVE MAP */
+/* INTERACTIVE GOOGLE MAP */
 
 function prepareMobilityMap(gallery) {
 
@@ -1473,10 +1523,8 @@ function prepareMobilityMap(gallery) {
   const src = map.getAttribute("src");
 
   if (!src || src === "about:blank") {
-
     mapItem.hidden = true;
     return;
-
   }
 
   let mapURL;
@@ -1498,7 +1546,6 @@ function prepareMobilityMap(gallery) {
       );
 
       embedURL.searchParams.set("mid", mapID);
-
       map.src = embedURL.href;
 
       mapURL = new URL(
@@ -1510,10 +1557,8 @@ function prepareMobilityMap(gallery) {
     }
 
   } catch {
-
     mapItem.hidden = true;
     return;
-
   }
 
   map.title = "Interactive spatial analysis of Utrecht";
@@ -1522,9 +1567,7 @@ function prepareMobilityMap(gallery) {
   const staticItems = [
     ...gallery.querySelectorAll(".gallery-item")
   ].filter(item =>
-
     item !== mapItem && item.querySelector("img")
-
   );
 
   staticItems.forEach(item => {
@@ -1534,7 +1577,6 @@ function prepareMobilityMap(gallery) {
   gallery.prepend(mapItem);
 
   const controls = document.createElement("div");
-
   controls.className = "map-controls";
 
   const externalLink = document.createElement("a");
@@ -1579,7 +1621,7 @@ function prepareMobilityMap(gallery) {
 
 }
 
-/* EQUAL-HEIGHT IX-GAME SKETCHES */
+/* IX GAME — MATCHING IMAGE HEIGHTS */
 
 function prepareSketchGallery(gallery) {
 
@@ -1637,7 +1679,214 @@ function prepareSketchGallery(gallery) {
 
 }
 
-/* ARRANGE PROJECT IMAGES */
+/* ACADEMIC PROJECTS — IMAGE GRIDS AND VIDEOS */
+
+function prepareAcademicGallery(gallery, overview) {
+
+  const items = [...gallery.children];
+
+  const images = items.filter(item =>
+    item.querySelector("img") &&
+    !item.classList.contains("interactive-media")
+  );
+
+  const videos = items.filter(item =>
+    item.classList.contains("interactive-media")
+  );
+
+  const gap = 5;
+
+  if (images.length === 1) {
+
+    images[0].classList.add("academic-single-image");
+
+  }
+
+  const rows = [];
+
+  if (images.length > 1) {
+
+    const split = Math.ceil(images.length / 2);
+
+    for (const subset of [
+      images.slice(0, split),
+      images.slice(split)
+    ]) {
+
+      if (!subset.length) continue;
+
+      const row = document.createElement("div");
+
+      row.className = "academic-image-row";
+
+      row.append(...subset);
+      gallery.append(row);
+
+      rows.push(row);
+
+    }
+
+  }
+
+  if (videos.length) {
+
+    const row = document.createElement("div");
+
+    row.className = "academic-video-row";
+
+    row.append(...videos);
+
+    if (videos.length > 1 && images.length) {
+
+      const videoGallery = document.createElement("div");
+
+      videoGallery.className =
+        "article-gallery academic-video-gallery";
+
+      videoGallery.append(row);
+
+      overview.append(videoGallery);
+
+    } else {
+
+      gallery.prepend(row);
+
+    }
+
+  }
+
+  const imageRatio = img => {
+
+    if (!img) return 1.5;
+
+    const w =
+      img.naturalWidth ||
+      Number(img.getAttribute("width"));
+
+    const h =
+      img.naturalHeight ||
+      Number(img.getAttribute("height"));
+
+    return w > 0 && h > 0 ? w / h : 1.5;
+
+  };
+
+  function resizeImages() {
+
+    if (!rows.length || gallery.clientWidth <= 0) return;
+
+    const width = gallery.clientWidth;
+
+    const heights = rows.map(row => {
+
+      let sum = 0;
+
+      for (const item of row.children) {
+
+        const ratio = imageRatio(item.querySelector("img"));
+
+        item.style.setProperty("--media-ratio", ratio);
+
+        sum += ratio;
+
+      }
+
+      return (
+        width - gap * (row.childElementCount - 1)
+      ) / sum;
+
+    });
+
+    gallery.style.setProperty(
+      "--academic-height",
+      Math.max(1, Math.min(340, ...heights)) + "px"
+    );
+
+  }
+
+  images.forEach(item => {
+
+    item.querySelectorAll("img").forEach(img => {
+
+      img.loading = "eager";
+
+      img.addEventListener("load", resizeImages);
+
+      img.addEventListener("error", resizeImages);
+
+    });
+
+  });
+
+  if ("ResizeObserver" in window) {
+
+    new ResizeObserver(resizeImages).observe(gallery);
+
+  } else {
+
+    window.addEventListener("resize", resizeImages);
+
+  }
+
+  requestAnimationFrame(resizeImages);
+
+  overview.querySelectorAll("video").forEach(video => {
+
+    video.controls = true;
+    video.preload = "metadata";
+    video.playsInline = true;
+
+    const source =
+      video.getAttribute("src") ||
+      video.querySelector("source[src]")?.src;
+
+    if (source) {
+
+      const fallback = document.createElement("a");
+
+      fallback.className = "academic-video-fallback";
+      fallback.href = source;
+      fallback.target = "_blank";
+      fallback.rel = "noopener noreferrer";
+
+      fallback.textContent =
+        "Video not loading? Open video in a new tab.";
+
+      fallback.hidden = true;
+
+      video.after(fallback);
+
+      video.addEventListener("error", () => {
+        fallback.hidden = false;
+      });
+
+      video.addEventListener("loadedmetadata", () => {
+        fallback.hidden = true;
+      });
+
+      const sources = [...video.querySelectorAll("source")];
+
+      if (sources.length) {
+
+        sources.at(-1).addEventListener("error", () => {
+
+          if (!video.readyState) {
+            fallback.hidden = false;
+          }
+
+        });
+
+      }
+
+    }
+
+    video.load();
+
+  });
+
+}
+
+/* ARRANGE PROJECT VISUALS */
 
 function arrangeGallery(foldout, project) {
 
@@ -1646,11 +1895,9 @@ function arrangeGallery(foldout, project) {
   gallery.className = "article-gallery";
 
   const media = [
-
     ...foldout.querySelectorAll(
       "img, video, iframe, picture"
     )
-
   ];
 
   const moved = new Set();
@@ -1668,15 +1915,11 @@ function arrangeGallery(foldout, project) {
 
     const imageLink = el.closest("a");
 
-    let item = figure ||
-      (
-        imageLink &&
-        !imageLink.textContent.trim()
-          ? imageLink
-          : el
-      );
-
-    /* PRESERVE ACCOMPANYING CAPTIONS */
+    let item = figure || (
+      imageLink && !imageLink.textContent.trim()
+        ? imageLink
+        : el
+    );
 
     if (!figure) {
 
@@ -1693,7 +1936,6 @@ function arrangeGallery(foldout, project) {
         ).length;
 
         const hasOtherText = [...parent.children].some(child =>
-
           child !== item &&
           !child.contains(item) &&
           child !== caption &&
@@ -1701,7 +1943,6 @@ function arrangeGallery(foldout, project) {
             ".caption, .image-caption, .photo-credit, figcaption"
           ) &&
           child.textContent.trim()
-
         );
 
         if (
@@ -1709,9 +1950,7 @@ function arrangeGallery(foldout, project) {
           mediaCount === 1 &&
           !hasOtherText
         ) {
-
           item = parent;
-
         }
 
       }
@@ -1733,7 +1972,9 @@ function arrangeGallery(foldout, project) {
       item.querySelector("video, iframe");
 
     if (hasLargeMedia) {
+
       wrapper.classList.add("interactive-media");
+
     }
 
     images.forEach(img => {
@@ -1759,6 +2000,13 @@ function arrangeGallery(foldout, project) {
           "(max-width: 760px) 88vw, 48vw"
         );
 
+      } else if (academicIds.has(project.id)) {
+
+        img.setAttribute(
+          "sizes",
+          "(max-width: 760px) 88vw, 55vw"
+        );
+
       } else {
 
         img.setAttribute(
@@ -1778,17 +2026,13 @@ function arrangeGallery(foldout, project) {
 
   });
 
-  /* REMOVE EMPTY ORIGINAL GALLERY CONTAINERS */
-
   const containers = [
-
     ...foldout.querySelectorAll(
       ".project-gallery, .photo-section, " +
       ".project-visuals, .project-column, " +
       ".video-stack, .network-section, " +
       ".sketch-section, .project-extra-image"
     )
-
   ].reverse();
 
   containers.forEach(el => {
@@ -1827,9 +2071,7 @@ function arrangeGallery(foldout, project) {
         link.textContent
       )
     ) {
-
       link.remove();
-
     }
 
   });
@@ -1846,16 +2088,18 @@ function arrangeGallery(foldout, project) {
       "energy-grid"
     ].includes(project.id);
 
-    if (!commissioned && gallery.childElementCount > 5) {
+    if (
+      !commissioned &&
+      !academicIds.has(project.id) &&
+      gallery.childElementCount > 5
+    ) {
 
       const below = document.createElement("div");
 
       below.className = "article-gallery gallery-below";
 
       while (gallery.childElementCount > 5) {
-
         below.appendChild(gallery.children[5]);
-
       }
 
       overview.appendChild(below);
@@ -1869,6 +2113,15 @@ function arrangeGallery(foldout, project) {
   }
 
   foldout.appendChild(overview);
+
+  if (
+    academicIds.has(project.id) &&
+    gallery.childElementCount
+  ) {
+
+    prepareAcademicGallery(gallery, overview);
+
+  }
 
   if (project.id === "mobility-hub") {
 
@@ -1884,9 +2137,63 @@ function arrangeGallery(foldout, project) {
 
 }
 
-/* APPROVED PROJECT ARTICLES */
+/* PROJECT ARTICLES */
 
 const curatedArticles = {
+
+  "msc-2": `
+
+    <div class="project-meta">
+      2026 / MSc MADE
+    </div>
+
+    <div class="project-disciplines">
+      Qualitative research / Urban governance / Stakeholder collaboration
+    </div>
+
+    <p class="editorial-lead">
+      Why is it so difficult to turn shared ambitions into collective action?
+      Rooftop extensions offer an opportunity to create much-needed housing without taking up more urban land.
+      Yet realising this potential is not simply a technical or spatial challenge.
+      For my MSc thesis, I explored <strong>the human dynamics behind urban densification</strong>,
+      investigating how different stakeholders come together, negotiate and collaborate to realise rooftop extensions in Rotterdam.
+    </p>
+
+    <p>
+      I stepped into the meeting rooms where these conversations were happening.
+      During two sessions organised by the Municipality of Rotterdam,
+      I observed who spoke, who listened, how people positioned themselves and how discussions unfolded.
+      Combining field notes, seating maps and 11 interviews,
+      I investigated the dynamics behind the formal conversations.
+    </p>
+
+    <p>
+      I particularly enjoyed this detective-like way of researching:
+      looking closely at small interactions to understand much larger urban challenges.
+    </p>
+
+    <p>
+      What surprised me was that bringing people together didn't necessarily bring them closer to action.
+      The sessions encouraged learning and exchange, but not shared commitments.
+      <strong>Those with the greatest influence over implementation could also afford to wait,
+      while others depended on their decisions.</strong>
+    </p>
+
+    <p>
+      It made me think differently about urban design.
+      We spend so much time considering how the environments we create influence citizens,
+      but what about the people making decisions about our cities?
+      We cannot design their behaviour,
+      but we can shape the conditions in which they meet, negotiate and collaborate.
+    </p>
+
+    <p>
+      The images show one of the Rotterdam workshops,
+      a visual framework for rooftop extensions and collaboration,
+      and additional visual material from the thesis.
+    </p>
+
+  `,
 
   "mobility-hub": `
 
@@ -1902,39 +2209,34 @@ const curatedArticles = {
       Where do mobility hubs make sense?
       Working on behalf of the Municipality of Utrecht
       with Advier and SVP, I explored the
-      <strong>spatial relationships between transport
-      networks, shared mobility, pedestrian and cycling
-      access, and urban destinations</strong>
+      <strong>spatial relationships between transport networks,
+      shared mobility, pedestrian and cycling access,
+      and urban destinations</strong>
       to identify opportunities for neighbourhood hubs.
     </p>
 
     <p>
-      Using digital mapping alongside paper maps and
-      manual sketches, I investigated how different
-      mobility layers intersected and where interesting
-      opportunities emerged.
+      Using digital mapping alongside paper maps and manual sketches,
+      I investigated how different mobility layers intersected
+      and where interesting opportunities emerged.
     </p>
 
     <p>
       Part detective work, part spatial puzzle.
-      I particularly enjoyed connecting fragmented
-      information and translating spatial patterns
-      into something others could understand.
+      I particularly enjoyed connecting fragmented information
+      and translating spatial patterns into something others could understand.
     </p>
 
     <p>
-      Rather than producing a definitive ranking of
-      locations, my analysis supported the team's
-      assessment of potential pilot sites and
-      contributed to its municipal advisory report.
+      Rather than producing a definitive ranking of locations,
+      my analysis supported the team's assessment of potential pilot sites
+      and contributed to its municipal advisory report.
     </p>
 
     <p>
-      The interactive map shown here is the Google
-      My Maps workspace I used to explore the city,
-      bringing together different spatial layers
-      to investigate relationships and identify
-      opportunities.
+      The interactive map shown here is the Google My Maps workspace
+      I used to explore the city, bringing together different spatial layers
+      to investigate relationships and identify opportunities.
     </p>
 
   `,
@@ -1942,21 +2244,33 @@ const curatedArticles = {
   "ix-game": `
 
     <div class="project-meta">
+
       2025 /
+
       <a href="https://madmovement.pizza/"
          target="_blank"
-         rel="noopener noreferrer">MAD MOVEMENT</a>
+         rel="noopener noreferrer">
+        MAD MOVEMENT
+      </a>
+
       &amp;
+
       <a href="https://momolab.nl/"
          target="_blank"
-         rel="noopener noreferrer">MOMOLAB</a>
+         rel="noopener noreferrer">
+        MOMOLAB
+      </a>
+
       <br>
+
       For
+
       <a href="https://www.ciiic.nl/"
          target="_blank"
          rel="noopener noreferrer">
         CIIIC — Creative Industries Immersive Impact Coalition
       </a>
+
     </div>
 
     <div class="project-disciplines">
@@ -1964,59 +2278,60 @@ const curatedArticles = {
     </div>
 
     <p class="editorial-lead">
-      How can we create a collective immersive experience
-      without VR headsets? Working alongside another
-      designer during the initial ideation phase,
-      I explored how an immersive game could encourage
-      policy makers to
-      <strong>collectively imagine, experience and
-      discuss possible futures of the Netherlands
-      in 2050.</strong>
+      How can we create a collective immersive experience without VR headsets?
+      Working alongside another designer during the initial ideation phase,
+      I explored how an immersive game could encourage policy makers to
+      <strong>collectively imagine, experience and discuss
+      possible futures of the Netherlands in 2050.</strong>
     </p>
 
     <p>
-      Rather than designing an individual virtual
-      reality experience, we explored ways of bringing
-      people together in a shared immersive environment.
-      The experience also needed to be mobile and
-      adaptable to different locations.
+      Rather than designing an individual virtual reality experience,
+      we explored ways of bringing people together in a shared immersive environment.
+      The experience also needed to be mobile and adaptable to different locations.
     </p>
 
     <p>
-      Alongside the creative ideation, we conducted
-      literature research into future scenarios,
+      Alongside the creative ideation,
+      we conducted literature research into future scenarios,
       eventually drawing on
+
       <a href="https://www.pbl.nl/en/publications/mapping-scenarios-for-the-netherlands-in-2050"
          target="_blank"
          rel="noopener noreferrer">
         <em>Mapping Scenarios for the Netherlands in 2050</em>
       </a>
+
       by PBL Netherlands Environmental Assessment Agency.
     </p>
 
     <p>
       The installation has since been realised as
+
       <a href="https://stadophetspel.nl/"
          target="_blank"
-         rel="noopener noreferrer">Stad op het Spel</a>
+         rel="noopener noreferrer">
+        Stad op het Spel
+      </a>
+
       and was presented at
+
       <a href="https://ddw.nl/nl/programma/archief/2026/stad-op-het-spel"
          target="_blank"
          rel="noopener noreferrer">Dutch Design Week 2026</a>.
     </p>
 
     <p>
-      The sketches shown here are from the initial
-      ideation phase. Through drawing, I translated
-      our emerging ideas into tangible concepts,
+      The sketches shown here are from the initial ideation phase.
+      Through drawing, I translated our emerging ideas into tangible concepts,
       helping establish a shared design direction,
-      communicate our ideas to the client and support
-      the proposal for further funding.
+      communicate our ideas to the client
+      and support the proposal for further funding.
     </p>
 
   `,
 
-    "energy-grid": `
+  "energy-grid": `
 
     <div class="project-meta">
       2026 / VORM
@@ -2029,46 +2344,40 @@ const curatedArticles = {
     <p class="editorial-lead">
       What happens when we urgently need new homes,
       but the electricity grid cannot keep up?
-      At VORM, I explored how grid congestion affects
-      residential development, developing a
-      <strong>data-driven approach to identifying
+      At VORM, I explored how grid congestion affects residential development,
+      developing a <strong>data-driven approach to identifying
       and prioritising projects at risk.</strong>
     </p>
 
     <p>
-      Drawing on existing literature, information from
-      energy providers and municipal data, I first
-      investigated which factors were relevant to
-      understanding the potential impact of grid
-      congestion. We then collected project-specific
-      information through an online survey completed
-      by the developers.
+      Drawing on existing literature,
+      information from energy providers and municipal data,
+      I first investigated which factors were relevant
+      to understanding the potential impact of grid congestion.
+      We then collected project-specific information
+      through an online survey completed by the developers.
     </p>
 
     <p>
-      I developed an analytical framework in which
-      different factors were prioritised according
-      to their relative importance. This formed the
-      basis of a <strong>risk assessment and
+      I developed an analytical framework in which different factors
+      were prioritised according to their relative importance.
+      This formed the basis of a <strong>risk assessment and
       prioritisation of residential developments</strong>,
       distinguishing between projects at risk,
-      those potentially at risk and those where
-      no immediate risk was identified.
+      those potentially at risk and those where no immediate risk was identified.
     </p>
 
     <p>
-      The map shown here translates the findings into
-      a geographical overview, using red, orange and
-      green to communicate different levels of risk
-      and help identify which developments require
-      further investigation.
+      The map shown here translates the findings into a geographical overview,
+      using red, orange and green to communicate different levels of risk
+      and help identify which developments require further investigation.
     </p>
-  
+
   `
-  
+
 };
 
-/* APPLY CURATED ARTICLES */
+/* APPLY APPROVED ARTICLES */
 
 function curateArticle(copy, project) {
 
@@ -2076,9 +2385,30 @@ function curateArticle(copy, project) {
 
     copy.classList.add("curated-copy");
 
+    const madeLink = project.id === "msc-2"
+      ? [...copy.querySelectorAll("a[href]")]
+          .find(a => /MSc MADE/i.test(a.textContent))
+      : null;
+
     copy.innerHTML = curatedArticles[project.id];
 
+    if (madeLink) {
+
+      const meta = copy.querySelector(".project-meta");
+
+      meta.textContent = "2026 / ";
+
+      meta.appendChild(madeLink);
+
+    }
+
   } else {
+
+    if (academicIds.has(project.id)) {
+
+      prepareAcademicCopy(copy, project);
+
+    }
 
     styleEditorialCopy(copy);
 
@@ -2086,13 +2416,122 @@ function curateArticle(copy, project) {
 
 }
 
-/* EDITORIAL EMPHASIS FOR OTHER PROJECTS */
+/* ACADEMIC PROJECT TEXT */
+
+function prepareAcademicCopy(copy, project) {
+
+  copy.classList.add("curated-copy");
+
+  const paragraphs = [...copy.querySelectorAll("p")].filter(p =>
+    p.textContent.trim() &&
+    !p.closest(
+      ".project-meta, .project-disciplines, figcaption, " +
+      ".caption, .photo-credit, .image-caption, blockquote"
+    )
+  );
+
+  const first = paragraphs[0];
+
+  const openingHeading = [
+    ...copy.querySelectorAll("h2, h3, h4")
+  ].find(h => h.textContent.trim().endsWith("?"));
+
+  if (openingHeading && first) {
+
+    first.prepend(
+      openingHeading.textContent.replace(/\s+/g, " ").trim() + " "
+    );
+
+    openingHeading.remove();
+
+  } else if (
+    first &&
+    paragraphs[1] &&
+    first.textContent.trim().endsWith("?") &&
+    first.textContent.trim().length < 150
+  ) {
+
+    paragraphs[1].prepend(
+      first.textContent.replace(/\s+/g, " ").trim() + " "
+    );
+
+    first.remove();
+
+  }
+
+  copy.querySelectorAll("h1, h2, h3, h4").forEach(h => {
+
+    if (/^project overview$/i.test(h.textContent.trim())) {
+
+      h.remove();
+
+    }
+
+  });
+
+  const explanations = {
+
+    "msc-1":
+      "The video shows participants drawing on transparent maps during interviews, while the diagram illustrates how we drew, digitised and overlaid their responses.",
+
+    "msc-3":
+      "The visuals show the stakeholder network map, photographs from the project workshops and two excerpts from our explanatory video.",
+
+    "other-1":
+      "The images trace the project from hand-drawn creature sketches to the forest environment and details of the game.",
+
+    "msc-4":
+      "The four architectural collages illustrate possible green public spaces, shared workplaces, connected rooftops and residential community spaces.",
+
+    "other-2":
+      "The images show the TomTom Charm concept and the hand-drawn sketches that explore how it could be used."
+
+  };
+
+  if (project.id === "msc-3") {
+
+    for (const p of paragraphs) {
+
+      const walker = document.createTreeWalker(
+        p,
+        NodeFilter.SHOW_TEXT
+      );
+
+      while (walker.nextNode()) {
+
+        const node = walker.currentNode;
+
+        node.textContent = node.textContent.replace(
+          /We\s+(?:also\s+)?produced\s+an\s+explanatory\s+video,\s+(?:with|of\s+which)\s+two\s+excerpts\s+(?:are\s+)?shown\s+here\./gi,
+          ""
+        );
+
+      }
+
+    }
+
+  }
+
+  if (explanations[project.id]) {
+
+    const explanation = document.createElement("p");
+
+    explanation.textContent = explanations[project.id];
+
+    copy.append(explanation);
+
+  }
+
+}
+
+/* MAGAZINE STYLE EMPHASIS */
 
 function styleEditorialCopy(copy) {
 
   const paragraphs = [...copy.querySelectorAll("p")].filter(p =>
 
     p.textContent.trim().length > 65 &&
+
     !p.closest(
       "figcaption, blockquote, .project-meta, " +
       ".project-disciplines, .caption, .photo-credit, .image-caption"
@@ -2102,11 +2541,17 @@ function styleEditorialCopy(copy) {
 
   if (paragraphs.length) {
 
+    copy.querySelectorAll(".editorial-lead").forEach(el => {
+
+      el.classList.remove("editorial-lead");
+
+    });
+
     paragraphs[0].classList.add("editorial-lead");
 
   }
 
-  const terms = /\b(immersive experiences?|policy makers|policymakers|urban futures|mobility hubs?|energy grids?|spatial analysis|design research|participatory design|systems thinking|scenario planning|interactive experiences?|social impact|urban mobility|energy transition|climate adaptation|public space|stakeholder engagement|co-design|prototyping|visualisation|visualization)\b/gi;
+  const terms = /\b(immersive experiences?|policy makers|policymakers|urban futures|mobility hubs?|energy grids?|spatial analysis|design research|participatory design|systems thinking|scenario planning|interactive experiences?|social impact|urban mobility|energy transition|climate adaptation|public space|stakeholder engagement|co-design|prototyping|visualisation|visualization|participatory mapping tool|gentrification|bridge builders|stakeholder network map|hand-drawn creatures|visual programming|architectural collages|neighbourhood change|female interaction design|personal safety)\b/gi;
 
   const used = new Set();
 
@@ -2132,7 +2577,9 @@ function styleEditorialCopy(copy) {
     for (const node of nodes) {
 
       if (
-        node.parentElement.closest("a, strong, b, code, em, i")
+        node.parentElement.closest(
+          "a, strong, b, code, em, i"
+        )
       ) continue;
 
       const match = [...node.textContent.matchAll(terms)]
@@ -2178,7 +2625,7 @@ function activateImages(foldout) {
       event.stopPropagation();
 
       showImage(
-        img.currentSrc || img.src,
+        img.src || img.currentSrc,
         img.alt
       );
 
@@ -2196,15 +2643,13 @@ function activateImages(foldout) {
         event.preventDefault();
 
         showImage(
-          img.currentSrc || img.src,
+          img.src || img.currentSrc,
           img.alt
         );
 
       }
 
     });
-
-    /* TRY ORIGINAL IMAGE IF RESPONSIVE SOURCE FAILS */
 
     img.addEventListener("error", () => {
 
@@ -2238,7 +2683,7 @@ function activateImages(foldout) {
 
 }
 
-/* APPROVED PROJECT TITLES */
+/* PROJECT TITLES */
 
 const updatedTitles = {
 
@@ -2296,7 +2741,9 @@ groups.forEach((group, groupIndex) => {
 
     const details = document.createElement("details");
 
-    details.className = "project";
+    details.className = academicIds.has(project.id)
+      ? "project academic-project"
+      : "project";
 
     details.id = project.id;
 
@@ -2368,8 +2815,6 @@ groups.forEach((group, groupIndex) => {
 
       }
 
-      /* ONLY ONE PROJECT OPEN AT A TIME */
-
       document.querySelectorAll(".project[open]")
         .forEach(other => {
 
@@ -2435,13 +2880,9 @@ groups.forEach((group, groupIndex) => {
         );
 
         foldout.replaceChildren(
-
           ...Array.from(cleaned.childNodes).map(node =>
-
             document.importNode(node, true)
-
           )
-
         );
 
         arrangeGallery(foldout, project);
